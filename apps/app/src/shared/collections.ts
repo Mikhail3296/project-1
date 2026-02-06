@@ -1,3 +1,40 @@
+/**
+ * Collections with both schema and repository - allowed for Administrator REST API.
+ * Derived from getRepository switch cases.
+ */
+export const ALLOWED_ADMIN_COLLECTIONS = new Set([
+  'bases',
+  'base_moves',
+  'contractors',
+  'deal_products',
+  'deals',
+  'files',
+  'finances',
+  'goals',
+  'humans',
+  'journals',
+  'locations',
+  'media',
+  'message_threads',
+  'messages',
+  'news',
+  'notices',
+  'product_variants',
+  'products',
+  'relations',
+  'roles',
+  'settings',
+  'taxonomy',
+  'texts',
+  'user_roles',
+  'user_sessions',
+  'users',
+  'wallet',
+  'wallet_transaction',
+  'wallet_transactions',
+  'wallets',
+]);
+
 export const COLLECTION_GROUPS: Record<string, string[]> = {
   Contacts: [
     'humans',

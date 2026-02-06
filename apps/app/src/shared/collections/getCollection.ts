@@ -21,16 +21,13 @@ const collections: Record<string, BaseCollection> = {
     texts: new Texts(),
 }
 
-const managerCollections: Record<string, BaseCollection> = {
-    base: new BaseCollection('base'),
-}
 
 export const getCollection = (collection: string, role: string = 'base'): BaseCollection => {
     switch (role) {
-        case 'manager': 
-            return managerCollections[collection] || managerCollections.base;
-        default:
+        case 'base': 
             return collections[collection] || collections.base;
+        default:
+        throw new Error('Wrong Role')
 
     }
 }

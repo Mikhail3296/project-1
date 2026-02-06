@@ -2,6 +2,7 @@ import BaseRepository from './BaseRepositroy'
 import { Setting, NewSetting } from '../schema/types'
 import { schema } from '../schema'
 import { eq } from 'drizzle-orm'
+import { getRoleSchemaAttribute } from '../types/role-schema-settings'
 
 export class SettingsRepository extends BaseRepository<Setting> {
   constructor() {
@@ -25,6 +26,14 @@ export class SettingsRepository extends BaseRepository<Setting> {
       .execute()
     
     return (setting as Setting) || null
+  }
+
+  /**
+   * Find role schema setting by role name.
+   * Uses attribute = role_schema_{roleName}
+   */
+  public async findByRoleSchema(roleName: string): Promise<Setting | null> {
+    return this.findByAttribute(getRoleSchemaAttribute(roleName))
   }
 
   /**

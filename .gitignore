@@ -133,8 +133,8 @@ logs
 *.log
 
 # Temporary folders
-tmp/
-temp/
+tmp/*
+temp/*
 
 # Cloudflare Wrangler
 .wrangler/
@@ -160,3 +160,5 @@ external/
 data/site
 
 apps/site/public/media
+
+!.gitkeep

@@ -27,11 +27,13 @@ export function useDataTableSearchInput({
   React.useEffect(() => {
     const timer = setTimeout(() => {
       if (searchInput !== search) {
-        setState((prev: any) => ({
-          ...prev,
-          search: searchInput,
-          page: 1, // Reset to first page when search changes
-        }))
+        setState((prev: any) => {
+          return({
+            ...prev,
+            search: searchInput,
+            page: 1, // Reset to first page when search changes
+          })
+        })
       }
     }, 500) // 500ms debounce
 

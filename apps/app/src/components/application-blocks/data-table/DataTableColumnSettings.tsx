@@ -702,7 +702,9 @@ export function DataTableColumnSettings({
                 if (!isNaN(pageSize) && pageSize > 0) {
                   setDefaultPageSize(pageSize)
                   setPagination((prev: PaginationState) => ({ ...prev, pageSize }))
-                  setState((prev: any) => ({ ...prev, pageSize }))
+                  setState((prev: any) => {
+                    return ({ ...prev, pageSize })
+                  })
                 }
               }}
             >

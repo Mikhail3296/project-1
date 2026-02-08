@@ -103,6 +103,7 @@ export function useDataTablePagination({
 
     prevPaginationRef.current = pagination
     setState((prev: any) => {
+      
       if (prev.page === newPage && prev.pageSize === newPageSize) {
         return prev // No change, return same object to prevent re-render
       }

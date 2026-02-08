@@ -2,6 +2,8 @@ import { AuthenticatedRequestContext, withSuperAdminGuard } from '@/shared/api-g
 import { ALLOWED_ADMIN_COLLECTIONS } from '@/shared/collections'
 import { getCollection } from '@/shared/collections/getCollection'
 import { getRepository } from '@/shared/repositories/getRepository'
+import { i18n } from '@/shared/services/i18n'
+import type { DbResult } from '@/shared/types/shared'
 
 const jsonHeaders = { 'content-type': 'application/json' } as const
 
@@ -11,7 +13,8 @@ async function handleGet(context: AuthenticatedRequestContext): Promise<Response
   const id = params?.id as string
 
   if (!collection || !id || !ALLOWED_ADMIN_COLLECTIONS.has(collection)) {
-    return new Response(JSON.stringify({ error: 'Invalid collection or id' }), {
+    const msg = await i18n.t('api.rest.invalidCollectionOrId')
+    return new Response(JSON.stringify({ error: msg }), {
       status: 400,
       headers: jsonHeaders,
     })
@@ -32,14 +35,16 @@ async function handleGet(context: AuthenticatedRequestContext): Promise<Response
     }
 
     if (!entity) {
-      return new Response(JSON.stringify({ error: 'Not found' }), {
+      const msg = await i18n.t('api.rest.notFound')
+      return new Response(JSON.stringify({ error: msg }), {
         status: 404,
         headers: jsonHeaders,
       })
     }
 
     if (hasDeletedAt && (entity as any).deletedAt) {
-      return new Response(JSON.stringify({ error: 'Not found' }), {
+      const msg = await i18n.t('api.rest.notFound')
+      return new Response(JSON.stringify({ error: msg }), {
         status: 404,
         headers: jsonHeaders,
       })
@@ -59,14 +64,16 @@ async function handleGet(context: AuthenticatedRequestContext): Promise<Response
       }
     }
 
-    return new Response(JSON.stringify({ success: true, data: processed }), {
+    const body: DbResult<unknown> = { success: true, doc: processed }
+    return new Response(JSON.stringify(body), {
       status: 200,
       headers: jsonHeaders,
     })
   } catch (error) {
     console.error('REST schema GET [id] error:', error)
+    const msg = await i18n.t('api.rest.queryFailed')
     return new Response(
-      JSON.stringify({ error: 'Query failed', details: String(error) }),
+      JSON.stringify({ error: msg, details: String(error) }),
       { status: 500, headers: jsonHeaders }
     )
   }
@@ -78,7 +85,8 @@ async function handlePut(context: AuthenticatedRequestContext): Promise<Response
   const id = params?.id as string
 
   if (!collection || !id || !ALLOWED_ADMIN_COLLECTIONS.has(collection)) {
-    return new Response(JSON.stringify({ error: 'Invalid collection or id' }), {
+    const msg = await i18n.t('api.rest.invalidCollectionOrId')
+    return new Response(JSON.stringify({ error: msg }), {
       status: 400,
       headers: jsonHeaders,
     })
@@ -91,7 +99,8 @@ async function handlePut(context: AuthenticatedRequestContext): Promise<Response
 
     const uuid = isUuid ? id : (await repo.findById(Number(id)))?.uuid
     if (!uuid) {
-      return new Response(JSON.stringify({ error: 'Not found' }), {
+      const msg = await i18n.t('api.rest.notFound')
+      return new Response(JSON.stringify({ error: msg }), {
         status: 404,
         headers: jsonHeaders,
       })
@@ -99,14 +108,16 @@ async function handlePut(context: AuthenticatedRequestContext): Promise<Response
 
     const updated = await repo.update(uuid, body, getCollection(collection) as any)
 
-    return new Response(JSON.stringify({ success: true, data: updated }), {
+    const responseBody: DbResult<unknown> = { success: true, doc: updated }
+    return new Response(JSON.stringify(responseBody), {
       status: 200,
       headers: jsonHeaders,
     })
   } catch (error) {
     console.error('REST schema PUT error:', error)
+    const msg = await i18n.t('api.rest.updateFailed')
     return new Response(
-      JSON.stringify({ error: 'Update failed', details: String(error) }),
+      JSON.stringify({ error: msg, details: String(error) }),
       { status: 500, headers: jsonHeaders }
     )
   }
@@ -118,7 +129,8 @@ async function handleDelete(context: AuthenticatedRequestContext): Promise<Respo
   const id = params?.id as string
 
   if (!collection || !id || !ALLOWED_ADMIN_COLLECTIONS.has(collection)) {
-    return new Response(JSON.stringify({ error: 'Invalid collection or id' }), {
+    const msg = await i18n.t('api.rest.invalidCollectionOrId')
+    return new Response(JSON.stringify({ error: msg }), {
       status: 400,
       headers: jsonHeaders,
     })
@@ -134,7 +146,8 @@ async function handleDelete(context: AuthenticatedRequestContext): Promise<Respo
     } else {
       const entity = await repo.findById(Number(id))
       if (!entity) {
-        return new Response(JSON.stringify({ error: 'Not found' }), {
+        const msg = await i18n.t('api.rest.notFound')
+        return new Response(JSON.stringify({ error: msg }), {
           status: 404,
           headers: jsonHeaders,
         })
@@ -150,8 +163,9 @@ async function handleDelete(context: AuthenticatedRequestContext): Promise<Respo
     })
   } catch (error) {
     console.error('REST schema DELETE error:', error)
+    const msg = await i18n.t('api.rest.deleteFailed')
     return new Response(
-      JSON.stringify({ error: 'Delete failed', details: String(error) }),
+      JSON.stringify({ error: msg, details: String(error) }),
       { status: 500, headers: jsonHeaders }
     )
   }

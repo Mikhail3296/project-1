@@ -5,6 +5,7 @@ import { ChevronsUpDown, Check } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
 import Image from "next/image"
 import { cn } from "@/lib/utils"
+import { useAdminState } from "@/components/admin/AdminStateProvider"
 
 import {
   DropdownMenu,
@@ -43,6 +44,7 @@ export const TeamSwitcher = React.memo(function TeamSwitcher({
   const { isMobile, state } = useSidebar()
   const pathname = usePathname()
   const router = useRouter()
+  const { pushState } = useAdminState()
   // Use state with initial value matching server render (always expanded on server)
   const [isCollapsed, setIsCollapsed] = React.useState(false)
   
@@ -122,12 +124,30 @@ export const TeamSwitcher = React.memo(function TeamSwitcher({
     return `Ctrl+Alt+${index + 1}`
   }, [isMac])
 
-  // Handle team navigation - navigate to route
+  // Handle team navigation - for admin links with ?c= update state first so collection sticks
   const handleTeamClick = React.useCallback((team: typeof teams[0]) => {
-    if (team.href) {
-      router.push(team.href)
+    if (!team.href) return
+    const isAdminWithCollection = pathname === "/admin" || pathname === "/admin/"
+    if (isAdminWithCollection && team.href.startsWith("/admin") && team.href.includes("?c=")) {
+      try {
+        const url = new URL(team.href, typeof window !== "undefined" ? window.location.origin : "http://localhost")
+        const c = url.searchParams.get("c")
+        const p = url.searchParams.get("p")
+        const ps = url.searchParams.get("ps")
+        if (c) {
+          pushState({
+            collection: c,
+            page: p ? Math.max(1, Number(p)) : 1,
+            pageSize: ps ? Math.max(1, Number(ps)) : 10,
+          })
+          return
+        }
+      } catch {
+        // fallback to router.push
+      }
     }
-  }, [router])
+    router.push(team.href)
+  }, [router, pathname, pushState])
 
   // Register global hotkeys
   React.useEffect(() => {

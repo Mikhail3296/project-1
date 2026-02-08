@@ -15,55 +15,82 @@ import { Label } from "@/components/ui/label"
 import { Loader2 } from "lucide-react"
 import { getRoleSchemaAttribute } from "@/shared/types/role-schema-settings"
 import type { RoleSchemaDataIn } from "@/shared/types/role-schema-settings"
+import {  Role, Setting } from "@/shared/schema"
+import { useQuery } from "@/hooks/api/useQuery"
+import { ADMINISTRATOR_ROLE } from "@/shared/types/shared"
 
-const ADMINISTRATOR_ROLE = "Administrator"
 
-interface Role {
-  uuid: string
-  title: string | null
-  name: string | null
-  description: string | null
-  isSystem: boolean | null
+
+function getRoleDisplayTitle(role: Role, locale: string): string {
+
+  if (!role.title) return role.name ?? ""
+  const title = role.title
+  if (typeof title === "string") {
+    try {
+      const parsed = JSON.parse(title) as Record<string, string>
+      return parsed[locale] ?? parsed.en ?? parsed.ru ?? parsed.rs ?? role.name ?? ""
+    } catch {
+      return title
+    }
+  }
+
+  if (typeof title === "object" && title !== null) {
+    const t = title as Record<string, string>
+    return t[locale] ?? t.en ?? t.ru ?? t.rs ?? role.name ?? ""
+  }
+  return role.name ?? ""
 }
 
-interface Setting {
-  uuid: string
-  attribute: string
-  dataIn: RoleSchemaDataIn | null
+
+interface RoleCollectionSettingsProps {
+  initialRoleName?: string
+  locale?: string
+  translations?: {
+    cardTitle?: string
+    cardDescription?: string
+    role?: string
+    loading?: string
+    selectRole?: string
+    noTitle?: string
+    loadingSettings?: string
+    collectionsLabel?: string
+    collectionsPlaceholder?: string
+    settingsNotCreated?: string
+    saving?: string
+    save?: string
+  }
 }
 
-export function RoleCollectionSettings() {
-  const [roles, setRoles] = React.useState<Role[]>([])
-  const [loadingRoles, setLoadingRoles] = React.useState(true)
-  const [selectedRoleName, setSelectedRoleName] = React.useState<string>("")
+export function RoleCollectionSettings({ initialRoleName = "", locale = "en", translations: t }: RoleCollectionSettingsProps) {
+
+  const [selectedRoleName, setSelectedRoleName] = React.useState<string>(initialRoleName)
   const [setting, setSetting] = React.useState<Setting | null>(null)
   const [loadingSettings, setLoadingSettings] = React.useState(false)
   const [saving, setSaving] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
   const [collectionsText, setCollectionsText] = React.useState("")
 
+
+  const { data: roleData , loading: loadingRoles, error:getRolesError, refetch } = useQuery(
+    'getRoles',
+  );
+
+
+  const roles = roleData?.docs ? roleData?.docs : [] 
+  
   const allowedRoles = React.useMemo(
-    () => roles.filter((r) => r.name !== ADMINISTRATOR_ROLE),
+    () => roles.filter((r: Role) => r.name !== ADMINISTRATOR_ROLE),
     [roles]
   )
 
+  
   React.useEffect(() => {
-    const fetchRoles = async () => {
-      try {
-        setLoadingRoles(true)
-        const res = await fetch("/api/altrp/v1/admin/roles", { credentials: "include" })
-        if (!res.ok) throw new Error("Failed to fetch roles")
-        const json = (await res.json()) as { docs?: Role[] }
-        setRoles(json.docs || [])
-      } catch (err) {
-        console.error("Failed to fetch roles:", err)
-        setRoles([])
-      } finally {
-        setLoadingRoles(false)
-      }
+    if (initialRoleName) {
+      setSelectedRoleName(initialRoleName)
     }
-    fetchRoles()
-  }, [])
+  }, [initialRoleName])
+
+ 
 
   React.useEffect(() => {
     if (!selectedRoleName) {
@@ -84,9 +111,8 @@ export function RoleCollectionSettings() {
         const json = (await res.json()) as { success: boolean; settings: Setting | null }
         const s = json.settings
         setSetting(s)
-        setCollectionsText(
-          s?.dataIn?.collections?.join(", ") ?? ""
-        )
+        const dataIn = s?.dataIn as RoleSchemaDataIn | null | undefined
+        setCollectionsText(dataIn?.collections?.join(", ") ?? "")
       } catch (err) {
         console.error("Failed to fetch settings:", err)
         setError(err instanceof Error ? err.message : "Failed to load settings")
@@ -105,9 +131,10 @@ export function RoleCollectionSettings() {
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean)
+    const existingDataIn = setting.dataIn as RoleSchemaDataIn | null | undefined
     const dataIn: RoleSchemaDataIn = {
       collections,
-      collectionsConfig: setting.dataIn?.collectionsConfig ?? {},
+      collectionsConfig: existingDataIn?.collectionsConfig ?? {},
     }
     try {
       setSaving(true)
@@ -133,53 +160,58 @@ export function RoleCollectionSettings() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Настройки коллекций по ролям</CardTitle>
+        <CardTitle>{t?.cardTitle ?? "Настройки коллекций по ролям"}</CardTitle>
         <CardDescription>
-          Выберите роль и настройте список коллекций. Роль Administrator не настраивается.
+          {t?.cardDescription ?? "Выберите роль и настройте список коллекций. Роль Administrator не настраивается."}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
-          <Label>Роль</Label>
+          <Label>{t?.role ?? "Роль"}</Label>
           <Select
             value={selectedRoleName}
             onValueChange={setSelectedRoleName}
             disabled={loadingRoles}
           >
             <SelectTrigger className="w-full max-w-xs">
-              <SelectValue placeholder={loadingRoles ? "Загрузка..." : "Выберите роль"} />
+              <SelectValue placeholder={loadingRoles ? (t?.loading ?? "Загрузка...") : (t?.selectRole ?? "Выберите роль")} />
             </SelectTrigger>
             <SelectContent>
-              {allowedRoles.map((role) => (
-                <SelectItem key={role.uuid} value={role.name ?? role.uuid}>
-                  {role.title ?? role.name ?? "Без названия"}
+              {allowedRoles.map((role, index) => (
+                <SelectItem key={role.uuid} value={(role.name || role.uuid || `role-${index}`).trim() || `role-${index}`}>
+                  {getRoleDisplayTitle(role, locale) || (t?.noTitle ?? "Без названия")}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
 
+        {getRolesError != null ? (
+          <p className="text-sm text-destructive">
+            {getRolesError instanceof Error ? getRolesError.message : String(getRolesError)}
+          </p>
+        ) : null}
+
         {selectedRoleName && (
           <>
             {loadingSettings ? (
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Загрузка настроек...</span>
+                <span>{t?.loadingSettings ?? "Загрузка настроек..."}</span>
               </div>
             ) : (
               <div className="space-y-4">
                 <div className="space-y-2">
-                  <Label>Коллекции (через запятую)</Label>
+                  <Label>{t?.collectionsLabel ?? "Коллекции (через запятую)"}</Label>
                   <Input
                     value={collectionsText}
                     onChange={(e) => setCollectionsText(e.target.value)}
-                    placeholder="humans, deals, products"
+                    placeholder={t?.collectionsPlaceholder ?? "humans, deals, products"}
                     disabled={!setting}
                   />
                   {!setting && (
                     <p className="text-sm text-muted-foreground">
-                      Настройки для этой роли ещё не созданы. Добавьте запись в таблицу settings
-                      (attribute = role_schema_{selectedRoleName}).
+                      {(t?.settingsNotCreated ?? "Настройки для этой роли ещё не созданы. Добавьте запись в таблицу settings (attribute = role_schema_{roleName}).").replace("{roleName}", selectedRoleName)}
                     </p>
                   )}
                 </div>
@@ -188,10 +220,10 @@ export function RoleCollectionSettings() {
                     {saving ? (
                       <>
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Сохранение...
+                        {t?.saving ?? "Сохранение..."}
                       </>
                     ) : (
-                      "Сохранить"
+                      t?.save ?? "Сохранить"
                     )}
                   </Button>
                 )}

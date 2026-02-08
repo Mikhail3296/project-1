@@ -248,7 +248,8 @@
     "actions": {
       "view": "View",
       "edit": "Edit",
-      "duplicate": "Duplicate"
+      "duplicate": "Duplicate",
+      "manageRoleSchema": "Manage role schema"
     },
     "delete": {
       "selected": "Delete Selected",
@@ -825,5 +826,30 @@
     "newsletter": "Sign up for newsletter :",
     "newsletter_placeholder": "Name*",
     "address": "Delaware, US"
+  },
+  "api": {
+    "rest": {
+      "invalidCollectionOrId": "Invalid collection or id",
+      "notFound": "Not found",
+      "queryFailed": "Query failed",
+      "updateFailed": "Update failed",
+      "deleteFailed": "Delete failed"
+    }
+  },
+  "roleSchema": {
+    "title": "Manage Role Schema",
+    "backToRoles": "Back to roles",
+    "cardTitle": "Role-based collection settings",
+    "cardDescription": "Select a role and configure the list of collections. Administrator role is not configurable.",
+    "role": "Role",
+    "loading": "Loading...",
+    "selectRole": "Select role",
+    "noTitle": "Untitled",
+    "loadingSettings": "Loading settings...",
+    "collectionsLabel": "Collections (comma-separated)",
+    "collectionsPlaceholder": "humans, deals, products",
+    "settingsNotCreated": "Settings for this role are not yet created. Add a record to the settings table (attribute = role_schema_{roleName}).",
+    "saving": "Saving...",
+    "save": "Save"
   }
 }

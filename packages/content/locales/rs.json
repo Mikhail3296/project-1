@@ -214,7 +214,8 @@
       "actions": {
         "view": "Pregled",
         "edit": "Uredi",
-        "duplicate": "Dupliraj"
+        "duplicate": "Dupliraj",
+        "manageRoleSchema": "Upravljanje šemom uloge"
       },
       "delete": {
         "selected": "Obriši izabrano",
@@ -563,5 +564,30 @@
       "contacts": "Kontakti",
       "deals": "Poslovi"
     }
+  },
+  "api": {
+    "rest": {
+      "invalidCollectionOrId": "Neispravna kolekcija ili id",
+      "notFound": "Nije pronađeno",
+      "queryFailed": "Greška upita",
+      "updateFailed": "Greška ažuriranja",
+      "deleteFailed": "Greška brisanja"
+    }
+  },
+  "roleSchema": {
+    "title": "Upravljanje šemom uloge",
+    "backToRoles": "Nazad na uloge",
+    "cardTitle": "Podešavanja kolekcija po ulogama",
+    "cardDescription": "Izaberite ulogu i konfigurišite listu kolekcija. Uloga Administrator se ne može konfigurisati.",
+    "role": "Uloga",
+    "loading": "Učitavanje...",
+    "selectRole": "Izaberite ulogu",
+    "noTitle": "Bez naslova",
+    "loadingSettings": "Učitavanje podešavanja...",
+    "collectionsLabel": "Kolekcije (odvojene zarezom)",
+    "collectionsPlaceholder": "humans, deals, products",
+    "settingsNotCreated": "Podešavanja za ovu ulogu još nisu kreirana. Dodajte zapis u tabelu settings (attribute = role_schema_{roleName}).",
+    "saving": "Čuvanje...",
+    "save": "Sačuvaj"
   }
 }

@@ -1139,7 +1139,10 @@ export function DataTable() {
         clearDateFilter={clearDateFilter}
         searchValue={state.search}
         onSearchChange={(searchString) => {
-          setState((prev) => ({ ...prev, search: searchString, page: 1 }))
+          setState((prev) => {
+            
+            return ({ ...prev, search: searchString, page: 1 })
+          })
         }}
         batchDeleting={batchDeleting}
         onBatchDelete={() => setBatchDeleteOpen(true)}

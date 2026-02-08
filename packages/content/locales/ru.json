@@ -247,7 +247,8 @@
     "actions": {
       "view": "Просмотр",
       "edit": "Редактировать",
-      "duplicate": "Дублировать"
+      "duplicate": "Дублировать",
+      "manageRoleSchema": "Управление схемой роли"
     },
     "delete": {
       "selected": "Удалить выбранные",
@@ -821,5 +822,30 @@
     "newsletter": "Подписка на рассылку :",
     "newsletter_placeholder": "Имя*",
     "address": "Delaware, US"
+  },
+  "api": {
+    "rest": {
+      "invalidCollectionOrId": "Некорректная коллекция или id",
+      "notFound": "Не найдено",
+      "queryFailed": "Ошибка запроса",
+      "updateFailed": "Ошибка обновления",
+      "deleteFailed": "Ошибка удаления"
+    }
+  },
+  "roleSchema": {
+    "title": "Управление схемой роли",
+    "backToRoles": "Назад к ролям",
+    "cardTitle": "Настройки коллекций по ролям",
+    "cardDescription": "Выберите роль и настройте список коллекций. Роль Administrator не настраивается.",
+    "role": "Роль",
+    "loading": "Загрузка...",
+    "selectRole": "Выберите роль",
+    "noTitle": "Без названия",
+    "loadingSettings": "Загрузка настроек...",
+    "collectionsLabel": "Коллекции (через запятую)",
+    "collectionsPlaceholder": "humans, deals, products",
+    "settingsNotCreated": "Настройки для этой роли ещё не созданы. Добавьте запись в таблицу settings (attribute = role_schema_{roleName}).",
+    "saving": "Сохранение...",
+    "save": "Сохранить"
   }
 }

@@ -2,6 +2,7 @@ import { AuthenticatedRequestContext, withSuperAdminGuard } from '@/shared/api-g
 import { ALLOWED_ADMIN_COLLECTIONS } from '@/shared/collections'
 import { getCollection } from '@/shared/collections/getCollection'
 import { getRepository } from '@/shared/repositories/getRepository'
+import type { DbPaginatedResult, DbResult } from '@/shared/types/shared'
 
 const jsonHeaders = { 'content-type': 'application/json' } as const
 
@@ -50,17 +51,19 @@ async function handleGet(context: AuthenticatedRequestContext): Promise<Response
       return processed
     })
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        page,
-        pageSize: limit,
+    const body: DbPaginatedResult<unknown> = {
+      docs: processedData,
+      pagination: {
         total,
+        page,
+        limit,
         totalPages: Math.ceil(total / limit),
-        data: processedData,
-      }),
-      { status: 200, headers: jsonHeaders }
-    )
+      },
+    }
+    return new Response(JSON.stringify(body), {
+      status: 200,
+      headers: jsonHeaders,
+    })
   } catch (error) {
     console.error('REST schema GET error:', error)
     return new Response(
@@ -86,7 +89,8 @@ async function handlePost(context: AuthenticatedRequestContext): Promise<Respons
     const repo = getRepository(collection)
     const entity = await repo.create(body)
 
-    return new Response(JSON.stringify({ success: true, data: entity }), {
+    const responseBody: DbResult<unknown> = { success: true, doc: entity }
+    return new Response(JSON.stringify(responseBody), {
       status: 201,
       headers: jsonHeaders,
     })

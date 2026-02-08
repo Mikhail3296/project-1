@@ -1,5 +1,7 @@
 export type DbFilterOperator = "exclude" | "like" | "in" | "notIn" | "isNull" | "isNotNull" | "between" | "notBetween" | "gt" | "gte" | "lt" | "lte" | "eq" | "neq";
 
+export const ADMINISTRATOR_ROLE = "Administrator"
+
 export interface DbFilterCondition {
     field: string;
     operator: DbFilterOperator;
@@ -34,6 +36,13 @@ export interface DbPaginatedResult<T> {
     docs: T[];
     pagination: DbPaginationResult;
 }
+
+
+export interface DbResult<T> {
+  success?: true;
+  doc: T
+}
+
 export interface MeUser {
     id: string
     uuid: string

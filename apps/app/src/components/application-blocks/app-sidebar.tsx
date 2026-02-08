@@ -713,6 +713,22 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
           }
         }
         
+        // If admin path has no query, infer collection from role name so switching roles keeps correct collection
+        const hrefPath = href.split('?')[0]?.replace(/\/$/, '') || ''
+        if (hrefPath === '/admin' && !href.includes('?')) {
+          const roleNameKey = (role.name || '').toLowerCase()
+          const adminCollectionMap: Record<string, string> = {
+            user: 'users',
+            role: 'roles',
+            users: 'users',
+            roles: 'roles',
+          }
+          const collection = adminCollectionMap[roleNameKey]
+          if (collection) {
+            href = `/admin?c=${collection}&p=1&ps=10`
+          }
+        }
+        
         // Skip if no href (suffix not found)
         if (!href) {
           return

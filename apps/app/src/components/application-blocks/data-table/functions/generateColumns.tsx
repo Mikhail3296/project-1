@@ -56,6 +56,7 @@ import { Input } from "@/packages/components/ui/input"
 import { Textarea } from "@/packages/components/ui/textarea"
 import { copyToClipboard } from "./copyToClipboard"
 import { formatDateTimeForLocale } from "./formatDateTimeForLocale"
+import Link from "next/link"
 
 // Dynamic column generator
 export function generateColumns(
@@ -64,7 +65,8 @@ export function generateColumns(
   onEditRequest: (row: Row<CollectionData>) => void,
   onDuplicateRequest?: (row: Row<CollectionData>) => void,
   locale: string = 'en',
-  relationData: Record<string, Record<any, string>> = {}, translations?: any,
+  relationData: Record<string, Record<any, string>> = {}, 
+  translations?: any,
   collection?: string,
   data?: CollectionData[],
   columnVisibility?: VisibilityState,
@@ -972,6 +974,13 @@ export function generateColumns(
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-36">
               <DropdownMenuItem onClick={() => onEditRequest(row)}>{translations?.actions?.edit || "Edit"}</DropdownMenuItem>
+              {collection === 'roles' && row.original.name !== 'Administrator' && (
+                <DropdownMenuItem asChild>
+                  <Link href={`/admin/role-schema?role=${encodeURIComponent(row.original.name ?? row.original.uuid ?? '')}`}>
+                    {translations?.actions?.manageRoleSchema || "Manage role schema"}
+                  </Link>
+                </DropdownMenuItem>
+              )}
               {onDuplicateRequest && (
                 <DropdownMenuItem onClick={() => onDuplicateRequest(row)}>
                   {translations?.actions?.duplicate || "Duplicate"}

@@ -36,7 +36,8 @@ export const defaultT = {
   loading: "Loading {collection}...",
   actions: {
     view: "View",
-    edit: "Edit"
+    edit: "Edit",
+    manageRoleSchema: "Manage role schema"
   },
   delete: {
     selected: "Delete Selected",

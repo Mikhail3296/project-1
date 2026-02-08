@@ -291,19 +291,6 @@ export function withAllowedRoleGuard<T extends RequestContext>(handler: RouteHan
       })
     })
     
-    console.log('[withAllowedRoleGuard] Checking roles:', {
-      allowedRoles,
-      userRoleNames,
-      userRoleTitles,
-      hasAllowedRole,
-      userId: user.id,
-      email: user.email,
-      allRoles: user.roles.map(r => ({
-        name: r.name,
-        title: r.title,
-        uuid: r.uuid,
-      })),
-    })
     
     if (!hasAllowedRole) {
        console.warn('[withAllowedRoleGuard] Access denied:', {

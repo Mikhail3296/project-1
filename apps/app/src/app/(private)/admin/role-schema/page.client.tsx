@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useSearchParams } from "next/navigation"
-import { RoleCollectionSettings } from "@/components/admin/RoleCollectionSettings"
+import { RoleCollectionSettings } from "@/components/application-blocks/role-shema-settings/RoleCollectionSettings"
 import { AppSidebar } from "@/components/application-blocks/app-sidebar"
 import { AdminHeader } from "@/components/admin/AdminHeader"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
@@ -14,7 +14,7 @@ import { useDataTableMetaState } from "@/components/application-blocks/data-tabl
 export default function RoleSchemaPageClient() {
   const searchParams = useSearchParams()
   const roleFromUrl = searchParams.get("role") ?? ""
-  const { locale, translations } = useDataTableMetaState("roles")
+  const { locale, translations, supportedLanguageCodes } = useDataTableMetaState("roles")
   const t = (translations as any)?.roleSchema
 
   return (
@@ -32,7 +32,12 @@ export default function RoleSchemaPageClient() {
                 </Link>
               </Button>
             </div>
-            <RoleCollectionSettings initialRoleName={roleFromUrl} locale={locale} translations={t} />
+            <RoleCollectionSettings
+              initialRoleName={roleFromUrl}
+              locale={locale}
+              supportedLanguageCodes={supportedLanguageCodes}
+              translations={t}
+            />
           </main>
         </SidebarInset>
       </SidebarProvider>

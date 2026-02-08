@@ -359,24 +359,6 @@ export function useDataTableFetchCallbacks({
 
         setRelationData(relationDataMap)
 
-        setState((prev) => {
-          // Do not sync collection from API response — URL is the source of truth.
-          // Syncing collection here causes redirects when an older response (e.g. for "users")
-          // completes after the user has navigated to another collection (e.g. "roles").
-          
-          const newState :Partial<typeof prev> = {}
-          let hasChanges = false
-
-          if (JSON.stringify(json.state.filters) !== JSON.stringify(prev.filters)) {
-            newState.filters = json.state.filters
-            hasChanges = true
-          }
-
-          if (!hasChanges) {
-            return prev
-          }
-          return { ...prev, ...newState }
-        })
         setSchema(extendedColumns)
         if (!hasSearchOperators) {
           setTotal(json.schema.total)

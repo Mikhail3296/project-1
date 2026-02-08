@@ -1,4 +1,11 @@
-export type DbFilterOperator = "exclude" | "like" | "in" | "notIn" | "isNull" | "isNotNull" | "between" | "notBetween" | "gt" | "gte" | "lt" | "lte" | "eq" | "neq";
+export const DB_FILTER_OPERATORS = [
+  "exclude", "like", "in", "notIn", "isNull", "isNotNull",
+  "between", "notBetween", "gt", "gte", "lt", "lte", "eq", "neq",
+] as const;
+
+export type DbFilterOperator = (typeof DB_FILTER_OPERATORS)[number];
+
+export const DB_FILTER_OPERATORS_SET = new Set<string>(DB_FILTER_OPERATORS);
 
 export const ADMINISTRATOR_ROLE = "Administrator"
 

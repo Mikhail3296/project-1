@@ -11,7 +11,7 @@ export function useQuery<K extends ApiKey>(
   options?: { immediate?: boolean }
 ) {
   const [data, setData] = useState<ResponseOf<K> | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(() => (options?.immediate ?? true));
   const [error, setError] = useState<unknown>(null);
 
   const fetchData = useCallback(async () => {
@@ -24,8 +24,9 @@ export function useQuery<K extends ApiKey>(
       const url = urlBuilder(params);
 
       const res = await fetch(url, {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
       });
 
       if (!res.ok) throw new Error(res.statusText);

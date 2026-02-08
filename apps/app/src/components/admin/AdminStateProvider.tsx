@@ -154,7 +154,7 @@ function AdminStateProviderInner({
         return next
       }
       // Sync URL with replace (no history entry) - defer to useEffect to avoid render warnings
-      console.log(location)
+
       const params = new URLSearchParams()
       params.set("c", next.collection)
       params.set("p", String(next.page))
@@ -162,11 +162,11 @@ function AdminStateProviderInner({
       if (next.search) params.set("s", next.search)
       if (next.filters.length) params.set("f", JSON.stringify(next.filters))
       pendingUrlUpdateRef.current = `${pathname}?${params.toString()}`
-      console.log(pendingUrlUpdateRef.current)
       return next
     })
-  }, [pathname, router])
+  }, [ state])
 
+  
   // Push state with history entry (for navigation)
   const pushState = useCallback((partial: Partial<AdminState>) => {
     _setState((prev) => {
@@ -175,6 +175,7 @@ function AdminStateProviderInner({
       if (initialStateRef.current) {
         return next
       }
+      console.trace('pushState',location.href, next,state )
       // Sync URL with push (creates history entry) - defer to useEffect to avoid render warnings
       const params = new URLSearchParams()
       params.set("c", next.collection)

@@ -2,7 +2,9 @@ import { AuthenticatedRequestContext, withSuperAdminGuard } from '@/shared/api-g
 import { ALLOWED_ADMIN_COLLECTIONS } from '@/shared/collections'
 import { getCollection } from '@/shared/collections/getCollection'
 import { getRepository } from '@/shared/repositories/getRepository'
-import type { DbPaginatedResult, DbResult } from '@/shared/types/shared'
+
+import type { DbFilters, DbOrder, DbOrders, DbPaginatedResult, DbResult } from '@/shared/types/shared'
+import qs from 'qs'
 
 const jsonHeaders = { 'content-type': 'application/json' } as const
 
@@ -21,17 +23,28 @@ async function handleGet(context: AuthenticatedRequestContext): Promise<Response
   const page = Math.max(1, Number(url.searchParams.get('p') || url.searchParams.get('page') || 1))
   const limit = Math.max(1, Math.min(100, Number(url.searchParams.get('ps') || url.searchParams.get('limit') || 20)))
 
+  const queryObject= qs.parse(url.search.replace('?', '')) as unknown as {
+    filters?: DbFilters
+    orders?: DbOrders
+  }
+  const filtersParam = queryObject.filters || {} as DbFilters
+  const ordersParam:DbOrders =queryObject.orders|| {} as DbOrders
+
   try {
     const repo = getRepository(collection)
     const hasDeletedAt = 'deletedAt' in repo.schema
 
-    const filters = hasDeletedAt
-      ? { conditions: [{ field: 'deletedAt', operator: 'isNull' as const, values: [] }] }
-      : {}
-    const orders = { orders: [{ field: 'id', direction: 'desc' as const }] }
+    const baseConditions = hasDeletedAt
+      ? [{ field: 'deletedAt', operator: 'isNull' as const, values: [] as (string | number | boolean | null)[] }]
+      : []
+    const filters: DbFilters = {
+      conditions: [...baseConditions, ...(filtersParam.conditions ?? [])],
+    }
+
+
     const pagination = { page, limit }
 
-    const { docs: rows, pagination: pag } = await repo.getFiltered(filters, orders, pagination)
+    const { docs: rows, pagination: pag } = await repo.getFiltered(filters, ordersParam, pagination)
     const total = pag.total
     const collectionConfig = getCollection(collection)
 

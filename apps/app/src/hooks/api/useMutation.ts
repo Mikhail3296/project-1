@@ -22,8 +22,9 @@ export function useMutation<K extends ApiKey>(key: K) {
       const url = urlBuilder(params);
 
       const res = await fetch(url, {
-        method: apiMethods[key].method, // берём из apiMethods
-        headers: { 'Content-Type': 'application/json' },
+        method: apiMethods[key].method,
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: body ? JSON.stringify(body) : undefined,
       });
 

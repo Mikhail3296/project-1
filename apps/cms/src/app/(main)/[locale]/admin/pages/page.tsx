@@ -26,7 +26,7 @@ import {
 import { Plus, Edit, Trash2, Eye, Check, X, Image as ImageIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useNotifications } from '@/hooks/use-notifications';
-import { NotificationContainer } from '@/components/ui/notification-container';
+import { NotificationContainer } from '@/components/ui/notification-Container';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import Image from 'next/image';
 

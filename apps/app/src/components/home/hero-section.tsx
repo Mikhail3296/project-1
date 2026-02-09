@@ -56,7 +56,7 @@ export default function HeroSection() {
 
                             <AnimatedGroup
                                 variants={{
-                                    container: {
+                                    Container: {
                                         visible: {
                                             transition: {
                                                 staggerChildren: 0.05,

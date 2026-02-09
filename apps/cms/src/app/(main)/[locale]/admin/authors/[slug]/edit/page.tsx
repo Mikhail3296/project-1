@@ -13,7 +13,7 @@ import { useRouter, useParams } from 'next/navigation';
 import { useSlugValidation } from '@/hooks/use-slug-validation';
 import { textToSlug } from '@/lib/transliteration';
 import { useNotifications } from '@/hooks/use-notifications';
-import { NotificationContainer } from '@/components/ui/notification-container';
+import { NotificationContainer } from '@/components/ui/notification-Container';
 
 interface Author {
   slug: string;

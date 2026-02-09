@@ -135,7 +135,7 @@ export const InteractiveMermaid = memo(function InteractiveMermaid({
       )
         return;
 
-      // Calculate scale to fit container
+      // Calculate scale to fit Container
       const scaleX = wrapperRect.width / svgRect.width;
       const scaleY = wrapperRect.height / svgRect.height;
       const newScale = Math.min(scaleX, scaleY) * 0.95;
@@ -173,7 +173,7 @@ export const InteractiveMermaid = memo(function InteractiveMermaid({
 
   return (
     <div
-      className={`mermaid-diagram-container ${!enableZoom ? "no-zoom" : ""} ${isWheelActive ? "is-active" : ""}`}
+      className={`mermaid-diagram-Container ${!enableZoom ? "no-zoom" : ""} ${isWheelActive ? "is-active" : ""}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onMouseDown={() => setIsWheelActive(true)}
@@ -242,7 +242,7 @@ export const InteractiveMermaid = memo(function InteractiveMermaid({
                 >
                   <div
                     ref={mermaidRef}
-                    className="mermaid-svg-container"
+                    className="mermaid-svg-Container"
                     style={{
                       visibility:
                         renderState === "success" ? "visible" : "hidden",
@@ -289,7 +289,7 @@ export const InteractiveMermaid = memo(function InteractiveMermaid({
           >
             <div
               ref={mermaidRef}
-              className="mermaid-svg-container"
+              className="mermaid-svg-Container"
               style={{
                 visibility: renderState === "success" ? "visible" : "hidden",
                 display: "flex",

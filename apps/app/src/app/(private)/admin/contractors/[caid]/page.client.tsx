@@ -640,14 +640,14 @@ export default function ContractorDetailClient({
 
 // Wrapper component to add "Привязать" button next to "Add" button in DataTable
 function DataTableWithLinkButton({ onLinkClick }: { onLinkClick: () => void }) {
-  const containerRef = React.useRef<HTMLDivElement>(null)
+  const ContainerRef = React.useRef<HTMLDivElement>(null)
   
   React.useEffect(() => {
-    if (!containerRef.current) return
+    if (!ContainerRef.current) return
     
     const insertButton = () => {
-      // Find the container with buttons (ml-auto class)
-      const buttonsContainer = containerRef.current?.querySelector('.ml-auto.flex.items-center') as HTMLElement
+      // Find the Container with buttons (ml-auto class)
+      const buttonsContainer = ContainerRef.current?.querySelector('.ml-auto.flex.items-center') as HTMLElement
       if (!buttonsContainer) return
       
       // Check if button already exists
@@ -682,7 +682,7 @@ function DataTableWithLinkButton({ onLinkClick }: { onLinkClick: () => void }) {
         }
       }
       
-      // Fallback: find last button in container
+      // Fallback: find last button in Container
       if (!addButton) {
         const lastButton = buttonsContainer.querySelector('button:last-of-type') as HTMLElement
         if (lastButton) {
@@ -713,7 +713,7 @@ function DataTableWithLinkButton({ onLinkClick }: { onLinkClick: () => void }) {
         onLinkClick()
       }
       
-      // Insert AFTER the "Add" button in the same parent container
+      // Insert AFTER the "Add" button in the same parent Container
       if (addButton.nextSibling) {
         addButtonParent.insertBefore(buttonElement, addButton.nextSibling)
       } else {
@@ -732,8 +732,8 @@ function DataTableWithLinkButton({ onLinkClick }: { onLinkClick: () => void }) {
       insertButton()
     })
     
-    if (containerRef.current) {
-      observer.observe(containerRef.current, {
+    if (ContainerRef.current) {
+      observer.observe(ContainerRef.current, {
         childList: true,
         subtree: true
       })
@@ -743,7 +743,7 @@ function DataTableWithLinkButton({ onLinkClick }: { onLinkClick: () => void }) {
       clearTimeout(timeoutId)
       observer.disconnect()
       // Cleanup on unmount
-      const existingButton = containerRef.current?.querySelector('[data-link-button]')
+      const existingButton = ContainerRef.current?.querySelector('[data-link-button]')
       if (existingButton) {
         existingButton.remove()
       }
@@ -751,7 +751,7 @@ function DataTableWithLinkButton({ onLinkClick }: { onLinkClick: () => void }) {
   }, [onLinkClick])
   
   return (
-    <div ref={containerRef}>
+    <div ref={ContainerRef}>
       <DataTable />
     </div>
   )
@@ -842,16 +842,16 @@ function LinkEntityTable({
       }
     }
     
-    const container = tableContainerRef.current
-    if (container) {
+    const Container = tableContainerRef.current
+    if (Container) {
       // Use a small delay to ensure table is rendered
       const timeoutId = setTimeout(() => {
-        container.addEventListener('click', handleRowClick)
+        Container.addEventListener('click', handleRowClick)
       }, 200)
       
       return () => {
         clearTimeout(timeoutId)
-        container.removeEventListener('click', handleRowClick)
+        Container.removeEventListener('click', handleRowClick)
       }
     }
   }, [onSelect, allData])
@@ -975,16 +975,16 @@ function LinkContactTable({
       }
     }
     
-    const container = tableContainerRef.current
-    if (container) {
+    const Container = tableContainerRef.current
+    if (Container) {
       // Use a small delay to ensure table is rendered
       const timeoutId = setTimeout(() => {
-        container.addEventListener('click', handleRowClick)
+        Container.addEventListener('click', handleRowClick)
       }, 200)
       
       return () => {
         clearTimeout(timeoutId)
-        container.removeEventListener('click', handleRowClick)
+        Container.removeEventListener('click', handleRowClick)
       }
     }
   }, [onSelect, allData])

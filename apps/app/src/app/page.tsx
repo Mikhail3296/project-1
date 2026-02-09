@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container } from "@/components/misc/layout/Container";
+import { Container } from "@/packages/components/misc/layout/сontainer";
 import Hero01 from "@/components/blocks-app/Hero01";
 import { Settings } from "lucide-react";
 

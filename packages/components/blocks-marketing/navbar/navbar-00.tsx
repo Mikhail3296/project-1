@@ -1,0 +1,271 @@
+"use client";
+
+import { ChevronDown, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+import { cn } from "@/lib/utils";
+
+import { Container } from "@/components/blocks-marketing/Container";
+import { Logo } from "@/components/misc/logo/logo";
+import { Button } from "@/components/ui/button";
+import { useTranslations } from "@/hooks/use-translations";
+import { pageRoutes, pageGroups, socialLinks } from "@/packages/content/nav-config";
+
+type SubmenuKey = "main" | "products" | "technical" | "social" | null;
+
+interface Navbar00Props {
+  className?: string;
+}
+
+function buildHref(route: string, locale: string | undefined): string {
+  if (!locale) return route;
+  return route === "/" ? `/${locale}` : `/${locale}${route}`;
+}
+
+const Navbar00 = ({ className }: Navbar00Props) => {
+  const { translations, locale } = useTranslations();
+  const [open, setOpen] = useState(false);
+  const [submenu, setSubmenu] = useState<SubmenuKey>(null);
+  const [openDropdownKey, setOpenDropdownKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (open && typeof document !== "undefined") {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+  }, [open]);
+
+  const navGroups = pageGroups.map((group) => ({
+    key: group.key,
+    title: translations?.footer?.groups?.[group.key] || group.key,
+    items: group.pages
+      .map((pageKey) => {
+        const title = translations?.pages?.[pageKey]?.title;
+        const href = pageRoutes[pageKey];
+        if (!title || href === undefined) return null;
+        return { title, href: buildHref(href, locale) };
+      })
+      .filter((item): item is { title: string; href: string } => item !== null),
+  }));
+
+  const socialTitle = translations?.footer?.groups?.social_networks || "Social Networks";
+  const socialItems = socialLinks.map((item) => ({
+    title: translations?.footer?.social?.[item.id] || item.label,
+    href: item.href,
+  }));
+
+  return (
+    <section className={cn("sticky top-0 inset-x-0 z-20 bg-background", className)}>
+      <Container>
+        <div className="flex w-full items-center justify-between gap-12 py-4">
+          {/* Logo */}
+          <div>
+            <Link href={buildHref("/", locale)}>
+              <Logo className="h-7" />
+            </Link>
+          </div>
+
+          <div className="hidden lg:flex flex-1 list-none items-center justify-center space-x-1">
+            {navGroups.map((group) => (
+              <div
+                key={group.key}
+                className="relative inline-block"
+                onMouseEnter={() => setOpenDropdownKey(group.key)}
+                onMouseLeave={() => setOpenDropdownKey(null)}
+              >
+                <button
+                  type="button"
+                  className="inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
+                  {group.title}
+                  <ChevronDown className="ml-1 size-3 opacity-50" />
+                </button>
+                {openDropdownKey === group.key && (
+                  <div className="absolute left-1/2 top-full z-50 mt-0 -translate-x-1/2 rounded-md border bg-popover p-4 text-popover-foreground shadow-md">
+                    <div className="grid min-w-[320px] grid-cols-2 gap-x-6 gap-y-1">
+                    {group.items.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="block cursor-pointer rounded-md px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                      >
+                        {item.title}
+                      </Link>
+                    ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+            <div
+              className="relative inline-block"
+              onMouseEnter={() => setOpenDropdownKey("social")}
+              onMouseLeave={() => setOpenDropdownKey(null)}
+            >
+              <button
+                type="button"
+                className="inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+              >
+                {socialTitle}
+                <ChevronDown className="ml-1 size-3 opacity-50" />
+              </button>
+              {openDropdownKey === "social" && (
+                <div className="absolute left-1/2 top-full z-50 mt-0 -translate-x-1/2 rounded-md border bg-popover p-4 text-popover-foreground shadow-md">
+                  <div className="grid min-w-[160px] grid-cols-2 gap-1">
+                    {socialItems.map((item) => (
+                      <a
+                        key={item.title}
+                        href={item.href}
+                        className="block cursor-pointer rounded-md px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                      >
+                        {item.title}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="hidden items-center gap-2 lg:flex">
+            <Button variant="ghost" asChild>
+              <Link href={buildHref("/sign-in", locale)}>Login</Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link href={buildHref("/sign-up", locale)}>
+                Start now
+                <ChevronRight className="size-4" />
+              </Link>
+            </Button>
+          </div>
+          <div className="flex items-center gap-4 lg:hidden">
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label="Main Menu"
+                onClick={() => {
+                  if (open) {
+                    setOpen(false);
+                    setSubmenu(null);
+                  } else {
+                    setOpen(true);
+                  }
+                }}
+              >
+                {!open && <Menu className="size-4" />}
+                {open && <X className="size-4" />}
+              </Button>
+            </div>
+          </div>
+
+          {/* Mobile Menu (Root) */}
+          {open && !submenu && (
+            <div className="fixed inset-0 top-[72px] flex h-[calc(100vh-72px)] w-full flex-col overflow-y-auto overscroll-contain border-t border-border bg-background lg:hidden">
+              <div>
+                {navGroups.map((group) => (
+                  <button
+                    key={group.key}
+                    type="button"
+                    className="flex w-full items-center border-b border-border px-8 py-7 text-left"
+                    onClick={() => setSubmenu(group.key === "main" ? "main" : group.key === "Products" ? "products" : "technical")}
+                  >
+                    <span className="flex-1">{group.title}</span>
+                    <span className="shrink-0">
+                      <ChevronRight className="size-4" />
+                    </span>
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className="flex w-full items-center border-b border-border px-8 py-7 text-left"
+                  onClick={() => setSubmenu("social")}
+                >
+                  <span className="flex-1">{socialTitle}</span>
+                  <span className="shrink-0">
+                    <ChevronRight className="size-4" />
+                  </span>
+                </button>
+              </div>
+              <div className="mx-[2rem] mt-auto flex flex-col gap-4 py-12">
+                <Button variant="outline" className="relative" size="lg" asChild>
+                  <Link href={buildHref("/sign-in", locale)}>Login</Link>
+                </Button>
+                <Button className="relative" size="lg" asChild>
+                  <Link href={buildHref("/sign-up", locale)}>Start now</Link>
+                </Button>
+              </div>
+            </div>
+          )}
+          {/* Mobile Menu > Main / Products / Technical */}
+          {open && submenu && submenu !== "social" && (() => {
+            const group = navGroups.find(
+              (g) =>
+                (submenu === "main" && g.key === "main") ||
+                (submenu === "products" && g.key === "Products") ||
+                (submenu === "technical" && g.key === "Technical")
+            );
+            if (!group) return null;
+            return (
+              <div className="fixed inset-0 top-[72px] flex h-[calc(100vh-72px)] w-full flex-col overflow-y-auto overscroll-contain border-t border-border bg-background lg:hidden">
+                <Button
+                  variant="outline"
+                  className="m-4 w-fit"
+                  onClick={() => setSubmenu(null)}
+                >
+                  <ChevronLeft className="mr-2 size-4" />
+                  Back
+                </Button>
+                <div className="px-8 py-3.5 text-xs tracking-widest text-muted-foreground uppercase">
+                  {group.title}
+                </div>
+                <div>
+                  {group.items.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="flex w-full items-center border-t border-border px-8 py-7 text-left hover:bg-accent"
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.title}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
+          {/* Mobile Menu > Social Networks */}
+          {open && submenu === "social" && (
+            <div className="fixed inset-0 top-[72px] flex h-[calc(100vh-72px)] w-full flex-col overflow-y-auto overscroll-contain border-t border-border bg-background lg:hidden">
+              <Button
+                variant="outline"
+                className="m-4 w-fit"
+                onClick={() => setSubmenu(null)}
+              >
+                <ChevronLeft className="mr-2 size-4" />
+                Back
+              </Button>
+              <div className="px-8 py-3.5 text-xs tracking-widest text-muted-foreground uppercase">
+                {socialTitle}
+              </div>
+              <div>
+                {socialItems.map((item) => (
+                  <a
+                    key={item.title}
+                    href={item.href}
+                    className="flex w-full items-center border-t border-border px-8 py-7 text-left hover:bg-accent"
+                  >
+                    {item.title}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+      </Container>
+    </section>
+  );
+};
+
+export { Navbar00 };

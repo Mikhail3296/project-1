@@ -2,14 +2,14 @@ import React from "react"
 import { DataTable } from "../data-table"
 
 export function DataTableWithLinkButton({ onLinkClick }: { onLinkClick: () => void }) {
-    const containerRef = React.useRef<HTMLDivElement>(null)
+    const ContainerRef = React.useRef<HTMLDivElement>(null)
     
     React.useEffect(() => {
-      if (!containerRef.current) return
+      if (!ContainerRef.current) return
       
       const insertButton = () => {
-        // Find the container with buttons (ml-auto class)
-        const buttonsContainer = containerRef.current?.querySelector('.ml-auto.flex.items-center') as HTMLElement
+        // Find the Container with buttons (ml-auto class)
+        const buttonsContainer = ContainerRef.current?.querySelector('.ml-auto.flex.items-center') as HTMLElement
         if (!buttonsContainer) return
         
         // Check if button already exists
@@ -44,7 +44,7 @@ export function DataTableWithLinkButton({ onLinkClick }: { onLinkClick: () => vo
           }
         }
         
-        // Fallback: find last button in container
+        // Fallback: find last button in Container
         if (!addButton) {
           const lastButton = buttonsContainer.querySelector('button:last-of-type') as HTMLElement
           if (lastButton) {
@@ -75,7 +75,7 @@ export function DataTableWithLinkButton({ onLinkClick }: { onLinkClick: () => vo
           onLinkClick()
         }
         
-        // Insert AFTER the "Add" button in the same parent container
+        // Insert AFTER the "Add" button in the same parent Container
         if (addButton.nextSibling) {
           addButtonParent.insertBefore(buttonElement, addButton.nextSibling)
         } else {
@@ -94,8 +94,8 @@ export function DataTableWithLinkButton({ onLinkClick }: { onLinkClick: () => vo
         insertButton()
       })
       
-      if (containerRef.current) {
-        observer.observe(containerRef.current, {
+      if (ContainerRef.current) {
+        observer.observe(ContainerRef.current, {
           childList: true,
           subtree: true
         })
@@ -105,7 +105,7 @@ export function DataTableWithLinkButton({ onLinkClick }: { onLinkClick: () => vo
         clearTimeout(timeoutId)
         observer.disconnect()
         // Cleanup on unmount
-        const existingButton = containerRef.current?.querySelector('[data-link-button]')
+        const existingButton = ContainerRef.current?.querySelector('[data-link-button]')
         if (existingButton) {
           existingButton.remove()
         }
@@ -113,7 +113,7 @@ export function DataTableWithLinkButton({ onLinkClick }: { onLinkClick: () => vo
     }, [onLinkClick])
     
     return (
-      <div ref={containerRef}>
+      <div ref={ContainerRef}>
         <DataTable />
       </div>
     )

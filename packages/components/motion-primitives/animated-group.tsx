@@ -8,7 +8,7 @@ export type AnimatedGroupProps = {
     children: ReactNode
     className?: string
     variants?: {
-        container?: Variants
+        Container?: Variants
         item?: Variants
     }
     preset?: PresetType
@@ -92,9 +92,9 @@ const addDefaultVariants = (variants: Variants) => ({
 function AnimatedGroup({ children, className, variants, preset, as = 'div', asChild = 'div' }: AnimatedGroupProps) {
     const selectedVariants = {
         item: addDefaultVariants(preset ? presetVariants[preset] : {}),
-        container: addDefaultVariants(defaultContainerVariants),
+        Container: addDefaultVariants(defaultContainerVariants),
     }
-    const containerVariants = variants?.container || selectedVariants.container
+    const ContainerVariants = variants?.Container || selectedVariants.Container
     const itemVariants = variants?.item || selectedVariants.item
 
     // Use conditional rendering with built-in motion components to avoid deprecated motion() function
@@ -119,7 +119,7 @@ function AnimatedGroup({ children, className, variants, preset, as = 'div', asCh
         <MotionComponent
             initial="hidden"
             animate="visible"
-            variants={containerVariants}
+            variants={ContainerVariants}
             className={className}>
             {React.Children.map(children, (child, index) => (
                 <MotionChild

@@ -175,7 +175,7 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
 
   return (
     <div className="my-6 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border">
-      <div ref={ref} className="mermaid-container" />
+      <div ref={ref} className="mermaid-Container" />
     </div>
   );
 }

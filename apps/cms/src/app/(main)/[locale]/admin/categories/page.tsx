@@ -26,7 +26,7 @@ import {
 import { Plus, Edit, Trash2, Eye, Check, X } from 'lucide-react';
 import Link from 'next/link';
 import { useNotifications } from '@/hooks/use-notifications';
-import { NotificationContainer } from '@/components/ui/notification-container';
+import { NotificationContainer } from '@/components/ui/notification-Container';
 
 interface Category {
   slug: string;

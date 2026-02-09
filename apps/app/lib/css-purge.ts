@@ -4,7 +4,7 @@ export const purgeUnusedCSS = () => {
 
   // List of critical CSS classes that should never be purged
   const criticalClasses = [
-    'container', 'mx-auto', 'px-4', 'py-8', 'text-center', 'text-left',
+    'Container', 'mx-auto', 'px-4', 'py-8', 'text-center', 'text-left',
     'bg-red-500', 'bg-white', 'text-white', 'text-black', 'font-bold',
     'rounded', 'shadow', 'flex', 'grid', 'hidden', 'block', 'inline',
     'w-full', 'h-full', 'min-h-screen', 'max-w-4xl', 'space-y-4',

@@ -235,7 +235,7 @@ function Sidebar({
         )}
       />
       <div
-        data-slot="sidebar-container"
+        data-slot="sidebar-Container"
         className={cn(
           "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex",
           side === "left"

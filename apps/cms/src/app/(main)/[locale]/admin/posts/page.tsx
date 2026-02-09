@@ -27,7 +27,7 @@ import {
 import { Plus, Edit, Trash2, Eye, Check, X, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { useNotifications } from '@/hooks/use-notifications';
-import { NotificationContainer } from '@/components/ui/notification-container';
+import { NotificationContainer } from '@/components/ui/notification-Container';
 import { CategoryFilter } from '@/components/blocks-app/cms/CategoryFilter';
 import {
   Pagination,

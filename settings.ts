@@ -4,10 +4,11 @@ export const PROJECT_SETTINGS = {
   defaultLanguage: 'en',
   defaultTheme: 'light' as 'light' | 'dark',
   supportedThemes: ['light', 'dark',],
+  logoVersion: 1,
 } as const;
 
 export const LAYOUT_CONFIG = {
-  containerWidth: '1440px',
+  ContainerWidth: '1440px',
 } as const;
 
 export const LANGUAGES = [

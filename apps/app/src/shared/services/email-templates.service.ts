@@ -53,7 +53,7 @@ const buildEmailBase = (content: string): string => {
   <!--[if !mso]><!-->
   <style type="text/css">
     @media only screen and (max-width: 600px) {
-      .email-container { width: 100% !important; }
+      .email-Container { width: 100% !important; }
       .email-content { padding: 20px !important; }
     }
   </style>

@@ -50,12 +50,20 @@ import { VideoClient } from "./packages/components/pages/VideoClient";
 import { WholesaleClient } from "./packages/components/pages/WholesaleClient";
 import { WishlistClient } from "./packages/components/pages/WishlistClient";
 import {NotFoundClient} from "./packages/components/pages/NotFoundClient";
+import FAQ01 from "./packages/components/blocks-marketing/faq/faq-01";
 
 export type PublicPageComponent = ((props?: Record<string, unknown>) => React.JSX.Element) | null | undefined;
 export type PubliPagesComponent = Record<string, PublicPageComponent>;
 
 export const PUBLIC_PAGES_COMPONENTS: PubliPagesComponent = {
-  about: (props) => <AboutClient {...(props as unknown as AboutClientProps)} />,
+  /**
+   * example
+   */
+  about: (props) => (
+    <div className="flex-1">
+      <FAQ01/>
+    </div>
+  ),
   home: () => <HomeClient />,
   ads: (props) => <AdsClient {...(props as { title: string; description: string })} />,
   "affiliate-program": (props) => <AffiliateProgramClient {...(props as { title: string; description: string })} />,

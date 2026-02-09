@@ -1,7 +1,7 @@
 import type { SortingState } from '@tanstack/react-table';
 import type { OLAPSettings } from '@/shared/collections/BaseCollection';
 import type { LanguageCode } from '@/settings';
-import { NewSetting, Role, Setting } from '../schema';
+import { Journal, NewSetting, Role, Setting } from '../schema';
 
 
 export interface RoleSchemaSetting extends Setting{
@@ -16,15 +16,14 @@ export interface NewRoleSchemaSetting extends NewSetting{
  * Attribute format: role_schema_{roleName}
  */
 export interface RoleSchemaDataIn {
-  roleName: Role['name'],
-  /** List of collection names available for the role */
-  collections: string[];
-  /** Optional per-collection config (visibility, etc.) */
-  collectionsConfig?: Record<string, RoleCollectionConfig>;
+  roleName?: string;
+
+  /** Per-collection config list */
+  collectionsConfig?: RoleCollectionConfig[];
   /** Cabinet config (title, base_url, redirectUrlAfterLogin) */
   cabinet?: RoleCabinetConfig;
-  base_url?: string
-  auth_redirect_url?: string
+  base_url?: string;
+  auth_redirect_url?: string;
 }
 /** Multilang value: object with keys = language codes from settings (LANGUAGES), value = string per locale */
 export type MultilangValue = Partial<Record<LanguageCode, string>>;
@@ -56,8 +55,9 @@ export interface RoleCollectionColumnsConfig {
  * Stored in settings.dataIn (collectionsConfig).
  */
 export interface RoleCollectionConfig {
+  collectionName: string
   /** Override collection title for this role */
-  __title?: string;
+  __title?: MultilangValue;
   /** Override default sorting */
   __defaultSort?: SortingState;
   /** OLAP tabs config (stored in DB, returned by getOLAP) */
@@ -68,7 +68,19 @@ export interface RoleCollectionConfig {
   columns?: RoleCollectionColumnsConfig;
 }
 
+export interface RoleSchemaChangesJournalLog extends Journal{
+  dataIn:RoleSchemaChangesJournalLogDatain
+  action: RoleSchemaSettingUpdateAction
+}
 
+export type RoleSchemaSettingUpdateAction = 'ROLE_SCHEMA_SETTINGS_UPDATE_ACTION'
+
+export interface RoleSchemaChangesJournalLogDatain{
+    details: {
+      old_value: RoleSchemaSetting;
+      newValue: RoleSchemaSetting;
+    };
+}
 /**
  * Builds the settings attribute key for role schema.
  * @example getRoleSchemaAttribute('Manager') => 'role_schema_Manager'
@@ -76,3 +88,5 @@ export interface RoleCollectionConfig {
 export function getRoleSchemaAttribute(roleName: string): string {
   return `role_schema_${roleName}`;
 }
+
+

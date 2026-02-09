@@ -6,7 +6,7 @@ import type { DbResult } from '@/shared/types/shared'
 const jsonHeaders = { 'content-type': 'application/json' } as const
 
 async function handlePut(context: AuthenticatedRequestContext): Promise<Response> {
-  const { request } = context
+  const { request, user } = context
 
   try {
     const body = (await request.json()) as { uuid?: string; dataIn?: RoleSchemaDataIn }
@@ -27,7 +27,8 @@ async function handlePut(context: AuthenticatedRequestContext): Promise<Response
     }
 
     const service = RoleCollectionSchemaService.getInstance()
-    const setting = await service.saveRoleSchemaSettings(uuid, dataIn)
+    const userId = user?.id ?? null
+    const setting = await service.saveRoleSchemaSettings(uuid, dataIn, userId)
 
     const responseBody: DbResult<unknown> = { success: true, doc: setting }
     return new Response(JSON.stringify(responseBody), {

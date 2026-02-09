@@ -20,26 +20,66 @@ import {
 
 import { Button } from "@/components/ui/button"
 
-import { Check, ChevronsUpDown } from "lucide-react"
-// Multiselect Component for filter fields
+import { Check, ChevronsUpDown, X } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+
+export type ColumnFilterMultiselectTriggerVariant = "count" | "badges"
+
 export function ColumnFilterMultiselect({
   options,
   value,
   onValueChange,
   placeholder,
   translations,
+  triggerVariant = "count",
 }: {
   options: Array<{ value: string; label: string }>
   value: string[]
   onValueChange: (value: string[]) => void
   placeholder?: string
   translations?: any
+  triggerVariant?: ColumnFilterMultiselectTriggerVariant
 }) {
   const [open, setOpen] = React.useState(false)
 
   const selectedValues = Array.isArray(value) ? value : []
   const selectedOptions = options.filter((opt) => selectedValues.includes(opt.value))
   const t = translations?.dataTable || translations
+
+  const handleRemove = (e: React.MouseEvent, valueToRemove: string) => {
+    e.stopPropagation()
+    onValueChange(selectedValues.filter((v) => v !== valueToRemove))
+  }
+
+  const triggerContent =
+    triggerVariant === "badges" && selectedOptions.length > 0 ? (
+      <div className="flex flex-wrap gap-1.5 flex-1 min-w-0">
+        {selectedOptions.map((opt) => (
+          <Badge
+            key={opt.value}
+            variant="secondary"
+            className="gap-1 pr-1 py-0.5 font-normal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {opt.label}
+            <button
+              type="button"
+              aria-label={`Remove ${opt.label}`}
+              className="rounded-full hover:bg-muted-foreground/20 p-0.5"
+              onClick={(e) => handleRemove(e, opt.value)}
+            >
+              <X className="h-3 w-3" />
+            </button>
+          </Badge>
+        ))}
+      </div>
+    ) : (
+      <span className="truncate">
+        {selectedOptions.length > 0
+          ? `${selectedOptions.length} ${t?.form?.selected || "selected"}`
+          : placeholder || t?.form?.selectPlaceholder || "Select..."}
+      </span>
+    )
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -48,14 +88,10 @@ export function ColumnFilterMultiselect({
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-full justify-between h-7 text-xs"
+          className="w-full justify-between h-auto min-h-9 text-xs"
         >
-          <span className="truncate">
-            {selectedOptions.length > 0
-              ? `${selectedOptions.length} ${t?.form?.selected || "selected"}`
-              : placeholder || t?.form?.selectPlaceholder || "Select..."}
-          </span>
-          {selectedOptions.length === 0 && (
+          {triggerContent}
+          {(selectedOptions.length === 0 || triggerVariant === "badges") && (
             <ChevronsUpDown className="ml-2 h-3 w-3 shrink-0 opacity-50" />
           )}
         </Button>

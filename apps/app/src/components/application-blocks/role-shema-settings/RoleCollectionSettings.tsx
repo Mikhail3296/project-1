@@ -32,7 +32,9 @@ import { RoleCabinetSection } from "./RoleCabinetSection"
 import { RoleCollectionCrudSettings } from "./RoleCollectionCrudSettings"
 import { RoleCollectionColumnsSettings } from "./RoleCollectionColumnsSettings"
 import { RoleCollectionOlapSettings } from "./RoleCollectionOlapSettings"
-import { MultilangTextInputs } from "./MultilangTextInputs"
+import { RoleCollectionConfigSettings } from "./RoleCollectionConfigSettings"
+import { MultilangLocaleProvider } from "./MultilangLocaleContext"
+
 
 function getRoleDisplayTitle(role: Role, locale: string): string {
   if (!role.title) return role.name ?? ""
@@ -82,9 +84,8 @@ interface RoleCollectionSettingsProps {
 }
 
 const getDefaultDataIn = (roleName: string): RoleSchemaDataIn => ({
-  roleName: roleName || (null as RoleSchemaDataIn["roleName"]),
-  collections: [],
-  collectionsConfig: {},
+  roleName: roleName || undefined,
+  collectionsConfig: [],
 })
 
 export function RoleCollectionSettings({
@@ -101,7 +102,7 @@ export function RoleCollectionSettings({
     getDefaultDataIn(initialRoleName)
   )
   const [error, setError] = React.useState<string | undefined>()
-  const [setting, setSetting] = React.useState<RoleSchemaSetting| undefined>()
+  const [setting, setSetting] = React.useState<RoleSchemaSetting | undefined>()
 
   const attribute = React.useMemo(
     () => (selectedRoleName ? getRoleSchemaAttribute(selectedRoleName) : ""),
@@ -109,7 +110,7 @@ export function RoleCollectionSettings({
   )
 
   const getSettingFilters = React.useMemo<DbFilters>(
-    (): DbFilters  =>
+    (): DbFilters =>
       attribute
         ? { conditions: [{ field: "attribute", operator: "eq", values: [attribute] }] }
         : {},
@@ -176,25 +177,31 @@ export function RoleCollectionSettings({
     if (initialRoleName) setSelectedRoleName(initialRoleName)
   }, [initialRoleName])
 
+  const syncedSettingUuidRef = React.useRef<string | undefined>(undefined)
   React.useEffect(() => {
-    if (!setting) {
+    if (!attribute) return
+    if (setting?.attribute === attribute && setting?.dataIn) {
+      if (syncedSettingUuidRef.current !== setting.uuid) {
+        syncedSettingUuidRef.current = setting.uuid || undefined
+        const raw = setting.dataIn as unknown as Record<string, unknown>
+        const roleName: string =
+          (typeof raw.roleName === "string" ? raw.roleName : selectedRoleName) || ""
+        const payload: RoleSchemaDataIn = {
+          roleName,
+          collectionsConfig: (raw.collectionsConfig ?? undefined) as RoleSchemaDataIn["collectionsConfig"],
+          cabinet: (raw.cabinet ?? undefined) as RoleSchemaDataIn["cabinet"],
+          base_url: (raw.base_url ?? undefined) as string | undefined,
+          auth_redirect_url: (raw.auth_redirect_url ?? undefined) as string | undefined,
+        }
+        setLocalDataIn(payload)
+      }
+    } else {
+      syncedSettingUuidRef.current = undefined
       setLocalDataIn(getDefaultDataIn(selectedRoleName))
-      setActiveCollectionName(null)
-      return
     }
-    const dataIn = (setting.dataIn as RoleSchemaDataIn | null | undefined) ?? getDefaultDataIn(selectedRoleName)
-    setLocalDataIn({
-      roleName: (dataIn.roleName ?? selectedRoleName) as RoleSchemaDataIn["roleName"],
-      collections: dataIn.collections ?? [],
-      collectionsConfig: dataIn.collectionsConfig ?? {},
-      cabinet: dataIn.cabinet,
-      base_url: dataIn.base_url,
-      auth_redirect_url: dataIn.auth_redirect_url,
-    })
-    setActiveCollectionName((prev) =>
-      prev && (dataIn.collections ?? []).includes(prev) ? prev : (dataIn.collections?.[0] ?? null)
-    )
-  }, [setting, selectedRoleName])
+  }, [attribute, setting?.uuid, setting?.attribute, setting?.dataIn, selectedRoleName])
+
+
 
   const saveMutation = useMutation("saveRoleSchemaSetting")
 
@@ -214,7 +221,7 @@ export function RoleCollectionSettings({
   }, [setting?.uuid, localDataIn, selectedRoleName, saveMutation, refetchSettings])
 
   const saving = saveMutation.loading
-  
+
 
   const setCabinet = React.useCallback(
     (cabinet: RoleSchemaSetting) => {
@@ -223,41 +230,19 @@ export function RoleCollectionSettings({
     []
   )
 
-  const addCollection = React.useCallback(() => {
-    const name = newCollectionInput.trim()
-    if (!name || localDataIn.collections.includes(name)) return
-    setLocalDataIn((prev) => ({
-      ...prev,
-      collections: [...prev.collections, name],
-      collectionsConfig: { ...prev.collectionsConfig, [name]: { crud: { read: true } } },
-    }))
-    setNewCollectionInput("")
-    setActiveCollectionName(name)
-  }, [newCollectionInput, localDataIn.collections, localDataIn.collectionsConfig])
+  const currentCollections = React.useMemo(() => {
+    const fromSetting = (setting?.dataIn as RoleSchemaDataIn)?.collectionsConfig ?? []
+    const fromLocal = localDataIn.collectionsConfig ?? []
+    return fromLocal.length > 0 ? fromLocal : fromSetting
+  }, [setting?.dataIn, localDataIn.collectionsConfig])
 
-  const removeCollection = React.useCallback((name: string) => {
-    setLocalDataIn((prev) => ({
-      ...prev,
-      collections: prev.collections.filter((c) => c !== name),
-      collectionsConfig: (() => {
-        const next = { ...prev.collectionsConfig }
-        delete next[name]
-        return next
-      })(),
-    }))
-    setActiveCollectionName((prev) => (prev === name ? null : prev))
-  }, [])
+  const setCollections = React.useCallback(
+    (collections: RoleCollectionConfig[]) => {
+      setLocalDataIn((prev) => ({ ...prev, collectionsConfig: collections }))
+    },
+    []
+  )
 
-  const setActiveCollectionConfig = React.useCallback((name: string, config: RoleCollectionConfig) => {
-    setLocalDataIn((prev) => ({
-      ...prev,
-      collectionsConfig: { ...prev.collectionsConfig, [name]: config },
-    }))
-  }, [])
-
-  const activeConfig = activeCollectionName
-    ? localDataIn.collectionsConfig?.[activeCollectionName]
-    : undefined
 
   return (
     <Card>
@@ -309,6 +294,7 @@ export function RoleCollectionSettings({
                 <span>{t?.loadingSettings ?? "Loading settings..."}</span>
               </div>
             ) : (
+              <MultilangLocaleProvider supportedLanguageCodes={supportedLanguageCodes}>
               <div className="space-y-6">
                 {/* Cabinet */}
                 <div className="space-y-2">
@@ -317,12 +303,12 @@ export function RoleCollectionSettings({
                     cabinet={
                       setting
                         ? ({
-                            ...setting,
-                            dataIn: {
-                              ...(setting.dataIn as RoleSchemaDataIn),
-                              ...localDataIn,
-                            },
-                          } as RoleSchemaSetting)
+                          ...setting,
+                          dataIn: {
+                            ...(setting.dataIn as RoleSchemaDataIn),
+                            ...localDataIn,
+                          },
+                        } as RoleSchemaSetting)
                         : undefined
                     }
                     onChange={setCabinet}
@@ -337,109 +323,21 @@ export function RoleCollectionSettings({
                   />
                 </div>
 
-                {/* Collections list */}
-                <div className="space-y-2">
-                  <Label>{t?.collectionsLabel ?? "Collections"}</Label>
-                  <div className="flex flex-wrap gap-2">
-                    {localDataIn.collections.map((name) => (
-                      <Badge
-                        key={name}
-                        variant={activeCollectionName === name ? "default" : "secondary"}
-                        className="cursor-pointer gap-1"
-                        onClick={() => setActiveCollectionName(name)}
-                      >
-                        {name}
-                        <button
-                          type="button"
-                          className="rounded-full p-0.5 hover:bg-muted-foreground/20"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            removeCollection(name)
-                          }}
-                        >
-                          <IconX className="h-3 w-3" />
-                        </button>
-                      </Badge>
-                    ))}
-                  </div>
-                  <div className="flex gap-2">
-                    <Input
-                      value={newCollectionInput}
-                      onChange={(e) => setNewCollectionInput(e.target.value)}
-                      placeholder={t?.collectionsPlaceholder ?? "humans, deals, products"}
-                      onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addCollection())}
-                    />
-                    <Button variant="outline" onClick={addCollection}>
-                      {t?.addCollection ?? "Add"}
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Active collection config */}
-                {activeCollectionName && (
-                  <div className="space-y-4 rounded-lg border p-4">
-                    <Label className="text-base">
-                      {t?.activeCollection ?? "Active collection"}: {activeCollectionName}
-                    </Label>
-                    <div className="space-y-2">
-                      <Label className="text-sm">{t?.collectionTitle ?? "Collection title"}</Label>
-                      <MultilangTextInputs
-                        value={(() => {
-                          const v = activeConfig?.__title
-                          if (v == null) return undefined
-                          if (typeof v === "object" && !Array.isArray(v)) return v as MultilangValue
-                          if (typeof v === "string") {
-                            try {
-                              const p = JSON.parse(v) as unknown
-                              return (typeof p === "object" && p !== null && !Array.isArray(p) ? p : {}) as MultilangValue
-                            } catch {
-                              return {}
-                            }
-                          }
-                          return undefined
-                        })()}
-                        onChange={(value) =>
-                          setActiveCollectionConfig(activeCollectionName, {
-                            ...activeConfig,
-                            __title: JSON.stringify(value),
-                          })
-                        }
-                        supportedLanguageCodes={supportedLanguageCodes}
-                      />
-                    </div>
-                    {/* <RoleCollectionCrudSettings
-                      crud={activeConfig?.crud}
-                      onChange={(crud) =>
-                        setActiveCollectionConfig(activeCollectionName, {
-                          ...activeConfig,
-                          crud: { ...crud, read: true },
-                        })
-                      }
-                    /> */}
-                    <div className="space-y-2">
-                      <Label className="text-sm">Columns</Label>
-                      {/* <RoleCollectionColumnsSettings
-                        collectionName={activeCollectionName}
-                        columns={activeConfig?.columns}
-                        onChange={(columns) =>
-                          setActiveCollectionConfig(activeCollectionName, { ...activeConfig, columns })
-                        }
-                      /> */}
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="text-sm">OLAP</Label>
-                      {/* <RoleCollectionOlapSettings
-                        collectionName={activeCollectionName}
-                        olap={activeConfig?.olap}
-                        onChange={(olap) =>
-                          setActiveCollectionConfig(activeCollectionName, { ...activeConfig, olap })
-                        }
-                        supportedLanguageCodes={supportedLanguageCodes}
-                      /> */}
-                    </div>
-                  </div>
-                )}
-
+                <CardHeader>
+                  <CardTitle>{t?.cardTitle ?? "Role & cabinet settings"}</CardTitle>
+                  <CardDescription>
+                    {t?.cardDescription ?? "Select a role and configure cabinet, collections, CRUD, columns and OLAP. Administrator is excluded."}
+                  </CardDescription>
+                </CardHeader>
+                <RoleCollectionConfigSettings
+                  collections={currentCollections}
+                  onChange={setCollections}
+                  supportedLanguageCodes={supportedLanguageCodes}
+                  translations={{
+                    collectionsLabel: t?.collectionsLabel,
+                    collectionsPlaceholder: t?.collectionsPlaceholder,
+                  }}
+                />
                 <Button onClick={handleSave} disabled={saving}>
                   {saving ? (
                     <>
@@ -451,6 +349,7 @@ export function RoleCollectionSettings({
                   )}
                 </Button>
               </div>
+              </MultilangLocaleProvider>
             )}
           </>
         )}

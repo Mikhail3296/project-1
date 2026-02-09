@@ -120,6 +120,14 @@ export const apiMethods = {
     body: {} as { uuid: string; dataIn: unknown },
   },
 
+  getCollections: {
+    method: "GET" as const,
+    url: () => "/api/admin/collections",
+    response: {} as { success: boolean; groups: { category: string; collections: string[] }[]; total: number },
+    pathParams: undefined as undefined,
+    body: undefined as undefined,
+  },
+
   getAdminState: {
     method: "GET" as const,
     url: (params?: { c?: string; ps?: number; filters?: unknown[]; p?: number; s?: string; sorting?: unknown }) => {

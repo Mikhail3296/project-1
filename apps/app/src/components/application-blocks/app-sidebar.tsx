@@ -40,6 +40,7 @@ import { useResizableSidebar } from "@/packages/hooks/use-resizable-sidebar"
 import { useAdminState, useAdminCollection } from "@/components/admin/AdminStateProvider"
 import { useMe } from "@/providers/MeProvider"
 import { getInitialLocale, LanguageCode } from "@/lib/getInitialLocale"
+import { collectionToEntityKey } from "@/shared/utils/collection-display"
 
 type CollectionsResponse = {
   success: boolean
@@ -253,48 +254,6 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
       forceUpdate()
     }
   }, [translations])
-
-  // Helper function to convert collection name to taxonomy entity key
-  const collectionToEntityKey = (collection: string): string => {
-    // Special cases mapping
-    const specialCases: Record<string, string> = {
-      'roles': 'role',
-      'echelon_employees': 'employee_echelon',
-      'product_variants': 'product_variant',
-      'asset_variants': 'asset_variant',
-      'text_variants': 'text_variant',
-      'wallet_transactions': 'wallet_transaction',
-      'base_moves': 'base_move',
-      'base_move_routes': 'base_move_route',
-      'message_threads': 'message_thread',
-      'outreach_referrals': 'outreach_referral',
-      'echelons': 'employee_echelon',
-      'employee_timesheets': 'employee_timesheet',
-      'employee_leaves': 'employee_leave',
-      'journal_generations': 'journal_generation',
-      'journal_connections': 'journal_connection',
-      'user_sessions': 'user_session',
-      'user_bans': 'user_ban',
-      'user_verifications': 'user_verification',
-      'role_permissions': 'role_permission',
-    }
-    if (specialCases[collection]) {
-      return specialCases[collection]
-    }
-    
-    // Convert plural to singular (simple approach)
-    // Remove trailing 's' for simple plurals, or convert common patterns
-    if (collection.endsWith('ies')) {
-      return collection.slice(0, -3) + 'y'
-    }
-    if (collection.endsWith('es') && !collection.endsWith('ses')) {
-      return collection.slice(0, -2)
-    }
-    if (collection.endsWith('s')) {
-      return collection.slice(0, -1)
-    }
-    return collection
-  }
 
   // Create stable translation functions that don't change reference
   // Include locale in dependencies to ensure translations update when locale changes

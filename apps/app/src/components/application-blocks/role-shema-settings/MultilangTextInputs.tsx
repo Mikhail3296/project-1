@@ -5,6 +5,7 @@ import { Input } from "@/packages/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
 import type { MultilangValue } from "@/shared/types/role-schema-settings"
+import { useMultilangLocale } from "./MultilangLocaleContext"
 
 export interface MultilangTextInputsProps {
   value: MultilangValue | null | undefined
@@ -35,14 +36,19 @@ export function MultilangTextInputs({
     return {}
   }, [value])
 
+  const localeContext = useMultilangLocale()
   const firstCode = supportedLanguageCodes[0] ?? "en"
-  const [activeCode, setActiveCode] = React.useState(firstCode)
+  const [localActiveCode, setLocalActiveCode] = React.useState(firstCode)
+
+  const activeCode = localeContext?.activeCode ?? localActiveCode
+  const setActiveCode = localeContext?.setActiveCode ?? setLocalActiveCode
+  const codes = localeContext?.supportedLanguageCodes ?? supportedLanguageCodes
 
   React.useEffect(() => {
-    if (!supportedLanguageCodes.includes(activeCode) && supportedLanguageCodes.length > 0) {
-      setActiveCode(supportedLanguageCodes[0])
+    if (!codes.includes(activeCode) && codes.length > 0) {
+      setActiveCode(codes[0])
     }
-  }, [activeCode, supportedLanguageCodes])
+  }, [activeCode, codes, setActiveCode])
 
   const currentValue = parsed[activeCode] ?? ""
 
@@ -58,7 +64,7 @@ export function MultilangTextInputs({
       <div className="flex flex-wrap items-center gap-2">
         {label && <Label className="shrink-0">{label}</Label>}
         <div className="inline-flex items-center justify-center rounded-lg bg-muted p-1 text-muted-foreground h-8">
-          {supportedLanguageCodes.map((code) => (
+          {codes.map((code) => (
             <button
               key={code}
               type="button"

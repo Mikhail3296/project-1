@@ -23,7 +23,6 @@ import {
 } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 import type { OLAPSettings, OLAPTab } from "@/shared/collections/BaseCollection"
-import { parseMultilang, stringifyMultilang } from "@/shared/types/role-schema-settings"
 import { MultilangTextInputs } from "./MultilangTextInputs"
 
 export interface RoleCollectionOlapSettingsProps {
@@ -56,7 +55,20 @@ function parseTabs(tabs: OLAPTab[] | undefined): TabEditState[] {
     collection: tab.collection ?? "",
     localKey: tab.localKey ?? "",
     foreignKey: tab.foreignKey ?? "",
-    labelByLocale: parseMultilang(tab.label),
+    labelByLocale: (() => {
+      const v = tab.label
+      if (v == null) return {}
+      if (typeof v === "object" && !Array.isArray(v)) return { ...(v as Record<string, string>) }
+      if (typeof v === "string") {
+        try {
+          const p = JSON.parse(v) as unknown
+          return typeof p === "object" && p !== null && !Array.isArray(p) ? { ...(p as Record<string, string>) } : {}
+        } catch {
+          return {}
+        }
+      }
+      return {}
+    })(),
   }))
 }
 
@@ -67,7 +79,7 @@ function tabsToOlap(tabs: TabEditState[]): OLAPSettings {
       collection: t.collection,
       localKey: t.localKey,
       foreignKey: t.foreignKey,
-      label: stringifyMultilang(t.labelByLocale),
+      label: JSON.stringify(t.labelByLocale),
     })),
   }
 }

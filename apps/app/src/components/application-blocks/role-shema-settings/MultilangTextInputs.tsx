@@ -3,8 +3,8 @@
 import * as React from "react"
 import { Input } from "@/packages/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { cn } from "@/lib/utils"
 import type { MultilangValue } from "@/shared/types/role-schema-settings"
-import { parseMultilang } from "@/shared/types/role-schema-settings"
 
 export interface MultilangTextInputsProps {
   value: MultilangValue | null | undefined
@@ -21,31 +21,69 @@ export function MultilangTextInputs({
   label,
   placeholder,
 }: MultilangTextInputsProps) {
-  const parsed = React.useMemo(() => parseMultilang(value), [value])
+  const parsed = React.useMemo((): Record<string, string> => {
+    if (value == null) return {}
+    if (typeof value === "object" && !Array.isArray(value)) return { ...value }
+    if (typeof value === "string") {
+      try {
+        const p = JSON.parse(value) as unknown
+        return typeof p === "object" && p !== null && !Array.isArray(p) ? { ...(p as Record<string, string>) } : {}
+      } catch {
+        return {}
+      }
+    }
+    return {}
+  }, [value])
 
-  const handleChange = React.useCallback(
-    (code: string, text: string) => {
-      onChange({ ...parsed, [code]: text })
+  const firstCode = supportedLanguageCodes[0] ?? "en"
+  const [activeCode, setActiveCode] = React.useState(firstCode)
+
+  React.useEffect(() => {
+    if (!supportedLanguageCodes.includes(activeCode) && supportedLanguageCodes.length > 0) {
+      setActiveCode(supportedLanguageCodes[0])
+    }
+  }, [activeCode, supportedLanguageCodes])
+
+  const currentValue = parsed[activeCode] ?? ""
+
+  const handleInputChange = React.useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      onChange({ ...parsed, [activeCode]: e.target.value })
     },
-    [onChange, parsed]
+    [onChange, parsed, activeCode]
   )
 
   return (
     <div className="space-y-2">
-      {label && <Label>{label}</Label>}
-      <div className="space-y-2">
-        {supportedLanguageCodes.map((code) => (
-          <div key={code} className="flex items-center gap-2">
-            <Label className="w-8 shrink-0 text-muted-foreground text-xs uppercase">{code}</Label>
-            <Input
-              value={parsed[code] ?? ""}
-              onChange={(e) => handleChange(code, e.target.value)}
-              placeholder={placeholder}
-              className="flex-1"
-            />
-          </div>
-        ))}
+      <div className="flex flex-wrap items-center gap-2">
+        {label && <Label className="shrink-0">{label}</Label>}
+        <div className="inline-flex items-center justify-center rounded-lg bg-muted p-1 text-muted-foreground h-8">
+          {supportedLanguageCodes.map((code) => (
+            <button
+              key={code}
+              type="button"
+              data-state={activeCode === code ? "active" : "inactive"}
+              onClick={() => setActiveCode(code)}
+              className={cn(
+                "inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-all",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                "disabled:pointer-events-none disabled:opacity-50",
+                "bg-transparent data-[state=inactive]:bg-transparent data-[state=inactive]:min-h-[inherit]",
+                "data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow data-[state=active]:min-h-[inherit]",
+                "text-xs px-2 py-1"
+              )}
+            >
+              {code.toUpperCase()}
+            </button>
+          ))}
+        </div>
       </div>
+      <Input
+        value={currentValue}
+        onChange={handleInputChange}
+        placeholder={placeholder}
+        className="w-full"
+      />
     </div>
   )
 }

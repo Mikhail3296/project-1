@@ -102,13 +102,22 @@ export const apiMethods = {
     body:{}as Partial<NewSetting>,
   },
 
-  // PUT /api/altrp/v1/admin/settings
+  // PUT /api/admin/rest/schema/settings/:id
   updateSetting: {
     method: "PUT" as const,
     url: (params: { id: number }) => `/api/admin/rest/schema/settings/${params.id}`,
     response: {} as DbResult<Setting>,
     pathParams: {} as { id: number },
-    body:{}as Partial<Setting>,
+    body: {} as Partial<Setting>,
+  },
+
+  // PUT /api/admin/role-schema-settings
+  saveRoleSchemaSetting: {
+    method: "PUT" as const,
+    url: () => "/api/admin/role-schema-settings",
+    response: {} as DbResult<Setting>,
+    pathParams: undefined as undefined,
+    body: {} as { uuid: string; dataIn: unknown },
   },
 
   getAdminState: {

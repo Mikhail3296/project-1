@@ -5,6 +5,9 @@ import type {
   RoleSchemaDataIn,
   RoleCollectionConfig,
 } from '@/shared/types/role-schema-settings';
+import type { Setting } from '@/shared/schema';
+import { RolesRepository } from '../repositories/roles.repository';
+import { AltrpRole } from '../types/altrp';
 
 const ADMINISTRATOR_ROLE = 'Administrator';
 
@@ -12,6 +15,8 @@ function parseDataIn(raw: unknown): RoleSchemaDataIn | null {
   if (raw == null) return null;
   if (typeof raw === 'object' && !Array.isArray(raw) && 'collections' in raw) {
     const data = raw as Record<string, unknown>;
+    const roleName =
+      typeof data.roleName === 'string' ? data.roleName : null;
     const collections = Array.isArray(data.collections)
       ? (data.collections as string[]).filter((c) => typeof c === 'string')
       : [];
@@ -19,7 +24,17 @@ function parseDataIn(raw: unknown): RoleSchemaDataIn | null {
       data.collectionsConfig != null && typeof data.collectionsConfig === 'object' && !Array.isArray(data.collectionsConfig)
         ? (data.collectionsConfig as Record<string, RoleCollectionConfig>)
         : undefined;
-    return { collections, collectionsConfig };
+    const cabinet = data.cabinet != null && typeof data.cabinet === 'object' ? data.cabinet : undefined;
+    const base_url = typeof data.base_url === 'string' ? data.base_url : undefined;
+    const auth_redirect_url = typeof data.auth_redirect_url === 'string' ? data.auth_redirect_url : undefined;
+    return {
+      roleName: (roleName ?? null) as RoleSchemaDataIn['roleName'],
+      collections,
+      collectionsConfig,
+      cabinet,
+      base_url,
+      auth_redirect_url,
+    };
   }
   if (typeof raw === 'string') {
     try {
@@ -83,5 +98,27 @@ export class RoleCollectionSchemaService {
     }
 
     return collection;
+  }
+
+  /**
+   * Saves role schema settings by UUID.
+   * Validates that the role exists, then updates dataIn for the setting.
+   */
+  public async saveRoleSchemaSettings(
+    uuid: string,
+    dataIn: RoleSchemaDataIn
+  ): Promise<Setting> {
+    if (!dataIn.roleName) {
+      throw new Error('roleName is required in dataIn');
+    }
+    const roleRepo = RolesRepository.getInstance();
+    const role = await roleRepo.findByName(dataIn.roleName) as AltrpRole;
+    if (!role) {
+      throw new Error(`Role "${dataIn.roleName}" not found`);
+    }
+    const repo = SettingsRepository.getInstance();
+    role.dataIn.auth_redirect_url = dataIn.auth_redirect_url || dataIn.base_url
+    await roleRepo.update(role.uuid, role)
+    return repo.updateByUuid(uuid, { dataIn });
   }
 }

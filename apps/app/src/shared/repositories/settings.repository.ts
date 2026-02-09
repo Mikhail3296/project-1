@@ -37,17 +37,17 @@ export class SettingsRepository extends BaseRepository<Setting> {
   }
 
   /**
-   * Find role schema setting by dataIn.baseUrl (e.g. "/test").
+   * Find role schema setting by dataIn.base_url (e.g. "/test").
    * Used to resolve cabinet routes from URL path.
    */
-  public async findByRoleSchemaBaseUrl(baseUrl: string): Promise<Setting | null> {
+  public async findByRoleSchemaBaseUrl(base_url: string): Promise<Setting | null> {
     const [setting] = await this.db
       .select()
       .from(this.schema)
       .where(
         and(
           like(this.schema.attribute, 'role_schema_%'),
-          sql`(${this.schema.dataIn}::jsonb)->>'baseUrl' = ${baseUrl}`
+          sql`(${this.schema.dataIn}::jsonb)->>'base_url' = ${base_url}`
         )
       )
       .limit(1)
@@ -55,8 +55,8 @@ export class SettingsRepository extends BaseRepository<Setting> {
     if (setting) return setting as Setting
 
     // Fallback: handle cases where data_in is stored as plain/escaped JSON string
-    const pattern = `%\"baseUrl\":\"${baseUrl}\"%`
-    const escapedPattern = `%\\\"baseUrl\\\":\\\"${baseUrl}\\\"%`
+    const pattern = `%\"base_url\":\"${base_url}\"%`
+    const escapedPattern = `%\\\"base_url\\\":\\\"${base_url}\\\"%`
     const [fallback] = await this.db
       .select()
       .from(this.schema)

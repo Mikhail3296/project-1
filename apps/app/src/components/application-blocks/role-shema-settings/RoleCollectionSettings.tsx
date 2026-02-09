@@ -21,8 +21,8 @@ import type {
   RoleCabinetConfig,
   RoleCollectionConfig,
   RoleSchemaSetting,
+  MultilangValue,
 } from "@/shared/types/role-schema-settings"
-import { stringifyMultilang } from "@/shared/types/role-schema-settings"
 import type { Role } from "@/shared/schema"
 import { useQuery } from "@/hooks/api/useQuery"
 import { useMutation } from "@/hooks/api/useMutation"
@@ -70,18 +70,22 @@ interface RoleCollectionSettingsProps {
     activeCollection?: string
     cabinetSection?: string
     cabinetTitle?: string
+    mainBreadcrumbsElementLabel?: string
     collectionTitle?: string
-    baseUrl?: string
+    base_url?: string
     redirectUrl?: string
+    authRedirectUrl?: string
     settingsNotCreated?: string
     saving?: string
     save?: string
   }
 }
 
-const DEFAULT_DATA_IN: RoleSchemaDataIn = {
+const getDefaultDataIn = (roleName: string): RoleSchemaDataIn => ({
+  roleName: roleName || (null as RoleSchemaDataIn["roleName"]),
   collections: [],
-}
+  collectionsConfig: {},
+})
 
 export function RoleCollectionSettings({
   initialRoleName = "",
@@ -93,7 +97,9 @@ export function RoleCollectionSettings({
   const [selectedRoleName, setSelectedRoleName] = React.useState(initialRoleName)
   const [activeCollectionName, setActiveCollectionName] = React.useState<string | null>(null)
   const [newCollectionInput, setNewCollectionInput] = React.useState("")
-  const [localDataIn, setLocalDataIn] = React.useState<RoleSchemaDataIn>(DEFAULT_DATA_IN)
+  const [localDataIn, setLocalDataIn] = React.useState<RoleSchemaDataIn>(() =>
+    getDefaultDataIn(initialRoleName)
+  )
   const [error, setError] = React.useState<string | undefined>()
   const [setting, setSetting] = React.useState<RoleSchemaSetting| undefined>()
 
@@ -117,11 +123,13 @@ export function RoleCollectionSettings({
   } = useQuery("getSetting", { filters: getSettingFilters }, { immediate: !!attribute })
 
   const createSettingMutation = useMutation("postSetting")
+  const createAttemptedRef = React.useRef<Set<string>>(new Set())
 
   React.useEffect(() => {
     const doc = (settingsResponse?.docs?.[0] ?? undefined) as RoleSchemaSetting | undefined
     if (doc) {
       setSetting(doc)
+      if (attribute) createAttemptedRef.current.delete(attribute)
       return
     }
     const createdDoc = (createSettingMutation.data as { doc?: RoleSchemaSetting } | null)?.doc
@@ -135,9 +143,14 @@ export function RoleCollectionSettings({
       attribute &&
       !settingsResponse?.docs?.length &&
       !createSettingMutation.loading &&
-      !alreadyHaveSettingForRole
+      !alreadyHaveSettingForRole &&
+      !createAttemptedRef.current.has(attribute)
     ) {
-      void createSettingMutation.execute({ attribute, dataIn: DEFAULT_DATA_IN })
+      createAttemptedRef.current.add(attribute)
+      void createSettingMutation.execute({
+        attribute,
+        dataIn: getDefaultDataIn(selectedRoleName),
+      })
     }
   }, [settingsResponse, loadingSettings, attribute, setting?.attribute, createSettingMutation.loading, createSettingMutation.data])
 
@@ -165,35 +178,42 @@ export function RoleCollectionSettings({
 
   React.useEffect(() => {
     if (!setting) {
-      setLocalDataIn(DEFAULT_DATA_IN)
+      setLocalDataIn(getDefaultDataIn(selectedRoleName))
       setActiveCollectionName(null)
       return
     }
-    const dataIn = (setting.dataIn as RoleSchemaDataIn | null | undefined) ?? DEFAULT_DATA_IN
+    const dataIn = (setting.dataIn as RoleSchemaDataIn | null | undefined) ?? getDefaultDataIn(selectedRoleName)
     setLocalDataIn({
+      roleName: (dataIn.roleName ?? selectedRoleName) as RoleSchemaDataIn["roleName"],
       collections: dataIn.collections ?? [],
       collectionsConfig: dataIn.collectionsConfig ?? {},
+      cabinet: dataIn.cabinet,
+      base_url: dataIn.base_url,
+      auth_redirect_url: dataIn.auth_redirect_url,
     })
     setActiveCollectionName((prev) =>
       prev && (dataIn.collections ?? []).includes(prev) ? prev : (dataIn.collections?.[0] ?? null)
     )
-  }, [setting])
+  }, [setting, selectedRoleName])
 
-  const updateMutation = useMutation("updateSetting", )
+  const saveMutation = useMutation("saveRoleSchemaSetting")
 
   const handleSave = React.useCallback(async () => {
     if (!setting?.uuid) return
     try {
-      await updateMutation.execute({ uuid: setting.uuid, dataIn: localDataIn }, {id: setting.id})
-      const err = updateMutation.error
+      await saveMutation.execute({
+        uuid: setting.uuid,
+        dataIn: { ...localDataIn, roleName: selectedRoleName } as RoleSchemaDataIn,
+      })
+      const err = saveMutation.error
       if (err) throw err
       refetchSettings()
     } catch {
-      // error state is in updateMutation.error
+      // error state is in saveMutation.error
     }
-  }, [setting?.uuid, localDataIn, updateMutation, refetchSettings])
+  }, [setting?.uuid, localDataIn, selectedRoleName, saveMutation, refetchSettings])
 
-  const saving = updateMutation.loading
+  const saving = saveMutation.loading
   
 
   const setCabinet = React.useCallback(
@@ -309,8 +329,10 @@ export function RoleCollectionSettings({
                     supportedLanguageCodes={supportedLanguageCodes}
                     translations={{
                       cabinetTitle: t?.cabinetTitle,
-                      baseUrl: t?.baseUrl,
+                      mainBreadcrumbsElementLabel: t?.mainBreadcrumbsElementLabel,
+                      base_url: t?.base_url,
                       redirectUrl: t?.redirectUrl,
+                      authRedirectUrl: t?.authRedirectUrl,
                     }}
                   />
                 </div>
@@ -362,11 +384,24 @@ export function RoleCollectionSettings({
                     <div className="space-y-2">
                       <Label className="text-sm">{t?.collectionTitle ?? "Collection title"}</Label>
                       <MultilangTextInputs
-                        value={activeConfig?.__title}
+                        value={(() => {
+                          const v = activeConfig?.__title
+                          if (v == null) return undefined
+                          if (typeof v === "object" && !Array.isArray(v)) return v as MultilangValue
+                          if (typeof v === "string") {
+                            try {
+                              const p = JSON.parse(v) as unknown
+                              return (typeof p === "object" && p !== null && !Array.isArray(p) ? p : {}) as MultilangValue
+                            } catch {
+                              return {}
+                            }
+                          }
+                          return undefined
+                        })()}
                         onChange={(value) =>
                           setActiveCollectionConfig(activeCollectionName, {
                             ...activeConfig,
-                            __title: stringifyMultilang(value) as string,
+                            __title: JSON.stringify(value),
                           })
                         }
                         supportedLanguageCodes={supportedLanguageCodes}

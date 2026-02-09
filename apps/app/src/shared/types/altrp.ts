@@ -12,6 +12,7 @@ import {
     Text,
     Relation,
     NewRelation,
+    Role,
 } from '../schema/types'
 import { altrpMedia } from './altrp-finance'
 
@@ -424,4 +425,15 @@ export interface altrpTextDataIn {
     date: string
     author: string
     readTime: number
+}
+
+/**
+ * ROLES
+ */
+
+export interface AltrpRole extends Role{
+    dataIn: AltrpRoleDatain
+}
+export interface AltrpRoleDatain{
+    auth_redirect_url?: string
 }

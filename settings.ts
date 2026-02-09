@@ -26,6 +26,9 @@ export const LANGUAGES = [
   // { code: 'rs', name: 'Srpski', shortName: 'RS' },
 ] as const;
 
+/** Language code from LANGUAGES (available locales in project settings) */
+export type LanguageCode = (typeof LANGUAGES)[number]['code'];
+
 export const SUPPORTED_LANGUAGES: string[] = LANGUAGES.map(lang => lang.code);
 
 // Private role-based routes that don't use locale prefix (from (private) folder)

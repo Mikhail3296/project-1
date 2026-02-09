@@ -16,7 +16,8 @@ export function Logo({ className }: LogoProps) {
   // Extract height class if present
   const hasHeight = className?.match(/h-[\d]+/);
   
-  const logoSrc = theme === "dark" ? "/images/logo_dark.svg" : "/images/logo.svg";
+  const v = PROJECT_SETTINGS.logoVersion ?? 1;
+  const logoSrc = theme === "dark" ? `/images/logo_dark.svg?v=${v}` : `/images/logo.svg?v=${v}`;
   
   // Check if justify class is provided in className
   const hasJustify = className?.match(/justify-(start|end|center|between|around|evenly)/);
@@ -25,6 +26,7 @@ export function Logo({ className }: LogoProps) {
     <div className={cn(
       "flex items-center",
       hasJustify ? "" : "justify-center",
+      !hasHeight && "h-8 max-w-[120px]",
       className
     )}>
       <Image 
@@ -35,7 +37,7 @@ export function Logo({ className }: LogoProps) {
         priority
         className={cn(
           "object-contain",
-          hasHeight ? "h-full w-auto" : "w-full h-auto"
+          "h-full w-auto max-w-full"
         )}
       />
     </div>

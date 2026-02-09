@@ -1,7 +1,5 @@
 "use client";
 
-import { HeroHeader } from "@/components/blocks-marketing/header";
-import FooterSection from "@/components/blocks-marketing/footer";
 import { Container } from "@/components/blocks-marketing/Container";
 
 interface CompareClientProps {
@@ -12,7 +10,6 @@ interface CompareClientProps {
 export function CompareClient({ title, description }: CompareClientProps) {
   return (
     <div className="flex-1">
-      <HeroHeader />
       <section className="pt-24 py-16 md:py-32">
         <Container>
           <h1 className="text-4xl md:text-5xl font-medium mb-8">{title}</h1>
@@ -24,7 +21,6 @@ export function CompareClient({ title, description }: CompareClientProps) {
           </div>
         </Container>
       </section>
-      <FooterSection />
     </div>
   );
 }

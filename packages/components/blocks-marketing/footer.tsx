@@ -11,133 +11,7 @@ import { Logo } from "@/components/misc/logo/logo";
 import { PROJECT_SETTINGS } from "@/settings";
 import { Container } from "@/components/blocks-marketing/Container";
 import { useTranslations } from "@/hooks/use-translations";
-
-// Page routes mapping
-const pageRoutes: Record<string, string> = {
-  home: '/',
-  about_us: '/about',
-  services: '/services',
-  catalog: '/catalog',
-  projects: '/projects',
-  team: '/team',
-  blog: '/blog',
-  news: '/news',
-  vendors: '/vendors',
-  ads: '/ads',
-  events: '/events',
-  objects: '/objects',
-  legal: '/legal',
-  knowledge_base: '/knowledge-base',
-  jobs: '/jobs',
-  testimonials: '/testimonials',
-  prices: '/prices',
-  wholesale: '/wholesale',
-  history: '/history',
-  locations: '/locations',
-  investors: '/investors',
-  tenders: '/tenders',
-  certificates: '/certificates',
-  press: '/press',
-  csr: '/csr',
-  faq: '/faq',
-  promotions: '/promotions',
-  loyalty_program: '/loyalty-program',
-  affiliate_program: '/affiliate-program',
-  franchise: '/franchise',
-  gallery: '/gallery',
-  video: '/video',
-  appointment: '/appointment',
-  contacts: '/contact',
-  search: '/search',
-  cart: '/cart',
-  checkout: '/checkout',
-  compare: '/compare',
-  wishlist: '/wishlist',
-  sitemap: '/sitemap',
-  sign_in: '/sign-in',
-  sign_up: '/sign-up',
-  email_confirmation: '/email-confirmation',
-  password_recovery: '/password-recovery',
-  under_construction: '/under-construction',
-  coming_soon: '/coming-soon',
-  system_status: '/system-status',
-  unsubscribe: '/unsubscribe',
-  thank_you: '/thank-you',
-}
-
-// Page groups configuration
-const pageGroups = [
-  {
-    key: 'main',
-    pages: [
-      'home',
-      'about_us', 
-      'blog',
-      'news',
-      'knowledge_base',
-      'team',
-      'history',
-      'locations',
-      'investors',
-      'tenders',
-      'certificates',
-      'press',
-      'csr',
-      'jobs',
-      'vendors',
-      'ads',
-      'events',
-      'objects',
-      'appointment',
-    ],
-  },
-  {
-    key: 'Products',
-    pages: [
-      'services',
-      'catalog',
-      'projects',
-      'prices',
-      'wholesale',
-      'promotions',
-      'loyalty_program',
-      'affiliate_program',
-      'franchise',
-      'testimonials',
-      'gallery',
-      'video',
-      'cart',
-      'checkout',
-      'compare',
-      'wishlist',
-    ],
-  },
-  {
-    key: 'Technical',
-    pages: [
-
-      'search',
-      'sitemap',
-
-      'sign_in',
-      'sign_up',
-      'email_confirmation',
-      'password_recovery',
-      'under_construction',
-      'coming_soon',
-      'system_status',
-      'unsubscribe',
-      'thank_you',
-    ],
-  },
-];
-
-// Social links
-const SOCIAL_LINKS = [
-  { label: "LinkedIn", href: "#" },
-  { label: "Twitter", href: "#" },
-  { label: "Facebook", href: "#" },
-];
+import { pageRoutes, pageGroups, socialLinks } from "@/packages/content/nav-config";
 
 interface Footer31Props {
   className?: string;
@@ -211,20 +85,23 @@ const Footer31 = ({ className }: Footer31Props) => {
             ))}
             <div className="space-y-4">
               <h3 className="text-base font-medium tracking-tight lg:text-lg">
-                {translations?.footer?.groups?.social_networks || 'Social Networks'}
+                {translations?.footer?.groups?.social_networks || "Social Networks"}
               </h3>
               <ul className="space-y-1">
-                {SOCIAL_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className="group flex items-center gap-1 tracking-tight text-foreground hover:text-foreground/30"
-                    >
-                      {item.label}{" "}
-                      <ArrowUpRight className="size-3.5 text-foreground group-hover:text-muted-foreground/50" />
-                    </a>
-                  </li>
-                ))}
+                {socialLinks.map((item) => {
+                  const label = translations?.footer?.social?.[item.id] || item.label;
+                  return (
+                    <li key={item.id}>
+                      <a
+                        href={item.href}
+                        className="group flex items-center gap-1 tracking-tight text-foreground hover:text-foreground/30"
+                      >
+                        {label}{" "}
+                        <ArrowUpRight className="size-3.5 text-foreground group-hover:text-muted-foreground/50" />
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
@@ -269,8 +146,8 @@ const Footer31 = ({ className }: Footer31Props) => {
             </ul>
           </div>
         </div>
-        <div className="mt-20 w-full lg:mt-32 flex justify-center items-start">
-          <div className="w-full max-w-2xl">
+        <div className="mt-20 w-full min-w-0 overflow-hidden lg:mt-32 flex justify-center items-start">
+          <div className="w-full max-w-[240px] sm:max-w-sm md:max-w-md lg:max-w-2xl xl:max-w-4xl">
             <CenteredLogo />
           </div>
         </div>
@@ -285,7 +162,7 @@ const Footer31 = ({ className }: Footer31Props) => {
 export default Footer31;
 
 const CenteredLogo = () => {
-  const containerVariants = {
+  const ContainerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -318,11 +195,11 @@ const CenteredLogo = () => {
       viewBox="0 0 271 107"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      variants={containerVariants}
+      variants={ContainerVariants}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
-      className="w-full h-auto max-w-5xl mx-auto scale-150"
+      className="w-full h-auto max-w-full"
     >
       <defs>
         <linearGradient id="fadeGradient" x1="0%" y1="0%" x2="0%" y2="100%">

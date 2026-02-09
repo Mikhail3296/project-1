@@ -419,7 +419,7 @@ const createHeadingComponents = (
       });
 
       if (hasCheckedItems) {
-        // For checked lists, render as div container instead of ul with same padding
+        // For checked lists, render as div Container instead of ul with same padding
         return (
           <div className="mb-6 space-y-2 pl-6" {...props}>
             {children}
@@ -815,8 +815,8 @@ const createHeadingComponents = (
     chartlegendcontentui: ({ children, ...props }: any) => {
       return <ChartLegendContent {...props}>{children}</ChartLegendContent>;
     },
-    //chartcontainerui
-    chartcontainerui: ({ children, ...props }: any) => {
+    //chartContainerui
+    chartContainerui: ({ children, ...props }: any) => {
       return <ChartContainer {...props}>{children}</ChartContainer>;
     },
     //checkboxui
@@ -1124,7 +1124,7 @@ export function MDXRenderer({
             return (
               <div
                 key={`mermaid-${chartIndex}-${chart.slice(0, 20)}`}
-                className="interactive-mermaid-container"
+                className="interactive-mermaid-Container"
                 style={
                   settings.height ? { height: settings.height } : undefined
                 }

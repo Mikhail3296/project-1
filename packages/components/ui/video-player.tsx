@@ -44,7 +44,7 @@ export function VideoPlayer({
   const [showControls, setShowControls] = useState(true);
 
   const videoRef = useRef<HTMLVideoElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const ContainerRef = useRef<HTMLDivElement>(null);
   const controlsTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   // Generate embed URLs based on type
@@ -137,9 +137,9 @@ export function VideoPlayer({
 
   // Handle fullscreen
   const toggleFullscreen = () => {
-    if (containerRef.current) {
+    if (ContainerRef.current) {
       if (!isFullscreen) {
-        containerRef.current.requestFullscreen();
+        ContainerRef.current.requestFullscreen();
       } else {
         document.exitFullscreen();
       }
@@ -183,7 +183,7 @@ export function VideoPlayer({
   if (type === "youtube" || type === "vk") {
     return (
       <div
-        ref={containerRef}
+        ref={ContainerRef}
         className={cn(
           "relative w-full bg-black rounded-lg overflow-hidden",
           className,
@@ -226,7 +226,7 @@ export function VideoPlayer({
   // Direct video player
   return (
     <div
-      ref={containerRef}
+      ref={ContainerRef}
       className={cn(
         "relative w-full bg-black rounded-lg overflow-hidden group",
         className,

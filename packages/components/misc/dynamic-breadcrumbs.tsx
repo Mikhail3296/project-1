@@ -155,7 +155,7 @@ export function DynamicBreadcrumbs() {
   const breadcrumbs = generateBreadcrumbs();
 
   return (
-    <Breadcrumb className="container mx-auto px-4 py-4">
+    <Breadcrumb className="Container mx-auto px-4 py-4">
       <BreadcrumbList>
         {breadcrumbs.map((breadcrumb, index) => (
           <div key={index} className="flex items-center">

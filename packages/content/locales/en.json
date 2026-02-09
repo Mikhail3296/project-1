@@ -821,6 +821,11 @@
       "Technical": "Technical",
       "social_networks": "Social Networks"
     },
+    "social": {
+      "linkedin": "LinkedIn",
+      "twitter": "Twitter",
+      "facebook": "Facebook"
+    },
     "all_rights_reserved": "All rights reserved",
     "get_support": "Get Support :",
     "newsletter": "Sign up for newsletter :",

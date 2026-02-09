@@ -8,7 +8,7 @@ import { ReactNode } from 'react'
 export default function AudienceSegments() {
     return (
         <section className="py-16 md:py-32">
-            <div className="@container mx-auto max-w-5xl px-6">
+            <div className="@Container mx-auto max-w-5xl px-6">
                 <div className="text-center">
                     <h2 className="font-heading text-balance text-4xl font-semibold lg:text-5xl">Для каждого — своя выгода</h2>
                 </div>

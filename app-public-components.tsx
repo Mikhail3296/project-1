@@ -1,6 +1,8 @@
 import React from "react";
 import { type Post } from "./packages/types/post";
-import { AboutClient, AboutClientProps } from "./packages/components/pages/AboutClient";
+import { Navbar00 } from "./packages/components/blocks-marketing/navbar/navbar-00";
+import { Hero00 } from "./packages/components/blocks-marketing/hero/hero-00";
+import FooterSection from "./packages/components/blocks-marketing/footer";
 import { AdsClient } from "./packages/components/pages/AdsClient";
 import { AffiliateProgramClient } from "./packages/components/pages/AffiliateProgramClient";
 import { AppointmentClient } from "./packages/components/pages/AppointmentClient";
@@ -19,7 +21,6 @@ import { FAQClient } from "./packages/components/pages/FAQClient";
 import { FranchiseClient } from "./packages/components/pages/FranchiseClient";
 import { GalleryClient } from "./packages/components/pages/GalleryClient";
 import { HistoryClient } from "./packages/components/pages/HistoryClient";
-import { HomeClient } from "./packages/components/pages/HomeClient";
 import { InvestorsClient } from "./packages/components/pages/InvestorsClient";
 import { JobsClient } from "./packages/components/pages/JobsClient";
 import { KnowledgeBaseClient } from "./packages/components/pages/KnowledgeBaseClient";
@@ -55,62 +56,73 @@ import FAQ01 from "./packages/components/blocks-marketing/faq/faq-01";
 export type PublicPageComponent = ((props?: Record<string, unknown>) => React.JSX.Element) | null | undefined;
 export type PubliPagesComponent = Record<string, PublicPageComponent>;
 
-export const PUBLIC_PAGES_COMPONENTS: PubliPagesComponent = {
-  /**
-   * example
-   */
-  about: (props) => (
-    <div className="flex-1">
-      <FAQ01/>
+function SiteLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col min-h-screen">
+      <Navbar00 />
+      <div className="flex-1">{children}</div>
+      <FooterSection />
     </div>
+  );
+}
+
+export const PUBLIC_PAGES_COMPONENTS: PubliPagesComponent = {
+  home: () => (
+    <SiteLayout>
+      <Hero00 />
+    </SiteLayout>
   ),
-  home: () => <HomeClient />,
-  ads: (props) => <AdsClient {...(props as { title: string; description: string })} />,
-  "affiliate-program": (props) => <AffiliateProgramClient {...(props as { title: string; description: string })} />,
-  appointment: (props) => <AppointmentClient {...(props as { title: string; description: string })} />,
-  blog: (props) => <BlogClient {...(props as { title: string; description?: string; blogPosts: Post[] })} />,
-  cart: (props) => <CartClient {...(props as { title: string; description: string })} />,
-  catalog: (props) => <CatalogClient {...(props as { title: string; description: string })} />,
-  certificates: (props) => <CertificatesClient {...(props as { title: string; description: string })} />,
-  checkout: (props) => <CheckoutClient {...(props as { title: string; description: string })} />,
-  "coming-soon": (props) => <ComingSoonClient {...(props as { title: string; description: string })} />,
-  compare: (props) => <CompareClient {...(props as { title: string; description: string })} />,
-  contact: (props) => <ContactClient {...(props as { title: string; description: string })} />,
-  csr: (props) => <CSRClient {...(props as { title: string; description: string })} />,
-  "email-confirmation": (props) => <EmailConfirmationClient {...(props as { title: string; description: string })} />,
-  events: (props) => <EventsClient {...(props as { title: string; description: string })} />,
-  faq: (props) => <FAQClient {...(props as { title: string; faq: { question: string; answer: string }[] })} />,
-  franchise: (props) => <FranchiseClient {...(props as { title: string; description: string })} />,
-  gallery: (props) => <GalleryClient {...(props as { title: string; description: string })} />,
-  history: (props) => <HistoryClient {...(props as { title: string; description: string })} />,
-  investors: (props) => <InvestorsClient {...(props as { title: string; description: string })} />,
-  jobs: (props) => <JobsClient {...(props as { title: string; description: string })} />,
-  "knowledge-base": (props) => <KnowledgeBaseClient {...(props as { title: string; description: string })} />,
-  legal: (props) => <LegalClient {...(props as { title: string; description: string })} />,
-  locations: (props) => <LocationsClient {...(props as { title: string; description: string })} />,
-  "loyalty-program": (props) => <LoyaltyProgramClient {...(props as { title: string; description: string })} />,
-  news: (props) => <NewsClient {...(props as { title: string; description: string })} />,
-  objects: (props) => <ObjectsClient {...(props as { title: string; description: string })} />,
-  "password-recovery": (props) => <PasswordRecoveryClient {...(props as { title: string; description: string })} />,
-  press: (props) => <PressClient {...(props as { title: string; description: string })} />,
-  prices: (props) => <PricesClient {...(props as { title: string; description: string })} />,
-  projects: (props) => <ProjectsClient {...(props as { title: string; description: string })} />,
-  promotions: (props) => <PromotionsClient {...(props as { title: string; description: string })} />,
-  search: (props) => <SearchClient {...(props as { title: string; description: string })} />,
-  services: (props) => <ServicesClient {...(props as { title: string; description: string })} />,
-  "sign-in": (props) => <SignInClient {...(props as { title: string; description: string })} />,
-  "sign-up": (props) => <SignUpClient {...(props as { title: string; description: string })} />,
-  sitemap: (props) => <SitemapClient {...(props as { title: string; description: string })} />,
-  "system-status": (props) => <SystemStatusClient {...(props as { title: string; description: string })} />,
-  team: (props) => <TeamClient {...(props as { title: string; description: string })} />,
-  tenders: (props) => <TendersClient {...(props as { title: string; description: string })} />,
-  testimonials: (props) => <TestimonialsClient {...(props as { title: string; description: string })} />,
-  "thank-you": (props) => <ThankYouClient {...(props as { title: string; description: string })} />,
-  "under-construction": (props) => <UnderConstructionClient {...(props as { title: string; description: string })} />,
-  unsubscribe: (props) => <UnsubscribeClient {...(props as { title: string; description: string })} />,
-  vendors: (props) => <VendorsClient {...(props as { title: string; description: string })} />,
-  video: (props) => <VideoClient {...(props as { title: string; description: string })} />,
-  wholesale: (props) => <WholesaleClient {...(props as { title: string; description: string })} />,
-  wishlist: (props) => <WishlistClient {...(props as { title: string; description: string })} />,
-  '404': (props) => <NotFoundClient {...props as any}/>
+  about: () => (
+    <SiteLayout>
+      <FAQ01 />
+    </SiteLayout>
+  ),
+  ads: (props) => <SiteLayout><AdsClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  "affiliate-program": (props) => <SiteLayout><AffiliateProgramClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  appointment: (props) => <SiteLayout><AppointmentClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  blog: (props) => <SiteLayout><BlogClient {...(props as { title: string; description?: string; blogPosts: Post[] })} /></SiteLayout>,
+  cart: (props) => <SiteLayout><CartClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  catalog: (props) => <SiteLayout><CatalogClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  certificates: (props) => <SiteLayout><CertificatesClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  checkout: (props) => <SiteLayout><CheckoutClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  "coming-soon": (props) => <SiteLayout><ComingSoonClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  compare: (props) => <SiteLayout><CompareClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  contact: (props) => <SiteLayout><ContactClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  csr: (props) => <SiteLayout><CSRClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  "email-confirmation": (props) => <SiteLayout><EmailConfirmationClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  events: (props) => <SiteLayout><EventsClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  faq: (props) => <SiteLayout><FAQClient {...(props as { title: string; faq: { question: string; answer: string }[] })} /></SiteLayout>,
+  franchise: (props) => <SiteLayout><FranchiseClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  gallery: (props) => <SiteLayout><GalleryClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  history: (props) => <SiteLayout><HistoryClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  investors: (props) => <SiteLayout><InvestorsClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  jobs: (props) => <SiteLayout><JobsClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  "knowledge-base": (props) => <SiteLayout><KnowledgeBaseClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  legal: (props) => <SiteLayout><LegalClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  locations: (props) => <SiteLayout><LocationsClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  "loyalty-program": (props) => <SiteLayout><LoyaltyProgramClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  news: (props) => <SiteLayout><NewsClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  objects: (props) => <SiteLayout><ObjectsClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  "password-recovery": (props) => <SiteLayout><PasswordRecoveryClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  press: (props) => <SiteLayout><PressClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  prices: (props) => <SiteLayout><PricesClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  projects: (props) => <SiteLayout><ProjectsClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  promotions: (props) => <SiteLayout><PromotionsClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  search: (props) => <SiteLayout><SearchClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  services: (props) => <SiteLayout><ServicesClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  "sign-in": (props) => <SiteLayout><SignInClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  "sign-up": (props) => <SiteLayout><SignUpClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  sitemap: (props) => <SiteLayout><SitemapClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  "system-status": (props) => <SiteLayout><SystemStatusClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  team: (props) => <SiteLayout><TeamClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  tenders: (props) => <SiteLayout><TendersClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  testimonials: (props) => <SiteLayout><TestimonialsClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  "thank-you": (props) => <SiteLayout><ThankYouClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  "under-construction": (props) => <SiteLayout><UnderConstructionClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  unsubscribe: (props) => <SiteLayout><UnsubscribeClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  vendors: (props) => <SiteLayout><VendorsClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  video: (props) => <SiteLayout><VideoClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  wholesale: (props) => <SiteLayout><WholesaleClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  wishlist: (props) => <SiteLayout><WishlistClient {...(props as { title: string; description: string })} /></SiteLayout>,
+  '404': (props) => <SiteLayout><NotFoundClient {...(props as Record<string, unknown>)} /></SiteLayout>,
 };

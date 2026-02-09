@@ -7,12 +7,12 @@ export function Container({
   children: React.ReactNode;
   className?: string;
 }) {
-  const { containerWidth = "1440px" } = LAYOUT_CONFIG;
+  const { ContainerWidth = "1440px" } = LAYOUT_CONFIG;
 
-  const containerWidthClasses = `width-[${containerWidth}] max-width-[100%]`;
+  const ContainerWidthClasses = `width-[${ContainerWidth}] max-width-[100%]`;
   return (
     <div
-      className={`container mx-auto px-4 ${containerWidthClasses} ${className}`}
+      className={`Container mx-auto px-4 ${ContainerWidthClasses} ${className}`}
     >
       {children}
     </div>

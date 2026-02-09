@@ -30,7 +30,7 @@ export default function AnimatedGridPattern({
   ...props
 }: AnimatedGridPatternProps) {
   const id = useId();
-  const containerRef = useRef(null);
+  const ContainerRef = useRef(null);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   const [squares, setSquares] = useState(() => generateSquares(numSquares));
 
@@ -70,7 +70,7 @@ export default function AnimatedGridPattern({
     }
   }, [dimensions, numSquares]);
 
-  // Resize observer to update container dimensions
+  // Resize observer to update Container dimensions
   useEffect(() => {
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -81,20 +81,20 @@ export default function AnimatedGridPattern({
       }
     });
 
-    if (containerRef.current) {
-      resizeObserver.observe(containerRef.current);
+    if (ContainerRef.current) {
+      resizeObserver.observe(ContainerRef.current);
     }
 
     return () => {
-      if (containerRef.current) {
-        resizeObserver.unobserve(containerRef.current);
+      if (ContainerRef.current) {
+        resizeObserver.unobserve(ContainerRef.current);
       }
     };
-  }, [containerRef]);
+  }, [ContainerRef]);
 
   return (
     <svg
-      ref={containerRef}
+      ref={ContainerRef}
       aria-hidden="true"
       className={cn(
         "pointer-events-none absolute inset-0 h-full w-full fill-gray-400/30 stroke-gray-400/30",

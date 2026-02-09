@@ -817,6 +817,11 @@
       "Technical": "Технические",
       "social_networks": "Социальные сети"
     },
+    "social": {
+      "linkedin": "LinkedIn",
+      "twitter": "Twitter",
+      "facebook": "Facebook"
+    },
     "all_rights_reserved": "Все права защищены",
     "get_support": "Поддержка :",
     "newsletter": "Подписка на рассылку :",

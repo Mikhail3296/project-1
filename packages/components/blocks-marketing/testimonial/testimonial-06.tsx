@@ -104,7 +104,7 @@ const Testimonial06 = () => {
         <p className="mt-3 text-center text-muted-foreground text-xl">
           See what our users have to say about us
         </p>
-        <div className="mt-14 container w-full lg:max-w-(--breakpoint-lg) xl:max-w-(--breakpoint-xl) mx-auto px-12">
+        <div className="mt-14 Container w-full lg:max-w-(--breakpoint-lg) xl:max-w-(--breakpoint-xl) mx-auto px-12">
           <Carousel setApi={setApi}>
             <CarouselContent>
               {testimonials.map((testimonial) => (

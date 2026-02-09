@@ -150,8 +150,8 @@ export default function AdminSupportChatPage() {
 
   // Handle scroll for lazy loading
   const handleScroll = React.useCallback((e: React.UIEvent<HTMLDivElement>) => {
-    const container = e.currentTarget
-    if (container.scrollTop === 0 && hasMore && !loadingMessages) {
+    const Container = e.currentTarget
+    if (Container.scrollTop === 0 && hasMore && !loadingMessages) {
       fetchMessages(currentPage + 1, true)
     }
   }, [hasMore, loadingMessages, currentPage, fetchMessages])

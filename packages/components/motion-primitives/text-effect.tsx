@@ -12,7 +12,7 @@ export type TextEffectProps = {
     per?: PerType
     as?: keyof React.JSX.IntrinsicElements
     variants?: {
-        container?: Variants
+        Container?: Variants
         item?: Variants
     }
     className?: string
@@ -24,7 +24,7 @@ export type TextEffectProps = {
     onAnimationComplete?: () => void
     onAnimationStart?: () => void
     segmentWrapperClassName?: string
-    containerTransition?: Transition
+    ContainerTransition?: Transition
     segmentTransition?: Transition
     style?: React.CSSProperties
 }
@@ -56,9 +56,9 @@ const defaultItemVariants: Variants = {
     exit: { opacity: 0 },
 }
 
-const presetVariants: Record<PresetType, { container: Variants; item: Variants }> = {
+const presetVariants: Record<PresetType, { Container: Variants; item: Variants }> = {
     blur: {
-        container: defaultContainerVariants,
+        Container: defaultContainerVariants,
         item: {
             hidden: { opacity: 0, filter: 'blur(12px)' },
             visible: { opacity: 1, filter: 'blur(0px)' },
@@ -66,7 +66,7 @@ const presetVariants: Record<PresetType, { container: Variants; item: Variants }
         },
     },
     'fade-in-blur': {
-        container: defaultContainerVariants,
+        Container: defaultContainerVariants,
         item: {
             hidden: { opacity: 0, y: 20, filter: 'blur(12px)' },
             visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
@@ -74,7 +74,7 @@ const presetVariants: Record<PresetType, { container: Variants; item: Variants }
         },
     },
     scale: {
-        container: defaultContainerVariants,
+        Container: defaultContainerVariants,
         item: {
             hidden: { opacity: 0, scale: 0 },
             visible: { opacity: 1, scale: 1 },
@@ -82,7 +82,7 @@ const presetVariants: Record<PresetType, { container: Variants; item: Variants }
         },
     },
     fade: {
-        container: defaultContainerVariants,
+        Container: defaultContainerVariants,
         item: {
             hidden: { opacity: 0 },
             visible: { opacity: 1 },
@@ -90,7 +90,7 @@ const presetVariants: Record<PresetType, { container: Variants; item: Variants }
         },
     },
     slide: {
-        container: defaultContainerVariants,
+        Container: defaultContainerVariants,
         item: {
             hidden: { opacity: 0, y: 20 },
             visible: { opacity: 1, y: 0 },
@@ -178,25 +178,25 @@ const createVariantsWithTransition = (baseVariants: Variants, transition?: Trans
     }
 }
 
-export function TextEffect({ children, per = 'word', as = 'p', variants, className, preset = 'fade', delay = 0, speedReveal = 1, speedSegment = 1, trigger = true, onAnimationComplete, onAnimationStart, segmentWrapperClassName, containerTransition, segmentTransition, style }: TextEffectProps) {
+export function TextEffect({ children, per = 'word', as = 'p', variants, className, preset = 'fade', delay = 0, speedReveal = 1, speedSegment = 1, trigger = true, onAnimationComplete, onAnimationStart, segmentWrapperClassName, ContainerTransition, segmentTransition, style }: TextEffectProps) {
     const segments = splitText(children, per)
     const MotionTag = motion[as as keyof typeof motion] as typeof motion.div
 
-    const baseVariants = preset ? presetVariants[preset] : { container: defaultContainerVariants, item: defaultItemVariants }
+    const baseVariants = preset ? presetVariants[preset] : { Container: defaultContainerVariants, item: defaultItemVariants }
 
     const stagger = defaultStaggerTimes[per] / speedReveal
 
     const baseDuration = 0.3 / speedSegment
 
-    const customStagger = hasTransition(variants?.container?.visible ?? {}) ? (variants?.container?.visible as TargetAndTransition).transition?.staggerChildren : undefined
+    const customStagger = hasTransition(variants?.Container?.visible ?? {}) ? (variants?.Container?.visible as TargetAndTransition).transition?.staggerChildren : undefined
 
-    const customDelay = hasTransition(variants?.container?.visible ?? {}) ? (variants?.container?.visible as TargetAndTransition).transition?.delayChildren : undefined
+    const customDelay = hasTransition(variants?.Container?.visible ?? {}) ? (variants?.Container?.visible as TargetAndTransition).transition?.delayChildren : undefined
 
     const computedVariants = {
-        container: createVariantsWithTransition(variants?.container || baseVariants.container, {
+        Container: createVariantsWithTransition(variants?.Container || baseVariants.Container, {
             staggerChildren: customStagger ?? stagger,
             delayChildren: customDelay ?? delay,
-            ...containerTransition,
+            ...ContainerTransition,
             exit: {
                 staggerChildren: customStagger ?? stagger,
                 staggerDirection: -1,
@@ -215,7 +215,7 @@ export function TextEffect({ children, per = 'word', as = 'p', variants, classNa
                     initial="hidden"
                     animate="visible"
                     exit="exit"
-                    variants={computedVariants.container}
+                    variants={computedVariants.Container}
                     className={className}
                     onAnimationComplete={onAnimationComplete}
                     onAnimationStart={onAnimationStart}

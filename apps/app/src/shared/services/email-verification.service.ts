@@ -116,7 +116,7 @@ const buildVerificationEmailHtml = (verificationLink: string, locale: string): s
   <!--[if !mso]><!-->
   <style type="text/css">
     @media only screen and (max-width: 600px) {
-      .email-container { width: 100% !important; }
+      .email-Container { width: 100% !important; }
       .email-content { padding: 20px !important; }
     }
   </style>
@@ -225,7 +225,7 @@ const buildVerificationEmailHtml = (verificationLink: string, locale: string): s
   <!--[if !mso]><!-->
   <style type="text/css">
     @media only screen and (max-width: 600px) {
-      .email-container { width: 100% !important; }
+      .email-Container { width: 100% !important; }
       .email-content { padding: 20px !important; }
     }
   </style>
@@ -334,7 +334,7 @@ const buildVerificationEmailHtml = (verificationLink: string, locale: string): s
   <!--[if !mso]><!-->
   <style type="text/css">
     @media only screen and (max-width: 600px) {
-      .email-container { width: 100% !important; }
+      .email-Container { width: 100% !important; }
       .email-content { padding: 20px !important; }
     }
   </style>

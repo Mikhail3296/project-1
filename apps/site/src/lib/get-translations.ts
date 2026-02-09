@@ -30,27 +30,22 @@ export async function getTranslations(locale?: string): Promise<Translations> {
 
 /**
  * Get page-specific translations
- * Loads translations from pages/{pageName}.json file
- * Uses static imports for Cloudflare Pages compatibility
+ * Loads from packages/content/pages/{pageName}.json
  */
 export async function getPageTranslations(pageName: string, locale?: string): Promise<Translations> {
   const targetLocale = (locale || PROJECT_SETTINGS.defaultLanguage).toLowerCase()
 
   try {
-    // Use explicit imports for Cloudflare Pages compatibility
-    // Next.js will statically analyze these imports during build
     let pageTranslations: any = {}
-    
     switch (pageName) {
       case 'about_us': {
-        const module = await import('@/packages/content/locales/pages/about_us.json')
+        const module = await import('@/packages/content/pages/about_us.json')
         pageTranslations = module.default || module
         break
       }
       default:
-        // Try dynamic import as fallback (may not work on Cloudflare Pages)
         try {
-          const module = await import(`@/packages/content/locales/pages/${pageName}.json`)
+          const module = await import(`@/packages/content/pages/${pageName}.json`)
           pageTranslations = module.default || module
         } catch {
           return {}

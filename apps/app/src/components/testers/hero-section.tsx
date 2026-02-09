@@ -52,7 +52,7 @@ export default function TestersHeroSection() {
 
                     <AnimatedGroup
                         variants={{
-                            container: {
+                            Container: {
                                 visible: {
                                     transition: {
                                         staggerChildren: 0.05,

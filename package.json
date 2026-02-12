@@ -27,6 +27,7 @@
     "quick-test": "bun run --filter=altrp-cms test:e2e:quick-public",
     "test:integration": "bun run --filter=altrp-cms test:integration",
     "test:e2e": "bun run --filter=altrp-cms test:e2e",
+    "type-check": "bun run --filter=altrp-site type-check && bun run --filter=altrp-app type-check",
     "type-check:site": "bun run --filter=altrp-site type-check",
     "db:cms:push": "bun run --filter=altrp-cms db:push",
     "db:cms:reset": "bun run --filter=altrp-cms db:reset",

@@ -5,6 +5,8 @@
 @source "../src/**/*.{ts,tsx,mdx}";
 @source "../../../../packages/**/*.{ts,tsx,mdx}";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 
 :root {
   --background: oklch(0.9851 0 0);

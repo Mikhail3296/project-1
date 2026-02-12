@@ -6,7 +6,14 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Send, Bot, User } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import type { ChatRequest, ChatResponse } from '@/shared/types/shared'
+
+interface ChatRequest {
+  message: string
+  context?: { scene_gaid?: string; text_content?: string }
+}
+interface ChatResponse {
+  response: string
+}
 
 interface Message {
   id: string

@@ -1,10 +1,19 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import React from "react";
+import { ArrowRight, ArrowUpRight, ArrowUp } from "lucide-react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Logo } from "@/components/misc/logo/logo";
@@ -14,13 +23,30 @@ import { Container } from "@/components/misc/layout/сontainer";
 import { usePublicContent } from "@/contexts/PublicContentContext";
 import { PROJECT_SETTINGS } from "@/settings";
 import { pageRoutes, pageGroups, socialLinks, slugFromRoute } from "@/packages/content/nav-config";
+import { useChatOptional, ChatTriggerButton } from "../../blocks-app/chat";
 
 interface Footer31Props {
   className?: string;
+  /** Optional replacement for the default chat trigger (opens AI chat popup). */
+  chatButton?: React.ReactNode;
 }
 
-const Footer31 = ({ className }: Footer31Props) => {
+const footerChatButtonClass = "h-11 w-11 rounded-full shadow-lg border border-border";
+
+const Footer31 = ({ className, chatButton }: Footer31Props) => {
   const { header, footer } = usePublicContent();
+  const [stickyVisible, setStickyVisible] = useState(false);
+  const hasChat = useChatOptional();
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterError, setNewsletterError] = useState("");
+  const [newsletterSuccessOpen, setNewsletterSuccessOpen] = useState(false);
+
+  useEffect(() => {
+    const check = () => setStickyVisible(typeof window !== "undefined" && window.scrollY >= window.innerHeight);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, []);
   const groupsMap = footer?.groups as Record<string, string> | undefined;
   const socialMap = footer?.social as Record<string, string> | undefined;
   const linkLabels = footer?.link_labels as Record<string, string> | undefined;
@@ -30,7 +56,29 @@ const Footer31 = ({ className }: Footer31Props) => {
   const allRightsReserved = (footer?.all_rights_reserved as string) ?? "All rights reserved";
   const getSupport = (footer?.get_support as string) ?? "Get Support :";
   const newsletter = (footer?.newsletter as string) ?? "Sign up for newsletter :";
-  const placeholder = (footer?.newsletter_placeholder as string) ?? "Name*";
+  const newsletterPlaceholder = (footer?.newsletter_placeholder as string) ?? "Enter email";
+  const newsletterSuccessTitle = (footer?.newsletter_success_title as string) ?? "Subscribed";
+  const newsletterSuccessDescription = (footer?.newsletter_success_description as string) ?? "You have been successfully added to the mailing list.";
+  const newsletterOk = (footer?.newsletter_ok as string) ?? "OK";
+  const newsletterErrorEmpty = (footer?.newsletter_error_empty as string) ?? "Enter your email";
+  const newsletterErrorInvalid = (footer?.newsletter_error_invalid as string) ?? "Invalid email address";
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const handleNewsletterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setNewsletterError("");
+    const trimmed = newsletterEmail.trim();
+    if (!trimmed) {
+      setNewsletterError(newsletterErrorEmpty);
+      return;
+    }
+    if (!emailRegex.test(trimmed)) {
+      setNewsletterError(newsletterErrorInvalid);
+      return;
+    }
+    setNewsletterEmail("");
+    setNewsletterSuccessOpen(true);
+  };
 
   const footerGroups = pageGroups.map((group) => {
     const groupTitle = groupsMap?.[group.key] ?? group.key;
@@ -58,10 +106,37 @@ const Footer31 = ({ className }: Footer31Props) => {
     })
     .filter((item): item is { label: string; href: string } => item !== null);
 
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  const showChatButton = hasChat && !hasChat.isOpen;
+  const chatBtn = chatButton ?? (showChatButton ? <ChatTriggerButton variant="secondary" size="icon" className={footerChatButtonClass} /> : null);
+
   return (
     <section
       className={cn("dark bg-background py-32 text-foreground", className)}
     >
+      {/* Chat button: single fixed position, no scroll-based switch (avoids flicker) */}
+      {chatBtn ? (
+        <div className="fixed bottom-6 right-6 z-[9999] md:right-8">{chatBtn}</div>
+      ) : null}
+      {/* Sticky: to-top only (left); visible after 1 viewport scroll */}
+      <div
+        className={cn(
+          "fixed bottom-6 left-6 z-[9999] pointer-events-none transition-opacity duration-300 md:left-8",
+          stickyVisible ? "opacity-100 pointer-events-auto" : "opacity-0"
+        )}
+        aria-hidden={!stickyVisible}
+      >
+        <Button
+          size="icon"
+          variant="secondary"
+          className="pointer-events-auto h-11 w-11 rounded-full shadow-lg border border-border"
+          onClick={scrollToTop}
+          aria-label="Scroll to top"
+        >
+          <ArrowUp className="h-4 w-4" />
+        </Button>
+      </div>
       <Container>
         <div className="flex flex-col gap-16">
           <div className="flex flex-col gap-10">
@@ -113,7 +188,7 @@ const Footer31 = ({ className }: Footer31Props) => {
                   })}
                 </ul>
               </div>
-              <div className="flex flex-wrap items-center gap-2 text-left">
+              <div className="-ms-2 flex flex-wrap items-center gap-2 text-left">
                 <ThemeToggle variant="minimal" size="sm" className="h-8 w-8 shrink-0" />
                 <LanguageSwitcher variant="default" size="sm" showGlobe showText className="justify-start" />
               </div>
@@ -124,17 +199,41 @@ const Footer31 = ({ className }: Footer31Props) => {
           <div className="flex max-w-md flex-col gap-10 text-left">
             <div className="space-y-1 text-sm font-light tracking-tight lg:text-base">
               <p>{newsletter}</p>
-              <form className="flex w-full items-end border-b border-b-foreground/10">
-                <Input
-                  type="text"
-                  placeholder={placeholder}
-                  className="mt-10 rounded-none border-0 bg-transparent p-0 uppercase shadow-none placeholder:text-foreground/20 focus-visible:ring-0 lg:text-base"
-                />
-                <Button type="submit" variant="ghost">
-                  <ArrowRight className="rtl:rotate-180" />
-                </Button>
+              <form onSubmit={handleNewsletterSubmit} className="flex w-full flex-col gap-1">
+                <div className="flex w-full items-end border-b border-b-foreground/10">
+                  <Input
+                    type="email"
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    placeholder={newsletterPlaceholder}
+                    className="mt-10 rounded-none border-0 bg-transparent p-0 uppercase shadow-none placeholder:text-foreground/20 focus-visible:ring-0 lg:text-base"
+                    aria-invalid={!!newsletterError}
+                    aria-describedby={newsletterError ? "newsletter-error" : undefined}
+                  />
+                  <Button type="submit" variant="ghost">
+                    <ArrowRight className="rtl:rotate-180" />
+                  </Button>
+                </div>
+                {newsletterError ? (
+                  <p id="newsletter-error" className="text-destructive text-xs">
+                    {newsletterError}
+                  </p>
+                ) : null}
               </form>
             </div>
+            <AlertDialog open={newsletterSuccessOpen} onOpenChange={setNewsletterSuccessOpen}>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>{newsletterSuccessTitle}</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    {newsletterSuccessDescription}
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogAction>{newsletterOk}</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
           <div className="hidden lg:block" aria-hidden />
           <div className="space-y-1 text-left text-sm font-light tracking-tight lg:max-w-xs lg:text-base">

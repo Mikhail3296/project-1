@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { DocumentDirection } from "@/components/DocumentDirection";
+import { ChatLayoutWrapper } from "@/components/ChatLayoutWrapper";
 import { SiteLocaleProvider } from "@/contexts/LocaleContext";
 import { PublicContentProvider } from "@/contexts/PublicContentContext";
 import { getPageTranslations } from "@/lib/get-translations";
@@ -35,7 +36,9 @@ export default async function Layout({
   return (
     <SiteLocaleProvider locale={locale}>
       <PublicContentProvider header={header} footer={footer}>
-        <DocumentDirection locale={locale}>{children}</DocumentDirection>
+        <ChatLayoutWrapper>
+          <DocumentDirection locale={locale}>{children}</DocumentDirection>
+        </ChatLayoutWrapper>
       </PublicContentProvider>
     </SiteLocaleProvider>
   );

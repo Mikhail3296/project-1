@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Container } from "@/components/misc/layout/сontainer";
 import { Logo } from "@/components/misc/logo/logo";
 import { LanguageSwitcher } from "@/components/misc/language-switcher";
+import { ThemeToggle } from "@/components/misc/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { usePublicContent } from "@/contexts/PublicContentContext";
 import { useTranslations } from "@/hooks/use-translations";
@@ -141,6 +142,7 @@ const Navbar00 = ({ className }: Navbar00Props) => {
             </div>
           </div>
           <div className="hidden items-center gap-2 lg:flex">
+            <ThemeToggle variant="minimal" size="sm" className="h-9 w-9 shrink-0" />
             <LanguageSwitcher variant="compact" size="sm" showText={false} className="h-9 shrink-0 px-2" />
             <Button variant="ghost" asChild>
               <Link href={buildHref("/sign-in", locale)}>{loginLabel}</Link>
@@ -201,7 +203,8 @@ const Navbar00 = ({ className }: Navbar00Props) => {
                 </button>
               </div>
               <div className="mx-[2rem] mt-auto flex flex-col gap-4 py-12">
-                <div className="flex justify-center">
+                <div className="flex flex-wrap items-center justify-center gap-4">
+                  <ThemeToggle variant="minimal" size="md" />
                   <LanguageSwitcher variant="default" size="md" />
                 </div>
                 <Button variant="outline" className="relative" size="lg" asChild>

@@ -3,21 +3,23 @@
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/hooks/use-theme";
 import { Sun, Moon } from "lucide-react";
-import { useTranslations } from "next-intl";
 
 interface ThemeToggleProps {
   variant?: "default" | "minimal";
   size?: "sm" | "md" | "lg";
   className?: string;
+  lightLabel?: string;
+  darkLabel?: string;
 }
 
 export function ThemeToggle({
   variant = "default",
   size = "sm",
   className = "",
+  lightLabel = "Light",
+  darkLabel = "Dark",
 }: ThemeToggleProps) {
   const { theme, setTheme } = useTheme();
-  const t = useTranslations("common");
 
   const toggleTheme = () => {
     setTheme(theme === "light" ? "dark" : "light");
@@ -35,6 +37,7 @@ export function ThemeToggle({
         variant="ghost"
         size="sm"
         onClick={toggleTheme}
+        aria-label={theme === "light" ? darkLabel : lightLabel}
         className={`${sizeClasses[size]} p-0 border-0 focus:ring-0 focus:outline-none cursor-pointer hover:bg-muted hover:text-muted-foreground ${className}`}
       >
         {theme === "light" ? (
@@ -55,13 +58,13 @@ export function ThemeToggle({
     >
       {theme === "light" ? (
         <>
-          <Moon className="h-4 w-4 mr-2" />
-          <span className="hidden sm:inline">{t("dark")}</span>
+          <Moon className="h-4 w-4 mr-2 rtl:ml-2 rtl:mr-0" />
+          <span className="hidden sm:inline">{darkLabel}</span>
         </>
       ) : (
         <>
-          <Sun className="h-4 w-4 mr-2" />
-          <span className="hidden sm:inline">{t("light")}</span>
+          <Sun className="h-4 w-4 mr-2 rtl:ml-2 rtl:mr-0" />
+          <span className="hidden sm:inline">{lightLabel}</span>
         </>
       )}
     </Button>

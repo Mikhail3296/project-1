@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Logo } from "@/components/misc/logo/logo";
 import { LanguageSwitcher } from "@/components/misc/language-switcher";
+import { ThemeToggle } from "@/components/misc/theme-toggle";
 import { Container } from "@/components/misc/layout/сontainer";
 import { usePublicContent } from "@/contexts/PublicContentContext";
 import { PROJECT_SETTINGS } from "@/settings";
@@ -112,10 +113,8 @@ const Footer31 = ({ className }: Footer31Props) => {
                   })}
                 </ul>
               </div>
-              <div className="space-y-4 text-left">
-                <h3 className="text-base font-medium tracking-tight lg:text-lg">
-                  {(footer?.language as string) ?? "Language"}
-                </h3>
+              <div className="flex flex-wrap items-center gap-2 text-left">
+                <ThemeToggle variant="minimal" size="sm" className="h-8 w-8 shrink-0" />
                 <LanguageSwitcher variant="default" size="sm" showGlobe showText className="justify-start" />
               </div>
             </div>

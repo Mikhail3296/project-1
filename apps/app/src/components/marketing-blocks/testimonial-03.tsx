@@ -1,4 +1,4 @@
-import { Container } from '@/components/Container';
+import { Container } from '@/packages/components/blocks-app/Container';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 interface Testimonial_03Props {

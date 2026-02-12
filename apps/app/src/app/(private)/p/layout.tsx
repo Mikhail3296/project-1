@@ -2,9 +2,9 @@
 
 import { ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
-import RoleAuthGuard from '@/components/guards/RoleAuthGuard'
-import { PartnerLayout } from '@/components/cabinet/PartnerLayout'
-import { AskForNotificationPush } from '@/components/AskForNotificationPush'
+import RoleAuthGuard from '@/packages/components/blocks-app/guards/RoleAuthGuard'
+import { PartnerLayout } from '@/packages/components/blocks-app/cabinet/PartnerLayout'
+import { AskForNotificationPush } from '@/packages/components/blocks-app/AskForNotificationPush'
 
 const PARTNER_ROLES = ['partner', 'Partner', 'Партнер']
 

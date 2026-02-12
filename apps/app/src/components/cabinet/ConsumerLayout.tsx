@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar'
-import RoleAuthGuard from '@/components/guards/RoleAuthGuard'
+import RoleAuthGuard from '@/packages/components/blocks-app/guards/RoleAuthGuard'
 import { ConsumerSidebar } from './ConsumerSidebar'
 import { ConsumerHeader } from './ConsumerHeader'
 import { BottomNavigation } from './BottomNavigation'

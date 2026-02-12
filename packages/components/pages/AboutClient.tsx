@@ -1,7 +1,7 @@
 "use client";
 
 import { HeroHeader } from "@/components/blocks-marketing/header";
-import FooterSection from "@/components/blocks-marketing/footer";
+import FooterSection from "@/packages/components/blocks-marketing/footer/footer-00";
 import { Shield, Users, Zap, Heart, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +11,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Container } from "@/components/blocks-marketing/Container";
+import { Container } from "@/components/misc/layout/сontainer";
 
 const iconMap: Record<string, LucideIcon> = {
   Shield,

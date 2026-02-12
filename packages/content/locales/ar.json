@@ -142,6 +142,7 @@
   "navigation": {
     "about": "حول",
     "admin": "الإدارة",
+    "platform": "المنصة",
     "all_rights_reserved": "جميع الحقوق محفوظة",
     "analytics": "التحليلات",
     "blog": "المدونة",
@@ -180,6 +181,9 @@
   "search": {
     "noHeadings": "لا توجد عناوين",
     "nothingFound": "لم يتم العثور على شيء",
+    "popupSearch": "بحث في النافذة",
+    "searchInContent": "البحث في المحتوى",
+    "searchResults": "نتائج البحث",
     "tryDifferentKeywords": "جرب كلمات مفتاحية مختلفة"
   },
   "tags": {
@@ -202,6 +206,210 @@
     "contractors": {
       "contacts": "جهات الاتصال",
       "deals": "الصفقات"
+    },
+    "products": {
+      "campaigns": "الحملات",
+      "goals": "الأهداف",
+      "reports": "التقارير",
+      "assets": "الملفات",
+      "wallets": "المحفظة",
+      "wallet_transactions": "حركة الأموال"
     }
+  },
+  "sidebar": {
+    "platform": "المنصة",
+    "categories": {
+      "Contacts": "جهات الاتصال",
+      "Sales": "المبيعات",
+      "Marketing": "التسويق",
+      "Projects": "المشاريع",
+      "Logistics": "اللوجستيات",
+      "Staff": "الموظفون",
+      "Finance": "المالية",
+      "Content": "المحتوى",
+      "Chats": "المحادثات",
+      "Admin": "الإدارة",
+      "Logs": "السجلات",
+      "System": "النظام"
+    },
+    "menuItems": {
+      "Settings": "الإعدادات",
+      "Seed": "البذور",
+      "SqlEditor": "محرر SQL"
+    },
+    "developer": {
+      "platform": "بوابة المطور",
+      "menuItems": {
+        "Dashboard": "لوحة التحكم",
+        "Games": "ألعابي",
+        "Campaigns": "جميع الحملات",
+        "Reports": "جميع التقارير",
+        "Billing": "الفواتير",
+        "Settings": "إعدادات الاستوديو",
+        "Support": "الدعم"
+      }
+    },
+    "tester": {
+      "platform": "بوابة المختبر",
+      "menuItems": {
+        "Dashboard": "لوحة التحكم",
+        "Tasks": "المهام",
+        "Wallet": "المحفظة",
+        "Profile": "الملف الشخصي",
+        "Support": "الدعم"
+      }
+    },
+    "administrator": {
+      "platform": "بوابة المسؤول",
+      "menuItems": {
+        "Dashboard": "لوحة التحكم",
+        "Games": "الألعاب",
+        "Campaigns": "الحملات",
+        "Reports": "التقارير",
+        "Users": "المستخدمون",
+        "Directories": "الدلائل",
+        "Settings": "الإعدادات",
+        "Support": "الدعم"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "description": "مرحباً بك في لوحة الإدارة. نظرة عامة على النظام.",
+    "adminPanel": "لوحة الإدارة",
+    "totalUsers": "إجمالي المستخدمين",
+    "registeredUsers": "المستخدمون المسجلون",
+    "collections": "المجموعات",
+    "availableCollections": "المجموعات المتاحة",
+    "deals": "الصفقات",
+    "activeDeals": "الصفقات النشطة",
+    "documents": "المستندات",
+    "totalDocuments": "إجمالي المستندات",
+    "quickActions": "إجراءات سريعة",
+    "commonTasks": "مهام إدارية شائعة",
+    "manageUsers": "إدارة المستخدمين",
+    "viewEditUsers": "عرض وتعديل المستخدمين",
+    "manageDeals": "إدارة الصفقات",
+    "viewEditDeals": "عرض وتعديل الصفقات",
+    "manageProducts": "إدارة المنتجات",
+    "viewEditProducts": "عرض وتعديل المنتجات"
+  },
+  "teamSwitcher": {
+    "teamsLabel": "الأدوار"
+  },
+  "expanseSelector": {
+    "label": "النطاق",
+    "general": "عام"
+  },
+  "navUser": {
+    "notifications": "الإشعارات",
+    "english": "English",
+    "russian": "Русский",
+    "darkMode": "الوضع الداكن",
+    "lightMode": "الوضع الفاتح",
+    "logOut": "تسجيل الخروج"
+  },
+  "admin": {
+    "deals": "الصفقات",
+    "tasks": "المهام",
+    "finances": "المالية",
+    "notifications": "الإشعارات",
+    "unreadNotificationsCount": "لديك {count} إشعارات غير مقروءة",
+    "allNotificationsRead": "تم قراءة جميع الإشعارات",
+    "noNotifications": "لا توجد إشعارات",
+    "notification": "إشعار"
+  },
+  "login": {
+    "title": "تسجيل الدخول",
+    "description": "أدخل بياناتك للوصول إلى لوحة الإدارة",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "emailPlaceholder": "admin@example.com",
+    "passwordPlaceholder": "••••••••",
+    "loginButton": "تسجيل الدخول",
+    "loggingIn": "جاري تسجيل الدخول...",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "resetTitle": "استعادة كلمة المرور",
+    "resetDescription": "أدخل بريدك وسنرسل لك رابط الاستعادة",
+    "sendResetLink": "إرسال رابط الاستعادة",
+    "sendingResetLink": "جاري الإرسال...",
+    "backToLogin": "العودة لتسجيل الدخول",
+    "resetEmailSent": "إذا وُجد حساب لهذا البريد، تم إرسال رابط الاستعادة.",
+    "errors": {
+      "apiNotFound": "واجهة API غير موجودة.",
+      "serverError": "خطأ في الخادم. حاول لاحقاً.",
+      "invalidCredentials": "بيانات دخول غير صحيحة",
+      "emailRequired": "البريد مطلوب",
+      "loginFailed": "فشل تسجيل الدخول"
+    }
+  },
+  "passwordReset": {
+    "title": "استعادة كلمة المرور",
+    "description": "تعيين كلمة مرور جديدة",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "submit": "حفظ",
+    "submitting": "جاري الحفظ...",
+    "backToLogin": "العودة لتسجيل الدخول",
+    "errors": {
+      "invalidLink": "رابط غير صالح",
+      "required": "جميع الحقول مطلوبة",
+      "mismatch": "كلمات المرور غير متطابقة",
+      "weak": "كلمة المرور 8 أحرف على الأقل",
+      "failed": "فشل استعادة كلمة المرور"
+    },
+    "success": {
+      "title": "تم",
+      "message": "تم تحديث كلمة المرور. يمكنك تسجيل الدخول الآن."
+    }
+  },
+  "dataTable": {
+    "toggleSidebar": "إظهار/إخفاء الشريط",
+    "adminPanel": "لوحة الإدارة",
+    "search": "بحث...",
+    "noDataFound": "لا توجد بيانات في {collection}.",
+    "rowsPerPage": "صفوف في الصفحة",
+    "page": "صفحة {page} من {total}",
+    "add": "إضافة",
+    "loading": "جاري تحميل {collection}...",
+    "save": "حفظ",
+    "export": "تصدير",
+    "import": "استيراد",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "view": "عرض"
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "fields": {
+      "firstName": "الاسم الأول",
+      "lastName": "اسم العائلة",
+      "email": "البريد الإلكتروني"
+    },
+    "actions": {
+      "save": "حفظ",
+      "logOut": "تسجيل الخروج"
+    }
+  },
+  "confirmEmailChange": {
+    "title": "تأكيد تغيير البريد",
+    "successMessage": "تم تحديث البريد. يرجى تسجيل الدخول مرة أخرى.",
+    "backToLogin": "العودة لتسجيل الدخول"
+  },
+  "breadcrumbs": {
+    "admin_apnel": "لوحة الإدارة",
+    "contractors": "المقاولون"
+  },
+  "api": {
+    "rest": {
+      "notFound": "غير موجود",
+      "queryFailed": "فشل الاستعلام"
+    }
+  },
+  "roleSchema": {
+    "title": "إعدادات الأدوار",
+    "loading": "جاري التحميل...",
+    "save": "حفظ"
   }
 }

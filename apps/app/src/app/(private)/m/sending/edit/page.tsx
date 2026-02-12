@@ -15,7 +15,7 @@ import { Loader2, CalendarIcon, Plus, Trash2, Send, ArrowLeft, CheckCircle } fro
 import { cn } from '@/lib/utils'
 import { format } from 'date-fns'
 import { ru } from 'date-fns/locale'
-import { ManagerAddEditSendingItem } from '@/components/m/ManagerAddEditSendingItem'
+import { ManagerAddEditSendingItem } from '@/packages/components/blocks-app/m/ManagerAddEditSendingItem'
 import { useManager } from '@/contexts/ManagerContext'
 
 type Contractor = {

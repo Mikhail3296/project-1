@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { DeveloperSidebar } from "@/components/developer/DeveloperSidebar"
-import { DeveloperHeader } from "@/components/developer/DeveloperHeader"
-import { AdminStateProvider } from "@/components/admin/AdminStateProvider"
+import { DeveloperSidebar } from "@/packages/components/blocks-app/developer/DeveloperSidebar"
+import { DeveloperHeader } from "@/packages/components/blocks-app/developer/DeveloperHeader"
+import { AdminStateProvider } from "@/packages/components/blocks-app/app-admin/AdminStateProvider"
 import {
   SidebarInset,
   SidebarProvider,

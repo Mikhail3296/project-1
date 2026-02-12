@@ -24,7 +24,7 @@ const Hero01 = () => {
         </p>
         <div className="mt-12 flex items-center justify-center gap-4">
           <Button size="lg" className="rounded-full text-base">
-            Get Started <ArrowUpRight className="size-5" />
+            Get Started <ArrowUpRight className="size-5 rtl:rotate-180" />
           </Button>
           <Button
             variant="outline"

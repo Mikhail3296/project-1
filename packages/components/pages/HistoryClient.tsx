@@ -1,8 +1,8 @@
 "use client";
 
-import { Container } from "@/components/blocks-marketing/Container";
+import { Container } from "@/components/misc/layout/сontainer";
 import { HeroHeader } from "@/components/blocks-marketing/header";
-import FooterSection from "@/components/blocks-marketing/footer";
+import FooterSection from "@/packages/components/blocks-marketing/footer/footer-00";
 
 interface HistoryClientProps {
   title: string;

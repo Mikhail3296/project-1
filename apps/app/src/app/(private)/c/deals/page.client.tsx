@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { useRouter } from 'next/navigation'
-import { ConsumerHeader } from '@/components/cabinet/ConsumerHeader'
+import { ConsumerHeader } from '@/packages/components/blocks-app/cabinet/ConsumerHeader'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'

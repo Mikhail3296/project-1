@@ -6,7 +6,7 @@ import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, Pagi
 import { Button } from '@/components/ui/button'
 import { Loader2, Plus, Edit, ExternalLink } from 'lucide-react'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { ManagerAddEditReceiving } from '@/components/m/ManagerAddEditReceiving'
+import { ManagerAddEditReceiving } from '@/packages/components/blocks-app/m/ManagerAddEditReceiving'
 import qs from 'qs'
 
 const PAGE_SIZE = 20

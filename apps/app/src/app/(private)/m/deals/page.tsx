@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Search, Loader2 } from 'lucide-react'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import Link from 'next/link'
 import qs from 'qs'
 import { DateTimePicker } from '@/components/ui/date-time-picker'

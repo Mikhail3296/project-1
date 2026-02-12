@@ -247,6 +247,9 @@ body {
   .font-heading {
     font-family: var(--font-heading) !important;
   }
+  .font-serif {
+    font-family: var(--font-serif) !important;
+  }
 }
 
 @layer base {
@@ -264,6 +267,9 @@ body {
   }
   .font-heading {
     font-family: var(--font-heading) !important;
+  }
+  .font-serif {
+    font-family: var(--font-serif) !important;
   }
   button {
     @apply cursor-pointer;

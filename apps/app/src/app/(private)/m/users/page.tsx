@@ -57,7 +57,7 @@ import {
 import { Check, ChevronsUpDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Search, MoreHorizontal, Loader2, Download, Plus, CheckCircle, Clock, XCircle } from 'lucide-react'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import Link from 'next/link'
 import { altrpUser } from '@/shared/types/altrp'
 import { DbPaginatedResult } from '@/shared/types/shared'

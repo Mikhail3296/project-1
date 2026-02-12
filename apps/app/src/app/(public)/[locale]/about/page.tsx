@@ -28,6 +28,7 @@ export default async function AboutPage() {
   return (
     <PUBLIC_PAGES_COMPONENTS.about
       title={title}
+      hero={pageTranslations.hero}
       mission={pageTranslations.mission}
       values={pageTranslations.values}
       team={pageTranslations.team}

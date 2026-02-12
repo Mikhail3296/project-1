@@ -1,8 +1,8 @@
 import React from "react";
 import { type Post } from "./packages/types/post";
 import { Navbar00 } from "./packages/components/blocks-marketing/navbar/navbar-00";
-import { Hero00 } from "./packages/components/blocks-marketing/hero/hero-00";
-import FooterSection from "./packages/components/blocks-marketing/footer";
+import { Hero00, type HeroContent } from "./packages/components/blocks-marketing/hero/hero-00";
+import FooterSection from "./packages/components/blocks-marketing/footer/footer-00";
 import { AdsClient } from "./packages/components/pages/AdsClient";
 import { AffiliateProgramClient } from "./packages/components/pages/AffiliateProgramClient";
 import { AppointmentClient } from "./packages/components/pages/AppointmentClient";
@@ -67,13 +67,14 @@ function SiteLayout({ children }: { children: React.ReactNode }) {
 }
 
 export const PUBLIC_PAGES_COMPONENTS: PubliPagesComponent = {
-  home: () => (
+  home: (props) => (
     <SiteLayout>
-      <Hero00 />
+      <Hero00 hero={(props as { hero?: HeroContent })?.hero} />
     </SiteLayout>
   ),
-  about: () => (
+  about: (props) => (
     <SiteLayout>
+      <Hero00 hero={(props as { hero?: HeroContent })?.hero} />
       <FAQ01 />
     </SiteLayout>
   ),

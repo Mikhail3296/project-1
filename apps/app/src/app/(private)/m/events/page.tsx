@@ -19,7 +19,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Loader2, Search } from 'lucide-react'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import { DbPaginatedResult } from '@/shared/types/shared'
 import { JOURNAL_ACTION_NAMES, JOURNAL_ACTION_FILTER_OPTIONS } from '@/shared/constants/journal-actions'
 import { useRouter } from 'next/navigation'

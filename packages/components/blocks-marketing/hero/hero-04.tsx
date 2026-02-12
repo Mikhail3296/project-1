@@ -15,7 +15,7 @@ const Hero04 = () => {
           >
             <Link href={{ pathname: "#" }} className="flex items-center gap-1">
               <span>Just released v1.0.0</span>
-              <ArrowUpRight className="size-4 flex-shrink-0" />
+              <ArrowUpRight className="size-4 flex-shrink-0 rtl:rotate-180" />
             </Link>
           </Badge>
           <h1 className="mt-6 max-w-[17ch] text-4xl md:text-5xl lg:text-[2.75rem] xl:text-[3.25rem] font-semibold leading-[1.2]! tracking-tighter">
@@ -28,7 +28,7 @@ const Hero04 = () => {
           </p>
           <div className="mt-12 flex items-center gap-4">
             <Button size="lg" className="rounded-full text-base">
-              Get Started <ArrowUpRight className="h-5! w-5!" />
+              Get Started <ArrowUpRight className="h-5! w-5! rtl:rotate-180" />
             </Button>
             <Button
               variant="outline"

@@ -1,4 +1,4 @@
-import { Container } from '@/components/Container';
+import { Container } from '@/packages/components/blocks-app/Container';
 import { Star } from 'lucide-react';
 
 export default function Testimonial_02() {

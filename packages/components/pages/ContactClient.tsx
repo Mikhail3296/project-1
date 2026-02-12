@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { HeroHeader } from "@/components/blocks-marketing/header";
-import FooterSection from "@/components/blocks-marketing/footer";
+import FooterSection from "@/packages/components/blocks-marketing/footer/footer-00";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import Link from "next/link";
-import { Container } from "@/components/blocks-marketing/Container";
+import { Container } from "@/components/misc/layout/сontainer";
 
 interface ContactClientProps {
   title: string;

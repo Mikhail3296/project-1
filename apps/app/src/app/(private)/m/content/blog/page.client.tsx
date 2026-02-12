@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Loader2, Plus, ExternalLink } from 'lucide-react'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import { useRouter } from 'next/navigation'
 import { altrpText } from '@/shared/types/altrp'
 import { formatDate } from '@/shared/utils/date-format'

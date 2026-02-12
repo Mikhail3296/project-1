@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { AdminStateProvider, useAdminState } from "@/components/admin/AdminStateProvider"
-import { DataTable } from "@/components/application-blocks/data-table/DataTable"
+import { AdminStateProvider, useAdminState } from "@/packages/components/blocks-app/app-admin/AdminStateProvider"
+import { DataTable } from "@/packages/components/blocks-app/admin/data-table/DataTable"
 import { useMe } from "@/providers/MeProvider"
 
 function CampaignsContent() {

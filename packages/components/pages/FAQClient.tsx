@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Container } from "@/components/blocks-marketing/Container";
+import { Container } from "@/components/misc/layout/сontainer";
 
 interface FAQItem {
   question: string;

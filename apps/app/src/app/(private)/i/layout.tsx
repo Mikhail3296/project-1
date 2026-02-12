@@ -2,9 +2,9 @@
 
 import { ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
-import { InvestorLayout } from '@/components/cabinet/InvestorLayout'
-import { AskForNotificationPush } from '@/components/AskForNotificationPush'
-import RoleAuthGuard from '@/components/guards/RoleAuthGuard'
+import { InvestorLayout } from '@/packages/components/blocks-app/cabinet/InvestorLayout'
+import { AskForNotificationPush } from '@/packages/components/blocks-app/AskForNotificationPush'
+import RoleAuthGuard from '@/packages/components/blocks-app/guards/RoleAuthGuard'
 
 const getHeaderForPath = (pathname: string): {
   title: string

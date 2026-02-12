@@ -1,8 +1,8 @@
 "use client";
 
 import { HeroHeader } from "@/components/blocks-marketing/header";
-import FooterSection from "@/components/blocks-marketing/footer";
-import { Container } from "@/components/blocks-marketing/Container";
+import FooterSection from "@/packages/components/blocks-marketing/footer/footer-00";
+import { Container } from "@/components/misc/layout/сontainer";
 
 interface SearchClientProps {
   title: string;

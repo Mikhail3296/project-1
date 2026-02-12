@@ -19,7 +19,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import { DbPaginatedResult } from '@/shared/types/shared'
 import debounce from 'lodash/debounce'
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Container } from "@/components/blocks-marketing/Container";
+import { Container } from "@/components/misc/layout/сontainer";
 import { PostCard } from "@/components/blocks-app/blog/PostCard/PostCard";
 import { type Post } from "@/packages/types/post";
 

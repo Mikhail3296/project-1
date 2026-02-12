@@ -1,6 +1,6 @@
 "use client";
 
-import { Container } from "@/components/blocks-marketing/Container";
+import { Container } from "@/components/misc/layout/сontainer";
 import { ProductList8 } from "@/components/blocks-app/product-list/product-list8";
 
 interface CatalogClientProps {

@@ -52,7 +52,7 @@ const Blog02Page = () => {
               </p>
 
               <Button size="sm" className="mt-6 shadow-none">
-                Read more <ChevronRight />
+                Read more <ChevronRight className="rtl:rotate-180" />
               </Button>
             </CardContent>
           </Card>

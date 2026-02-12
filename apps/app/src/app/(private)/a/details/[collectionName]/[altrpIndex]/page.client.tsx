@@ -1,5 +1,5 @@
 'use client'
-import { InstanceDetails } from "@/components/application-blocks/instance-details/InstanceDetails"
+import { InstanceDetails } from "@/packages/components/blocks-app/admin/instance-details/InstanceDetails"
 import { OLAPSettings, OLAPTab } from "@/shared/collections/BaseCollection"
 
 

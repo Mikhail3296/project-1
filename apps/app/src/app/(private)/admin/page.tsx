@@ -1,14 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { AppSidebar } from "@/components/application-blocks/app-sidebar"
-import { DataTable } from "@/components/application-blocks/data-table/DataTable"
+import { AppSidebar } from "@/packages/components/blocks-app/admin/app-sidebar"
+import { DataTable } from "@/packages/components/blocks-app/admin/data-table/DataTable"
 import {
   SidebarInset,
   SidebarProvider,
 } from "@/components/ui/sidebar"
-import { AdminStateProvider, useAdminState } from "@/components/admin/AdminStateProvider"
-import { AdminHeader } from "@/components/admin/AdminHeader"
+import { AdminStateProvider, useAdminState } from "@/packages/components/blocks-app/app-admin/AdminStateProvider"
+import { AdminHeader } from "@/packages/components/blocks-app/app-admin/AdminHeader"
 import data from "./data.json"
 
 function AdminContent() {

@@ -1,8 +1,8 @@
 'use client'
 
 import * as React from 'react'
-import { DashboardStats } from '@/components/cabinet/dashboard/DashboardStats'
-import { RecentDeals } from '@/components/cabinet/dashboard/RecentDeals'
+import { DashboardStats } from '@/packages/components/blocks-app/cabinet/dashboard/DashboardStats'
+import { RecentDeals } from '@/packages/components/blocks-app/cabinet/dashboard/RecentDeals'
 
 export default function ConsumerDashboardPageClient() {
   const [stats, setStats] = React.useState({

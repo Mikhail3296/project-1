@@ -41,7 +41,7 @@ const Features03Page = () => {
             </ul>
 
             <Button className="mt-8 w-full">
-              Build your strategy <ArrowRight />
+              Build your strategy <ArrowRight className="rtl:rotate-180" />
             </Button>
           </div>
           {/* Media 1 Desktop */}
@@ -81,7 +81,7 @@ const Features03Page = () => {
             </ul>
 
             <Button className="mt-8 w-full">
-              Build your strategy <ArrowRight />
+              Build your strategy <ArrowRight className="rtl:rotate-180" />
             </Button>
           </div>
         </div>

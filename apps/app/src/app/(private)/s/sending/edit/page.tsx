@@ -15,7 +15,7 @@ import { Loader2, CalendarIcon, Plus, Trash2, Send, ArrowLeft } from 'lucide-rea
 import { cn } from '@/lib/utils'
 import { format } from 'date-fns'
 import { ru } from 'date-fns/locale'
-import { AddEditSendingItem } from '@/components/s/AddEditSendingItem'
+import { AddEditSendingItem } from '@/packages/components/blocks-app/s/AddEditSendingItem'
 import { useStorekeeper } from '@/contexts/StoreKeeperContext'
 
 type Contractor = {

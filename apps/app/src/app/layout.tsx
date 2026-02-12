@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   icons: [
     {
       rel: "icon",
-      url: "/images/favicon.jpg",
+      url: "/images/favicon.png",
     },
   ],
   robots: {
@@ -75,7 +75,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" suppressHydrationWarning className={PROJECT_SETTINGS.defaultTheme === 'light' ? 'light' : 'dark'}>
+    <html lang="en" dir="ltr" suppressHydrationWarning className={PROJECT_SETTINGS.defaultTheme === 'light' ? 'light' : 'dark'}>
       <head>
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link rel="dns-prefetch" href="https://fonts.gstatic.com" />

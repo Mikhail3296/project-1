@@ -6,8 +6,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { Plus, Users, Briefcase, FolderKanban, Target, Wallet, FileText, BarChart3, Building2, Link2 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { DataTable } from "@/components/application-blocks/data-table"
-import { AdminStateProvider, useAdminState } from "@/components/admin/AdminStateProvider"
+import { DataTable } from "@/packages/components/blocks-app/admin/data-table"
+import { AdminStateProvider, useAdminState } from "@/packages/components/blocks-app/app-admin/AdminStateProvider"
 import {
   Dialog,
   DialogContent,

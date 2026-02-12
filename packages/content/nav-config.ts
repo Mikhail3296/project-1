@@ -1,7 +1,16 @@
 /**
  * Shared nav config for navbar and footer.
- * Labels come from locales (pages.*.title, footer.groups); this file defines routes and structure.
+ * Link labels use slug from URL (this file); group titles come from locales (footer.groups).
  */
+
+/** Slug for display: path without leading slash; "/" → "home". Hyphens → spaces, first letter of each word capitalized. */
+export function slugFromRoute(href: string): string {
+  const raw = href === "/" ? "home" : href.replace(/^\//, "");
+  return raw
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+}
 
 export const pageRoutes: Record<string, string> = {
   home: "/",

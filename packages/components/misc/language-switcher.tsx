@@ -7,7 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Globe } from "lucide-react";
+import { Check } from "lucide-react";
 import { useLocale } from "@/hooks/use-locale";
 import {
   US,
@@ -83,7 +83,6 @@ export function LanguageSwitcher({
   if (variant === "inline") {
     return (
       <div className={`flex items-center gap-1 ${className}`}>
-        {showGlobe && <Globe className="h-4 w-4 text-muted-foreground" />}
         <div className="flex gap-1">
           {languages.map((language) => (
             <Button
@@ -124,7 +123,7 @@ export function LanguageSwitcher({
               <language.flag className="w-4 h-3 mr-2" />
               <span>{language.name}</span>
               {locale === language.code && (
-                <span className="ml-auto text-xs text-muted-foreground">✓</span>
+                <Check className="ml-auto size-4 shrink-0 text-muted-foreground" />
               )}
             </DropdownMenuItem>
           ))}
@@ -142,8 +141,14 @@ export function LanguageSwitcher({
             size="sm"
             className={`${sizeClasses[size]} w-auto px-2 border-0 focus:ring-0 focus:outline-none ${className}`}
           >
-            <Globe className="h-4 w-4" />
-            {showText && <currentLanguage.flag className="w-3 h-2 ml-1" />}
+            {showText ? (
+              <>
+                <currentLanguage.flag className="w-4 h-3" />
+                <span className="ml-1.5">{currentLanguage.shortName}</span>
+              </>
+            ) : (
+              <currentLanguage.flag className="w-4 h-3" />
+            )}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">
@@ -156,7 +161,7 @@ export function LanguageSwitcher({
               <language.flag className="w-4 h-3 mr-2" />
               <span>{language.name}</span>
               {locale === language.code && (
-                <span className="ml-auto text-xs text-muted-foreground">✓</span>
+                <Check className="ml-auto size-4 shrink-0 text-muted-foreground" />
               )}
             </DropdownMenuItem>
           ))}
@@ -173,10 +178,9 @@ export function LanguageSwitcher({
           size="sm"
           className={`h-8 w-auto px-2 border-0 focus:ring-0 focus:outline-none ${className}`}
         >
-          {showGlobe && <Globe className="h-4 w-4 mr-2" />}
           {showText && (
             <>
-              <span className="hidden sm:flex items-center gap-1">
+              <span className="hidden sm:flex items-center gap-3">
                 <currentLanguage.flag className="w-4 h-3" />
                 {currentLanguage.name}
               </span>
@@ -198,7 +202,7 @@ export function LanguageSwitcher({
             <language.flag className="w-4 h-3 mr-2" />
             <span>{language.name}</span>
             {locale === language.code && (
-              <span className="ml-auto text-xs text-muted-foreground">✓</span>
+              <Check className="ml-auto size-4 shrink-0 text-muted-foreground" />
             )}
           </DropdownMenuItem>
         ))}

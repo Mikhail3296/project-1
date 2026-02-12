@@ -67,7 +67,7 @@ const Features06Page = () => {
                 <p className="text-muted-foreground">{feature.details}</p>
                 <Button asChild size="lg" className="mt-6 rounded-full gap-3">
                   <Link href={{ pathname: feature.tutorialLink }}>
-                    Learn More <ArrowRight />
+                    Learn More <ArrowRight className="rtl:rotate-180" />
                   </Link>
                 </Button>
               </div>

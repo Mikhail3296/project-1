@@ -11,7 +11,7 @@ import { Loader2, ArrowLeft, Send, Image as ImageIcon, X, Lock, LockOpen } from 
 import type { altrpSupportChat, altrpSupportMessage } from '@/shared/types/altrp-support'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import { useRoomSocket } from '@/hooks/use-user-socket'
 import { SupportMessage } from '@/components/support/SupportMessage'
 import {

@@ -19,7 +19,7 @@ import {
   ChartConfig,
 } from '@/components/ui/chart'
 import { DateTimePicker } from '@/components/ui/date-time-picker'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import Link from 'next/link'
 import { JOURNAL_ACTION_NAMES } from '@/shared/constants/journal-actions'
 

@@ -16,7 +16,7 @@ import { Loader2, CalendarIcon, Plus, Trash2, ArrowLeft, CheckCircle } from 'luc
 import { cn } from '@/lib/utils'
 import { format } from 'date-fns'
 import { ru } from 'date-fns/locale'
-import { ManagerAddEditInventoryItem } from '@/components/m/ManagerAddEditInventoryItem'
+import { ManagerAddEditInventoryItem } from '@/packages/components/blocks-app/m/ManagerAddEditInventoryItem'
 import { useManager } from '@/contexts/ManagerContext'
 import { type InventoryItem } from '@/app/(private)/s/receiving/edit/page'
 

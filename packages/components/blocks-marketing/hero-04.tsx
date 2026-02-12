@@ -94,7 +94,7 @@ export default function Hero_04() {
             <div className="mt-8 grid gap-3 sm:flex sm:justify-center lg:justify-start">
               <Button>Request Demo</Button>
               <Button variant={'ghost'}>
-                Learn More <ArrowRight />
+                Learn More <ArrowRight className="rtl:rotate-180" />
               </Button>
             </div>
           </div>

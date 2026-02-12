@@ -26,7 +26,7 @@ export function proxy(request: NextRequest) {
   const firstSegment = pathname.split('/').filter(Boolean)[0];
   const isPrivateRoute = firstSegment && PRIVATE_ROUTES.includes(firstSegment);
 
-  // Private routes: don't add locale, pass through as-is
+  // Private routes: pass through so (private)/admin etc. match directly (public)/[locale] has dynamicParams=false so won't match)
   if (isPrivateRoute) {
     return NextResponse.next();
   }

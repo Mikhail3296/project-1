@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { HeroHeader } from "@/components/home/header";
-import FooterSection from "@/components/marketing-blocks/footer";
+import { HeroHeader } from "@/packages/components/blocks-app/home/header";
+import FooterSection from "@/packages/components/blocks-app/marketing-blocks/footer";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {

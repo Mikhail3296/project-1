@@ -30,7 +30,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Loader2, FileText, User, CheckCircle, XCircle, MessageSquare, Clock, AlertTriangle, Save } from 'lucide-react'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import { altrpHuman } from '@/shared/types/altrp'
 import Link from 'next/link'
 import qs from 'qs'

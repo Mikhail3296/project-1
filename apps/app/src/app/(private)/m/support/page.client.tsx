@@ -20,13 +20,13 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Search, Loader2 } from 'lucide-react'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { altrpSupportChat } from '@/shared/types/altrp-support'
-import { useAdminSocketEvent } from '@/components/admin/AdminSocketProvider'
+import { useAdminSocketEvent } from '@/packages/components/blocks-app/app-admin/AdminSocketProvider'
 import { cn } from '@/lib/utils'
-import { useNotice } from '@/components/admin/AdminNoticesProvider'
+import { useNotice } from '@/packages/components/blocks-app/app-admin/AdminNoticesProvider'
 import { useRef, useEffect } from 'react'
 
 interface Operator {

@@ -5,7 +5,7 @@ import { type Variants } from 'motion/react'
 import { Button } from '@/components/ui/button'
 import { TextEffect } from '@/components/motion-primitives/text-effect'
 import { AnimatedGroup } from '@/components/motion-primitives/animated-group'
-import { HeroHeader } from "@/components/home/header"
+import { HeroHeader } from "@/packages/components/blocks-app/home/header"
 import { Gamepad2, Trophy, Star } from 'lucide-react'
 
 const transitionVariants: { item: Variants } = {

@@ -9,8 +9,8 @@ import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, Pagi
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { ManagerProductForm } from '@/components/m/ManagerProductForm'
-import { ManagerDeleteProduct } from '@/components/m/ManagerDeleteProduct'
+import { ManagerProductForm } from '@/packages/components/blocks-app/m/ManagerProductForm'
+import { ManagerDeleteProduct } from '@/packages/components/blocks-app/m/ManagerDeleteProduct'
 import qs from 'qs'
 import { DbFilters } from '@/shared/types/shared'
 

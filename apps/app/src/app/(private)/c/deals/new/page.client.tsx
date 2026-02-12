@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { useRouter } from 'next/navigation'
-import { InstallmentApplicationForm } from '@/components/cabinet/forms/InstallmentApplicationForm'
+import { InstallmentApplicationForm } from '@/packages/components/blocks-app/cabinet/forms/InstallmentApplicationForm'
 import { altrpHuman } from '@/shared/types/altrp'
 
 export default function NewDealPageClient() {

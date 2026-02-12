@@ -2,10 +2,10 @@
 
 import * as React from "react"
 import { usePathname } from "next/navigation"
-import { TesterSidebar } from "@/components/tester/TesterSidebar"
-import { TesterHeader } from "@/components/tester/TesterHeader"
-import RoleAuthGuard from "@/components/guards/RoleAuthGuard"
-import { BottomNavigation } from "@/components/cabinet/BottomNavigation"
+import { TesterSidebar } from "@/packages/components/blocks-app/tester/TesterSidebar"
+import { TesterHeader } from "@/packages/components/blocks-app/tester/TesterHeader"
+import RoleAuthGuard from "@/packages/components/blocks-app/guards/RoleAuthGuard"
+import { BottomNavigation } from "@/packages/components/blocks-app/cabinet/BottomNavigation"
 import {
   SidebarInset,
   SidebarProvider,
@@ -17,7 +17,7 @@ import {
   User,
   MessageSquare,
 } from "lucide-react"
-import type { NavigationItem } from "@/components/cabinet/BottomNavigation"
+import type { NavigationItem } from "@/packages/components/blocks-app/cabinet/BottomNavigation"
 
 const bottomNavItems: NavigationItem[] = [
   { title: "Главная", url: "/t", icon: LayoutDashboard },

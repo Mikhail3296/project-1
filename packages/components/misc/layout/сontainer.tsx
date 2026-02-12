@@ -9,10 +9,10 @@ export function Container({
 }) {
   const { ContainerWidth = "1440px" } = LAYOUT_CONFIG;
 
-  const ContainerWidthClasses = `width-[${ContainerWidth}] max-width-[100%]`;
   return (
     <div
-      className={`Container mx-auto px-4 ${ContainerWidthClasses} ${className}`}
+      className={`mx-auto px-4 ${className ?? ""}`.trim()}
+      style={{ width: ContainerWidth, maxWidth: "100%" }}
     >
       {children}
     </div>

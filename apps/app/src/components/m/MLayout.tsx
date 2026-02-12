@@ -1,6 +1,6 @@
 'use client'
 
-import RoleAuthGuard from "@/components/guards/RoleAuthGuard"
+import RoleAuthGuard from "@/packages/components/blocks-app/guards/RoleAuthGuard"
 import { sidebarNavItems } from '@/app/(private)/m/nav'
 import React, { useEffect } from 'react'
 import Link from 'next/link'

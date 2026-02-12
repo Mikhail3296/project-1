@@ -21,7 +21,7 @@ const Hero07 = () => {
         <Badge variant="secondary" className="rounded-full py-1 border-border">
           <Link href={{ pathname: "#" }} className="flex items-center gap-1">
             <span>Just released v1.0.0</span>
-            <ArrowUpRight className="size-4 flex-shrink-0" />
+            <ArrowUpRight className="size-4 flex-shrink-0 rtl:rotate-180" />
           </Link>
         </Badge>
         <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl md:leading-[1.2] font-semibold tracking-tighter">
@@ -34,7 +34,7 @@ const Hero07 = () => {
         </p>
         <div className="mt-12 flex items-center justify-center gap-4">
           <Button size="lg" className="rounded-full text-base">
-            Get Started <ArrowUpRight className="h-5! w-5!" />
+            Get Started <ArrowUpRight className="h-5! w-5! rtl:rotate-180" />
           </Button>
           <Button
             variant="outline"

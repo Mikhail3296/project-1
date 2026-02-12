@@ -1,10 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { AdministratorSidebar } from "@/components/administrator/AdministratorSidebar"
-import { AdministratorHeader } from "@/components/administrator/AdministratorHeader"
-import { AdminStateProvider } from "@/components/admin/AdminStateProvider"
-import RoleAuthGuard from "@/components/guards/RoleAuthGuard"
+import { AdministratorSidebar } from "@/packages/components/blocks-app/administrator/AdministratorSidebar"
+import { AdministratorHeader } from "@/packages/components/blocks-app/administrator/AdministratorHeader"
+import { AdminStateProvider } from "@/packages/components/blocks-app/app-admin/AdminStateProvider"
+import RoleAuthGuard from "@/packages/components/blocks-app/guards/RoleAuthGuard"
 import {
   SidebarInset,
   SidebarProvider,

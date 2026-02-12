@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { AppSidebar } from "@/components/application-blocks/app-sidebar"
+import { AppSidebar } from "@/packages/components/blocks-app/admin/app-sidebar"
 import {
   Breadcrumb,
   BreadcrumbItem,

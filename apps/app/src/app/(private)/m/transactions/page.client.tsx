@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Search, Loader2, ChevronLeft, ChevronRight } from 'lucide-react'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import Link from 'next/link'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { cn } from '@/lib/utils'

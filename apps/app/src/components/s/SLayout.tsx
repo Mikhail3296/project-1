@@ -1,6 +1,6 @@
 'use client'
 
-import RoleAuthGuard from "@/components/guards/RoleAuthGuard"
+import RoleAuthGuard from "@/packages/components/blocks-app/guards/RoleAuthGuard"
 import React from 'react'
 import { StoreKeeperProvider } from '@/contexts/StoreKeeperContext'
 import {

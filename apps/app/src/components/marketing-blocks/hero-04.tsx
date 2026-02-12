@@ -1,4 +1,4 @@
-import { Container } from '@/components/Container';
+import { Container } from '@/packages/components/blocks-app/Container';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Menu } from 'lucide-react';
 

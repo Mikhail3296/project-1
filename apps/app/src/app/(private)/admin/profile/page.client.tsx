@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { AppSidebar } from "@/components/application-blocks/app-sidebar"
-import { AdminHeader } from "@/components/admin/AdminHeader"
+import { AppSidebar } from "@/packages/components/blocks-app/admin/app-sidebar"
+import { AdminHeader } from "@/packages/components/blocks-app/app-admin/AdminHeader"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"

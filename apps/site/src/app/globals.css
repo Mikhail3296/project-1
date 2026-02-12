@@ -39,9 +39,9 @@
   --sidebar-accent-foreground: oklch(0.2170 0.0086 59.1838);
   --sidebar-border: oklch(0.9173 0.0067 286.2663);
   --sidebar-ring: oklch(0.9173 0.0067 286.2663);
-  --font-sans: Inter, ui-sans-serif, sans-serif, system-ui;
-  --font-serif: Playfair, ui-serif, serif;
-  --font-mono: Geist Mono, ui-monospace, monospace;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-serif: ui-serif, serif;
+  --font-mono: ui-monospace, monospace;
   --radius: 0.675rem;
   --shadow-x: 0;
   --shadow-y: 1px;
@@ -94,9 +94,9 @@
   --sidebar-accent-foreground: oklch(0.9851 0 0);
   --sidebar-border: oklch(0.2768 0 0);
   --sidebar-ring: oklch(0.4386 0 0);
-  --font-sans: Inter, ui-sans-serif, sans-serif, system-ui;
-  --font-serif: Playfair, ui-serif, serif;
-  --font-mono: Geist Mono, ui-monospace, monospace;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-serif: ui-serif, serif;
+  --font-mono: ui-monospace, monospace;
   --radius: 0.675rem;
   --shadow-x: 0;
   --shadow-y: 1px;
@@ -247,6 +247,9 @@ body {
   .font-heading {
     font-family: var(--font-heading) !important;
   }
+  .font-serif {
+    font-family: var(--font-serif) !important;
+  }
 }
 
 @layer base {
@@ -264,6 +267,9 @@ body {
   }
   .font-heading {
     font-family: var(--font-heading) !important;
+  }
+  .font-serif {
+    font-family: var(--font-serif) !important;
   }
   button {
     @apply cursor-pointer;

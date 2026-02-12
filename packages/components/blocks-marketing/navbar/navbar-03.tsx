@@ -18,7 +18,7 @@ const Navbar03Page = () => {
 
           <div className="flex items-center gap-3">
             <Button>
-              Get Started <ArrowUpRight />
+              Get Started <ArrowUpRight className="rtl:rotate-180" />
             </Button>
 
             {/* Mobile Menu */}

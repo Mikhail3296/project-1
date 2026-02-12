@@ -1,0 +1,83 @@
+{
+  "en": {
+    "footer": {
+      "groups": {
+        "main": "Main",
+        "Products": "Products",
+        "Technical": "Technical",
+        "social_networks": "Social Networks"
+      },
+      "social": {
+        "linkedin": "LinkedIn",
+        "twitter": "Twitter",
+        "facebook": "Facebook"
+      },
+      "all_rights_reserved": "All rights reserved",
+      "get_support": "Get Support :",
+      "newsletter": "Sign up for newsletter :",
+      "newsletter_placeholder": "Name*",
+      "address": "Delaware, US",
+      "slogan": "The first truly open operating system for SMBs. Combine a rock-solid digital foundation with AI agents and modular plugins while maintaining total data and API sovereignty.",
+      "language": "Language",
+      "link_labels": {
+        "legal": "Legal",
+        "faq": "FAQ",
+        "contacts": "Contact"
+      }
+    }
+  },
+  "ru": {
+    "footer": {
+      "groups": {
+        "main": "Основные",
+        "Products": "Продукты",
+        "Technical": "Технические",
+        "social_networks": "Социальные сети"
+      },
+      "social": {
+        "linkedin": "LinkedIn",
+        "twitter": "Twitter",
+        "facebook": "Facebook"
+      },
+      "all_rights_reserved": "Все права защищены",
+      "get_support": "Поддержка :",
+      "newsletter": "Подписка на рассылку :",
+      "newsletter_placeholder": "Имя*",
+      "address": "Delaware, US",
+      "slogan": "Первая по-настоящему открытая операционная система для малого и среднего бизнеса. Надёжный цифровой фундамент, ИИ-агенты и модульные плагины при полном контроле над данными и API.",
+      "language": "Язык",
+      "link_labels": {
+        "legal": "Правовая информация",
+        "faq": "Вопросы и ответы",
+        "contacts": "Контакты"
+      }
+    }
+  },
+  "ar": {
+    "footer": {
+      "groups": {
+        "main": "الرئيسية",
+        "Products": "المنتجات",
+        "Technical": "التقنية",
+        "social_networks": "الشبكات الاجتماعية"
+      },
+      "social": {
+        "linkedin": "LinkedIn",
+        "twitter": "Twitter",
+        "facebook": "Facebook"
+      },
+      "all_rights_reserved": "جميع الحقوق محفوظة",
+      "get_support": "الدعم :",
+      "newsletter": "النشرة الإخبارية :",
+      "newsletter_placeholder": "الاسم*",
+      "address": "Delaware, US",
+      "slogan": "أول نظام تشغيل مفتوح حقاً للشركات الصغيرة والمتوسطة. اجمع بين أساس رقمي متين ووكلاء الذكاء الاصطناعي والإضافات المعيارية مع الحفاظ على السيادة الكاملة للبيانات وواجهات برمجة التطبيقات.",
+      "language": "اللغة",
+      "link_labels": {
+        "legal": "المعلومات القانونية",
+        "faq": "الأسئلة الشائعة",
+        "contacts": "اتصل بنا"
+      }
+    }
+  }
+}

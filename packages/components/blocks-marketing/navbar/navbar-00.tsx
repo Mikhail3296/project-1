@@ -6,11 +6,13 @@ import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { Container } from "@/components/blocks-marketing/Container";
+import { Container } from "@/components/misc/layout/сontainer";
 import { Logo } from "@/components/misc/logo/logo";
+import { LanguageSwitcher } from "@/components/misc/language-switcher";
 import { Button } from "@/components/ui/button";
+import { usePublicContent } from "@/contexts/PublicContentContext";
 import { useTranslations } from "@/hooks/use-translations";
-import { pageRoutes, pageGroups, socialLinks } from "@/packages/content/nav-config";
+import { pageRoutes, pageGroups, socialLinks, slugFromRoute } from "@/packages/content/nav-config";
 
 type SubmenuKey = "main" | "products" | "technical" | "social" | null;
 
@@ -24,7 +26,8 @@ function buildHref(route: string, locale: string | undefined): string {
 }
 
 const Navbar00 = ({ className }: Navbar00Props) => {
-  const { translations, locale } = useTranslations();
+  const { locale } = useTranslations();
+  const { header } = usePublicContent();
   const [open, setOpen] = useState(false);
   const [submenu, setSubmenu] = useState<SubmenuKey>(null);
   const [openDropdownKey, setOpenDropdownKey] = useState<string | null>(null);
@@ -39,24 +42,31 @@ const Navbar00 = ({ className }: Navbar00Props) => {
     }
   }, [open]);
 
+  const groupsMap = header?.groups as Record<string, string> | undefined;
+  const linksMap = header?.links as Record<string, string> | undefined;
+  const socialMap = header?.social as Record<string, string> | undefined;
+
   const navGroups = pageGroups.map((group) => ({
     key: group.key,
-    title: translations?.footer?.groups?.[group.key] || group.key,
+    title: groupsMap?.[group.key] ?? group.key,
     items: group.pages
       .map((pageKey) => {
-        const title = translations?.pages?.[pageKey]?.title;
         const href = pageRoutes[pageKey];
-        if (!title || href === undefined) return null;
+        if (href === undefined) return null;
+        const title = linksMap?.[pageKey] ?? slugFromRoute(href);
         return { title, href: buildHref(href, locale) };
       })
       .filter((item): item is { title: string; href: string } => item !== null),
   }));
 
-  const socialTitle = translations?.footer?.groups?.social_networks || "Social Networks";
+  const socialTitle = groupsMap?.social_networks ?? "Social Networks";
   const socialItems = socialLinks.map((item) => ({
-    title: translations?.footer?.social?.[item.id] || item.label,
+    title: socialMap?.[item.id] ?? item.label,
     href: item.href,
   }));
+
+  const loginLabel = (header?.login as string) ?? "Login";
+  const startNowLabel = (header?.start_now as string) ?? "Start now";
 
   return (
     <section className={cn("sticky top-0 inset-x-0 z-20 bg-background", className)}>
@@ -82,7 +92,7 @@ const Navbar00 = ({ className }: Navbar00Props) => {
                   className="inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
                 >
                   {group.title}
-                  <ChevronDown className="ml-1 size-3 opacity-50" />
+                  <ChevronDown className="ml-1 size-3 opacity-50 rtl:rotate-180" />
                 </button>
                 {openDropdownKey === group.key && (
                   <div className="absolute left-1/2 top-full z-50 mt-0 -translate-x-1/2 rounded-md border bg-popover p-4 text-popover-foreground shadow-md">
@@ -111,7 +121,7 @@ const Navbar00 = ({ className }: Navbar00Props) => {
                 className="inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
               >
                 {socialTitle}
-                <ChevronDown className="ml-1 size-3 opacity-50" />
+                <ChevronDown className="ml-1 size-3 opacity-50 rtl:rotate-180" />
               </button>
               {openDropdownKey === "social" && (
                 <div className="absolute left-1/2 top-full z-50 mt-0 -translate-x-1/2 rounded-md border bg-popover p-4 text-popover-foreground shadow-md">
@@ -131,13 +141,14 @@ const Navbar00 = ({ className }: Navbar00Props) => {
             </div>
           </div>
           <div className="hidden items-center gap-2 lg:flex">
+            <LanguageSwitcher variant="compact" size="sm" showText={false} className="h-9 shrink-0 px-2" />
             <Button variant="ghost" asChild>
-              <Link href={buildHref("/sign-in", locale)}>Login</Link>
+              <Link href={buildHref("/sign-in", locale)}>{loginLabel}</Link>
             </Button>
             <Button variant="outline" asChild>
               <Link href={buildHref("/sign-up", locale)}>
-                Start now
-                <ChevronRight className="size-4" />
+                {startNowLabel}
+                <ChevronRight className="size-4 rtl:rotate-180" />
               </Link>
             </Button>
           </div>
@@ -174,7 +185,7 @@ const Navbar00 = ({ className }: Navbar00Props) => {
                   >
                     <span className="flex-1">{group.title}</span>
                     <span className="shrink-0">
-                      <ChevronRight className="size-4" />
+                      <ChevronRight className="size-4 rtl:rotate-180" />
                     </span>
                   </button>
                 ))}
@@ -185,16 +196,19 @@ const Navbar00 = ({ className }: Navbar00Props) => {
                 >
                   <span className="flex-1">{socialTitle}</span>
                   <span className="shrink-0">
-                    <ChevronRight className="size-4" />
+                    <ChevronRight className="size-4 rtl:rotate-180" />
                   </span>
                 </button>
               </div>
               <div className="mx-[2rem] mt-auto flex flex-col gap-4 py-12">
+                <div className="flex justify-center">
+                  <LanguageSwitcher variant="default" size="md" />
+                </div>
                 <Button variant="outline" className="relative" size="lg" asChild>
-                  <Link href={buildHref("/sign-in", locale)}>Login</Link>
+                  <Link href={buildHref("/sign-in", locale)}>{loginLabel}</Link>
                 </Button>
                 <Button className="relative" size="lg" asChild>
-                  <Link href={buildHref("/sign-up", locale)}>Start now</Link>
+                  <Link href={buildHref("/sign-up", locale)}>{startNowLabel}</Link>
                 </Button>
               </div>
             </div>
@@ -215,7 +229,7 @@ const Navbar00 = ({ className }: Navbar00Props) => {
                   className="m-4 w-fit"
                   onClick={() => setSubmenu(null)}
                 >
-                  <ChevronLeft className="mr-2 size-4" />
+                  <ChevronLeft className="mr-2 size-4 rtl:rotate-180" />
                   Back
                 </Button>
                 <div className="px-8 py-3.5 text-xs tracking-widest text-muted-foreground uppercase">
@@ -244,7 +258,7 @@ const Navbar00 = ({ className }: Navbar00Props) => {
                 className="m-4 w-fit"
                 onClick={() => setSubmenu(null)}
               >
-                <ChevronLeft className="mr-2 size-4" />
+                <ChevronLeft className="mr-2 size-4 rtl:rotate-180" />
                 Back
               </Button>
               <div className="px-8 py-3.5 text-xs tracking-widest text-muted-foreground uppercase">

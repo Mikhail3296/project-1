@@ -42,7 +42,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { useCallback } from "react"
 import { LANGUAGES } from "@/settings"
 import { getLanguageFlag } from "@/shared/utils/language-flags"
-import { useNotifications } from "@/components/admin/NotificationsContext"
+import { useNotifications } from "@/packages/components/blocks-app/app-admin/NotificationsContext"
 
 type LanguageCode = (typeof LANGUAGES)[number]['code']
 

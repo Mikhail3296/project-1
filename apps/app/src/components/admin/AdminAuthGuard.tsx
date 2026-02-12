@@ -5,7 +5,7 @@ import * as React from "react"
 import { useRouter, usePathname } from "next/navigation"
 import { Loader2 } from "lucide-react"
 import { useRoomSocket } from "@/hooks/use-user-socket"
-import { useAdminSocket } from "@/components/admin/AdminSocketProvider"
+import { useAdminSocket } from "@/packages/components/blocks-app/app-admin/AdminSocketProvider"
 
 interface AdminAuthGuardProps {
   children: ReactNode

@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { ConsumerHeader } from '@/components/cabinet/ConsumerHeader'
+import { ConsumerHeader } from '@/packages/components/blocks-app/cabinet/ConsumerHeader'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'

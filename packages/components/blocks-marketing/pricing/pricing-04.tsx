@@ -125,7 +125,7 @@ const Pricing04 = () => {
               size="lg"
               className="w-full mt-6 rounded-full text-base"
             >
-              Get Started <ArrowUpRight className="w-4 h-4" />
+              Get Started <ArrowUpRight className="w-4 h-4 rtl:rotate-180" />
             </Button>
             <Separator className="my-8" />
             <ul className="space-y-3">

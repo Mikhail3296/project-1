@@ -52,8 +52,8 @@ import { useTheme } from '@/packages/hooks/use-theme'
 import { User, Sun, Moon } from 'lucide-react'
 import { useNotice } from './AdminNoticesProvider'
 import { Badge } from '@/components/ui/badge'
-import { TeamSwitcher } from '@/components/application-blocks/team-switcher'
-import { NavUser } from '@/components/application-blocks/nav-user'
+import { TeamSwitcher } from '@/packages/components/blocks-app/admin/team-switcher'
+import { NavUser } from '@/packages/components/blocks-app/admin/nav-user'
 import { LANGUAGES } from '@/settings'
 
 // Remove middle name (отчество) from full name - keep only first and last name

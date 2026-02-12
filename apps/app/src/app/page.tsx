@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/packages/components/misc/layout/сontainer";
-import Hero01 from "@/components/blocks-app/Hero01";
+import Hero01 from "@/packages/components/blocks-app/Hero01";
 import { Settings } from "lucide-react";
 
 export default function Home() {

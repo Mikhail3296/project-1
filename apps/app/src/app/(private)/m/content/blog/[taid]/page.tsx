@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { TipTapEditor } from '@/components/blocks-app/cms/TipTapEditor'
+import { TipTapEditor } from '@/packages/components/blocks-app/cms/TipTapEditor'
 import {
   Select,
   SelectContent,
@@ -24,7 +24,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { Loader2, Save, ArrowLeft, Plus } from 'lucide-react'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import { slugify } from '@/lib/slugify'
 import { altrpText, TaxonomyOption } from '@/shared/types/altrp'
 import { Alert, AlertDescription } from '@/components/ui/alert'

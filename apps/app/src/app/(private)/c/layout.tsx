@@ -3,11 +3,11 @@
 import * as React from 'react'
 import { ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
-import ConsumerAuthGuard from '@/components/cabinet/ConsumerAuthGuard'
-import { ConsumerLayout } from '@/components/cabinet/ConsumerLayout'
-import { AskForNotificationPush } from '@/components/AskForNotificationPush'
-import { ConsumerHeaderProvider, useConsumerHeader } from '@/components/cabinet/ConsumerHeaderContext'
-import { ClientNoticesProvider } from '@/components/cabinet/ClientNoticesProvider'
+import ConsumerAuthGuard from '@/packages/components/blocks-app/cabinet/ConsumerAuthGuard'
+import { ConsumerLayout } from '@/packages/components/blocks-app/cabinet/ConsumerLayout'
+import { AskForNotificationPush } from '@/packages/components/blocks-app/AskForNotificationPush'
+import { ConsumerHeaderProvider, useConsumerHeader } from '@/packages/components/blocks-app/cabinet/ConsumerHeaderContext'
+import { ClientNoticesProvider } from '@/packages/components/blocks-app/cabinet/ClientNoticesProvider'
 
 const getHeaderForPath = (pathname: string): {
   title: string

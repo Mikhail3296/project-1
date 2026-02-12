@@ -1,18 +1,23 @@
-import { LocalStorageProvider, DatabaseStorageProvider } from './storage.provider'
+import { DatabaseStorageProvider } from './storage.provider'
+import { S3StorageProvider, getS3StorageConfigFromEnv, isS3StorageConfigured } from './s3-storage.provider'
 import { IStorageProvider } from './types'
 import { MediaRepository } from '@/shared/repositories/media.repository'
 import { NewaltrpMedia } from '@/shared/types/altrp-finance'
+
+function createStorageProvider(): IStorageProvider {
+  if (isS3StorageConfigured()) {
+    const config = getS3StorageConfigFromEnv()!
+    return new S3StorageProvider(config)
+  }
+  return new DatabaseStorageProvider()
+}
 
 export class FileStorageService {
   private provider: IStorageProvider
   private mediaRepository: MediaRepository
 
   constructor() {
-    // Choose storage provider based on environment:
-    // FILE_STORAGE_DRIVER=database -> DatabaseStorageProvider
-    // otherwise LocalStorageProvider (filesystem)
-    this.provider = new DatabaseStorageProvider()
-    
+    this.provider = createStorageProvider()
     this.mediaRepository = MediaRepository.getInstance()
   }
 

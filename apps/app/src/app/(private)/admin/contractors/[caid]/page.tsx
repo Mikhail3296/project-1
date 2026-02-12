@@ -10,8 +10,8 @@ import {
   SidebarInset,
   SidebarProvider,
 } from "@/components/ui/sidebar"
-import { AppSidebar } from "@/components/application-blocks/app-sidebar"
-import { AdminHeader } from "@/components/admin/AdminHeader"
+import { AppSidebar } from "@/packages/components/blocks-app/admin/app-sidebar"
+import { AdminHeader } from "@/packages/components/blocks-app/app-admin/AdminHeader"
 import ContractorDetailClient from "./page.client"
 
 interface Contractor {

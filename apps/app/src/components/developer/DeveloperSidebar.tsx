@@ -22,8 +22,8 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar"
 import { useResizableSidebar } from "@/packages/hooks/use-resizable-sidebar"
-import { NavUser } from "@/components/application-blocks/nav-user"
-import { TeamSwitcher } from "@/components/application-blocks/team-switcher"
+import { NavUser } from "@/packages/components/blocks-app/admin/nav-user"
+import { TeamSwitcher } from "@/packages/components/blocks-app/admin/team-switcher"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { useMe } from "@/providers/MeProvider"

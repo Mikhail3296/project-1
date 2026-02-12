@@ -15,14 +15,14 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Search, Loader2 } from 'lucide-react'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import Link from 'next/link'
 import qs from 'qs'
 import { DateTimePicker } from '@/components/ui/date-time-picker'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import debounce from 'lodash/debounce'
 import { cn } from '@/lib/utils'
-import { useNotice } from '@/components/admin/AdminNoticesProvider'
+import { useNotice } from '@/packages/components/blocks-app/app-admin/AdminNoticesProvider'
 import type { 
   LoanApplication,
 } from '@/shared/types/altrp'

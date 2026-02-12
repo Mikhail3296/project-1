@@ -117,7 +117,7 @@ export function AdminNoticesProvider({ children }: { children: React.ReactNode }
     return () => {
       isMountedRef.current = false
       if (abortRef.current && !abortRef.current.signal.aborted) {
-        abortRef.current.abort("Component unmounting")
+        abortRef.current.abort()
       }
     }
   }, [fetchNotices])

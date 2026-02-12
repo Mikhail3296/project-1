@@ -1,33 +1,32 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
-import { Golos_Text } from "next/font/google";
-import { Unbounded } from "next/font/google";
+import { Inter } from "next/font/google";
+import { Playfair_Display } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { PROJECT_SETTINGS } from "@/settings";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  preload: true,
-  fallback: ['system-ui', 'arial'],
-});
-
-const golosText = Golos_Text({
+const fontSans = Inter({
   variable: "--font-sans",
-  subsets: ["cyrillic", "latin"],
+  subsets: ["latin", "cyrillic"],
+  preload: true,
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+});
+const fontSerif = Playfair_Display({
+  variable: "--font-serif",
+  subsets: ["latin", "cyrillic"],
   weight: ["400", "500", "600", "700"],
   preload: true,
-  fallback: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+  fallback: ["ui-serif", "serif"],
+});
+const fontMono = Geist_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  preload: true,
+  fallback: ["ui-monospace", "monospace"],
 });
 
-const unbounded = Unbounded({
-  variable: "--font-heading",
-  subsets: ["cyrillic", "latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  preload: true,
-  fallback: ['ui-sans-serif', 'sans-serif', 'system-ui'],
-});
+const fontClassNames = [fontSans.variable, fontSerif.variable, fontMono.variable].join(" ");
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://altrp.org'),
@@ -88,7 +87,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" suppressHydrationWarning>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
       <head>
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
@@ -107,7 +106,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content={PROJECT_SETTINGS.name} />
       </head>
 
-      <body className={`${golosText.variable} ${geistSans.variable} ${unbounded.variable} antialiased font-sans`} suppressHydrationWarning>
+      <body className={`${fontClassNames} antialiased font-sans`} suppressHydrationWarning>
           <ThemeProvider attribute="class" defaultTheme={PROJECT_SETTINGS.defaultTheme} enableSystem={false}>
             {children}
           </ThemeProvider>

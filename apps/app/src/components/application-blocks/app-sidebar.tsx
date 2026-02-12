@@ -21,9 +21,9 @@ import { Logo } from "@/components/misc/logo/logo"
 import { PROJECT_SETTINGS, LANGUAGES } from "@/settings"
 import { usePathname } from "next/navigation"
 
-import { NavMain } from "@/components/application-blocks/nav-main"
-import { NavUser } from "@/components/application-blocks/nav-user"
-import { TeamSwitcher } from "@/components/application-blocks/team-switcher"
+import { NavMain } from "@/packages/components/blocks-app/admin/nav-main"
+import { NavUser } from "@/packages/components/blocks-app/admin/nav-user"
+import { TeamSwitcher } from "@/packages/components/blocks-app/admin/team-switcher"
 
 // Memoized versions to prevent re-renders
 const NavMainMemo = React.memo(NavMain)
@@ -37,7 +37,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar"
 import { useResizableSidebar } from "@/packages/hooks/use-resizable-sidebar"
-import { useAdminState, useAdminCollection } from "@/components/admin/AdminStateProvider"
+import { useAdminState, useAdminCollection } from "@/packages/components/blocks-app/app-admin/AdminStateProvider"
 import { useMe } from "@/providers/MeProvider"
 import { getInitialLocale, LanguageCode } from "@/lib/getInitialLocale"
 import { collectionToEntityKey } from "@/shared/utils/collection-display"

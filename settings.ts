@@ -8,7 +8,7 @@ export const PROJECT_SETTINGS = {
 } as const;
 
 export const LAYOUT_CONFIG = {
-  ContainerWidth: '1440px',
+  ContainerWidth: '1280px',
 } as const;
 
 export const LANGUAGES = [
@@ -17,7 +17,7 @@ export const LANGUAGES = [
   // { code: 'hi', name: 'हिन्दी', shortName: 'IN' },
   // { code: 'es', name: 'Español', shortName: 'ES' },
   // { code: 'fr', name: 'Français', shortName: 'FR' },
-  // { code: 'ar', name: 'العربية', shortName: 'AR' },
+  { code: 'ar', name: 'العربية', shortName: 'AR' },
   // { code: 'pt', name: 'Português', shortName: 'PT' },
   { code: 'ru', name: 'Русский', shortName: 'RU' },
   // { code: 'ja', name: '日本語', shortName: 'JP' },
@@ -32,11 +32,15 @@ export type LanguageCode = (typeof LANGUAGES)[number]['code'];
 
 export const SUPPORTED_LANGUAGES: string[] = LANGUAGES.map(lang => lang.code);
 
+/** Locales that use right-to-left layout (e.g. Arabic, Hebrew) */
+export const RTL_LOCALES: readonly string[] = ["ar"];
+
 // Private role-based routes that don't use locale prefix (from (private) folder)
 export const PRIVATE_ROLE_ROUTES = [
   'a', // admin alternative routes
   'c', // consumer routes
   'd', // dealer routes
+  'e', // editor routes
   'i', // investor routes
   'm', // manager routes
   'p', // partner routes

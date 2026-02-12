@@ -5,7 +5,7 @@ import HowItWorksSection from "@/components/blocks-marketing/how-it-works-sectio
 import BenefitsSection from "@/components/blocks-marketing/benefits-section";
 import { LogoCloud } from "@/components/blocks-marketing/logo-cloud";
 import Testimonials from "@/components/blocks-marketing/testimonials";
-import FooterSection from "@/components/blocks-marketing/footer";
+import FooterSection from "@/packages/components/blocks-marketing/footer/footer-00";
 
 export function HomeClient() {
   return (

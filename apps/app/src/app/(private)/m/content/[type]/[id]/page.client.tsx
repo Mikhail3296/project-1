@@ -15,8 +15,8 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Loader2 } from 'lucide-react'
-import { AdminHeader } from '@/components/admin/AdminHeader'
-import { TipTapEditor } from '@/components/blocks-app/cms/TipTapEditor'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
+import { TipTapEditor } from '@/packages/components/blocks-app/cms/TipTapEditor'
 
 export default function AdminContentEditPage() {
   const params = useParams()

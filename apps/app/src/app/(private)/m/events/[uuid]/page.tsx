@@ -1,7 +1,7 @@
 import { JournalsRepository } from '@/shared/repositories/journals.repository'
 import { notFound } from 'next/navigation'
-import EventDetailPageComponent from '@/components/admin/pages/EventDetailPageComponent'
-import { AdminHeader } from '@/components/admin/AdminHeader'
+import EventDetailPageComponent from '@/packages/components/blocks-app/app-admin/pages/EventDetailPageComponent'
+import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import { parseJournals } from '@/shared/utils/http'
 
 export default async function EventDetailPage({

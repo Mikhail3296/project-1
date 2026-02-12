@@ -7,7 +7,7 @@ import { useSearchParams } from 'next/navigation'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
 import { Button } from '@/components/ui/button'
-import { AddInventoryToLocation } from '@/components/s/AddInventoryToLocation'
+import { AddInventoryToLocation } from '@/packages/components/blocks-app/s/AddInventoryToLocation'
 
 const PAGE_SIZE = 20
 

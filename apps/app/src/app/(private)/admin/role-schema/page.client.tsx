@@ -2,14 +2,14 @@
 
 import * as React from "react"
 import { useSearchParams } from "next/navigation"
-import { RoleCollectionSettings } from "@/components/application-blocks/role-shema-settings/RoleCollectionSettings"
-import { AppSidebar } from "@/components/application-blocks/app-sidebar"
-import { AdminHeader } from "@/components/admin/AdminHeader"
+import { RoleCollectionSettings } from "@/packages/components/blocks-app/admin/role-shema-settings/RoleCollectionSettings"
+import { AppSidebar } from "@/packages/components/blocks-app/admin/app-sidebar"
+import { AdminHeader } from "@/packages/components/blocks-app/app-admin/AdminHeader"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft } from "lucide-react"
-import { useDataTableMetaState } from "@/components/application-blocks/data-table/state/useDataTableMetaState"
+import { useDataTableMetaState } from "@/packages/components/blocks-app/admin/data-table/state/useDataTableMetaState"
 
 export default function RoleSchemaPageClient() {
   const searchParams = useSearchParams()

@@ -20,7 +20,7 @@ export default function ContentSection() {
                             className="gap-1 pr-1.5">
                             <Link href="#">
                                 <span>Learn More</span>
-                                <ChevronRight className="size-2" />
+                                <ChevronRight className="size-2 rtl:rotate-180" />
                             </Link>
                         </Button>
                     </div>

@@ -2,9 +2,9 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { AdminStateProvider, useAdminState } from "@/components/admin/AdminStateProvider"
-import { DataTable } from "@/components/application-blocks/data-table/DataTable"
-import { GameFormDialog } from "@/components/developer/GameFormDialog"
+import { AdminStateProvider, useAdminState } from "@/packages/components/blocks-app/app-admin/AdminStateProvider"
+import { DataTable } from "@/packages/components/blocks-app/admin/data-table/DataTable"
+import { GameFormDialog } from "@/packages/components/blocks-app/developer/GameFormDialog"
 
 function GamesContent() {
   const { state, setState } = useAdminState()

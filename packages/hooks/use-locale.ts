@@ -10,10 +10,11 @@ export function useLocale() {
 
   const setLocale = useCallback(
     (newLocale: string) => {
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem("static-locale", newLocale);
+      }
       const pathWithoutLocale = pathname.replace(/^\/[a-z]{2}(\/|$)/, "/");
       const newPath = `/${newLocale}${pathWithoutLocale === "/" ? "" : pathWithoutLocale}`;
-
-      //router.push(newPath);
       window.location.href = newPath;
     },
     [pathname, router],

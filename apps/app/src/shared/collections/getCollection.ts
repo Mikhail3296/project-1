@@ -22,9 +22,9 @@ const collections: Record<string, BaseCollection> = {
 }
 
 
-export const getCollection = (collection: string, role: string = 'base'): BaseCollection => {
+export const getCollection = (collection: string, role: string = 'Administrator'): BaseCollection => {
     switch (role) {
-        case 'base': 
+        case 'Administrator': 
             return collections[collection] || collections.base;
         default:
         throw new Error('Wrong Role')

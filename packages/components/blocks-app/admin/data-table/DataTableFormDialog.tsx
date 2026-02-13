@@ -55,8 +55,91 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { ChevronsUpDown, Check } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Upload, CheckCircle2 } from "lucide-react"
 
 type LanguageCode = (typeof LANGUAGES)[number]["code"]
+
+function MediaCreateUpload({
+  formData,
+  setFormData,
+  setCreateError,
+  translations,
+}: {
+  formData: Record<string, unknown>
+  setFormData: React.Dispatch<React.SetStateAction<Record<string, any>>>
+  setCreateError: (error: string | null) => void
+  translations: any
+}) {
+  const [uploading, setUploading] = React.useState(false)
+  const [fileName, setFileName] = React.useState<string | null>(null)
+  const fileInputRef = React.useRef<HTMLInputElement>(null)
+  const done = Boolean(formData._mediaUploadDone)
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setCreateError(null)
+    setUploading(true)
+    try {
+      const fd = new FormData()
+      fd.append("file", file)
+      const res = await fetch("/api/altrp/v1/admin/files/upload-for-public", {
+        method: "POST",
+        credentials: "include",
+        body: fd,
+      })
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}))
+        throw new Error((err as any).message || `Upload failed: ${res.status}`)
+      }
+      const result = (await res.json()) as { success?: boolean }
+      if (!result.success) throw new Error("Upload response invalid")
+      setFormData((prev) => ({ ...prev, _mediaUploadDone: true }))
+      setFileName(file.name)
+    } catch (err) {
+      setCreateError(err instanceof Error ? err.message : "Upload failed")
+    } finally {
+      setUploading(false)
+      if (fileInputRef.current) fileInputRef.current.value = ""
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-3">
+      <Label className="text-sm font-medium">
+        {(translations as any)?.dataTable?.fields?.media?.file_name ?? "File"}
+        {!done && <span className="text-destructive ml-1">*</span>}
+      </Label>
+      {done ? (
+        <div className="flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-2 text-sm">
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-green-600" />
+          <span>{fileName ?? (translations?.form?.uploadSuccess ?? "File uploaded. Click Submit to add.")}</span>
+        </div>
+      ) : (
+        <>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="*/*"
+            onChange={handleFileChange}
+            className="hidden"
+            disabled={uploading}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            disabled={uploading}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <Upload className="mr-2 h-4 w-4" />
+            {uploading ? (translations?.form?.uploading ?? "Uploading...") : (translations?.form?.uploadImage ?? "Choose file")}
+          </Button>
+        </>
+      )}
+    </div>
+  )
+}
 
 type DataTableFormDialogProps = {
   t: any
@@ -347,8 +430,19 @@ export function DataTableFormDialog({
                   </TabsList>
                   <TabsContent value="main" className="mt-0">
                     <div className="grid gap-4">
+                      {state.collection === "media" ? (
+                        <MediaCreateUpload
+                          formData={formData}
+                          setFormData={setFormData}
+                          setCreateError={setCreateError}
+                          translations={translations}
+                        />
+                      ) : null}
                       {editableFields.filter((f) => {
                         if (f.name === "data_in") return false
+                        if (state.collection === "media") {
+                          return ["title", "alt_text", "caption", "file_name", "is_public", "type"].includes(f.name)
+                        }
                         if (state.collection === "roles") {
                           // For roles, show: title, name, description, is_system, order, xaid
                           return ["title", "name", "description", "is_system", "order", "xaid"].includes(f.name)

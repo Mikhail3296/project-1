@@ -37,7 +37,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar"
 import { useResizableSidebar } from "@/packages/hooks/use-resizable-sidebar"
-import { useAdminState, useAdminCollection } from "@/components/admin/AdminStateProvider"
+import { useAdminState, useAdminCollection } from "@/packages/components/blocks-app/app-admin/AdminStateProvider"
 import { useMe } from "@/providers/MeProvider"
 import { getInitialLocale, LanguageCode } from "@/lib/getInitialLocale"
 import { collectionToEntityKey } from "@/shared/utils/collection-display"

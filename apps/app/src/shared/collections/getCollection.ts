@@ -8,6 +8,7 @@ import { products } from "../schema";
 import Products from "./products";
 import Goals from "./goals";
 import Texts from "./texts";
+import Media from "./media";
 
 const collections: Record<string, BaseCollection> = {
     base: new BaseCollection('base'),
@@ -19,6 +20,7 @@ const collections: Record<string, BaseCollection> = {
     contractors: new Contractors() as unknown as BaseCollection,
     goals: new Goals(),
     texts: new Texts(),
+    media: new Media(),
 }
 
 

@@ -1,62 +1,37 @@
-import Link from "next/link";
-import { Container } from "@/packages/components/misc/layout/сontainer";
-import Hero01 from "@/packages/components/blocks-app/Hero01";
-import { Settings } from "lucide-react";
+import { Navbar00 } from "@/packages/components/blocks-marketing/navbar/navbar-00";
+import { Hero00 } from "@/packages/components/blocks-marketing/hero/hero-00";
+import FooterSection from "@/packages/components/blocks-marketing/footer/footer-00";
+import { DocumentDirection } from "@/packages/components/misc/document-direction";
+import { SiteLocaleProvider } from "@/contexts/LocaleContext";
+import { PublicContentProvider } from "@/contexts/PublicContentContext";
+import { getPageTranslations } from "@/lib/get-translations";
+import { PROJECT_SETTINGS } from "@/settings";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function RootHomePage() {
+  const locale = PROJECT_SETTINGS.defaultLanguage;
+  const [headerPage, footerPage, pageTranslations] = await Promise.all([
+    getPageTranslations("header", locale),
+    getPageTranslations("footer", locale),
+    getPageTranslations("home", locale),
+  ]);
+  const header = (headerPage?.header as Record<string, unknown>) ?? null;
+  const footer = (footerPage?.footer as Record<string, unknown>) ?? null;
+
   return (
-      <div className="flex-1">
-        <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-          <Container className="py-4">
-            <ul className="flex items-center gap-6">
-              <li>
-                <Link 
-                  href="/authors" 
-                  className="text-sm font-medium transition-colors hover:text-primary"
-                >
-                  Authors
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/blog" 
-                  className="text-sm font-medium transition-colors hover:text-primary"
-                >
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/categories" 
-                  className="text-sm font-medium transition-colors hover:text-primary"
-                >
-                  Categories
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/tags" 
-                  className="text-sm font-medium transition-colors hover:text-primary"
-                >
-                  Tags
-                </Link>
-              </li>
-              <li className="ml-auto">
-                <Link 
-                  href="/admin" 
-                  target="_blank"
-                  className="flex items-center gap-2 text-sm font-medium transition-colors hover:text-primary"
-                >
-                  <Settings className="h-4 w-4" />
-                  Admin
-                </Link>
-              </li>
-            </ul>
-          </Container>
-        </nav>
-        <Container className="py-8">
-          <Hero01 />
-        </Container>
-      </div>
+    <SiteLocaleProvider locale={locale}>
+      <PublicContentProvider header={header} footer={footer}>
+        <DocumentDirection locale={locale}>
+          <div className="flex min-h-screen flex-col">
+            <Navbar00 />
+            <main className="flex-1">
+              <Hero00 hero={pageTranslations?.hero} />
+            </main>
+            <FooterSection />
+          </div>
+        </DocumentDirection>
+      </PublicContentProvider>
+    </SiteLocaleProvider>
   );
 }

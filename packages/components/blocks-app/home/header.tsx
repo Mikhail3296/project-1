@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import React from 'react'
 import { cn } from '@/lib/utils'
 import { useMe } from '@/providers/MeProvider'
-import { ChatTriggerButton } from '@/components/chat'
+import { ChatTriggerButton } from '../chat'
 
 const menuItems = [
     { name: 'Для тестеров', href: '/testers' },

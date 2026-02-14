@@ -1,6 +1,7 @@
 "use client";
 
-import { ChatProvider, ChatPopup } from "@/packages/components/blocks-app/chat";
+import { ChatProvider } from "./ChatContext";
+import { ChatPopup } from "./ChatPopup";
 
 export function ChatLayoutWrapper({ children }: { children: React.ReactNode }) {
   return (

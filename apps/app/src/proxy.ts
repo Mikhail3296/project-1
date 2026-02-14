@@ -22,12 +22,22 @@ const PRIVATE_ROUTES: readonly string[] = [...STABLE_PRIVATE_ROUTES, ...PRIVATE_
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // API and static assets: pass through (never rewrite)
+  if (pathname.startsWith('/api') || pathname.startsWith('/_next') || pathname.startsWith('/images')) {
+    return NextResponse.next();
+  }
+
   // Check if this is a private route (no locale)
   const firstSegment = pathname.split('/').filter(Boolean)[0];
   const isPrivateRoute = firstSegment && PRIVATE_ROUTES.includes(firstSegment);
 
   // Private routes: pass through so (private)/admin etc. match directly (public)/[locale] has dynamicParams=false so won't match)
   if (isPrivateRoute) {
+    return NextResponse.next();
+  }
+
+  // Root /: serve app/page.tsx directly
+  if (pathname === "/") {
     return NextResponse.next();
   }
 

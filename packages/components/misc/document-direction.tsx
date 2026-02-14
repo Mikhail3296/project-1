@@ -2,7 +2,8 @@
 
 import { useEffect, type ReactNode } from "react";
 import { DirectionProvider } from "@radix-ui/react-direction";
-import { RTL_LOCALES } from "@/settings";
+
+const RTL_LOCALES = ["ar"];
 
 type DocumentDirectionProps = {
   locale: string;

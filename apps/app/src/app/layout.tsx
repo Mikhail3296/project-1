@@ -7,7 +7,7 @@ import { ScriptOptimizer } from "@/components/ui/script-optimizer";
 import { AccessibilityEnhancer } from "@/components/ui/accessibility-enhancer";
 import { PerformanceMonitor } from "@/components/ui/performance-monitor";
 import { MeProvider } from "@/providers/MeProvider";
-import { ChatProvider } from "@/components/chat";
+import { ChatProvider } from "@/packages/components/blocks-app/chat";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

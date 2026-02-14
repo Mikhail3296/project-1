@@ -117,7 +117,11 @@ export function AdminNoticesProvider({ children }: { children: React.ReactNode }
     return () => {
       isMountedRef.current = false
       if (abortRef.current && !abortRef.current.signal.aborted) {
-        abortRef.current.abort()
+        try {
+          abortRef.current.abort()
+        } catch {
+          // Ignore - signal may already be aborted
+        }
       }
     }
   }, [fetchNotices])

@@ -118,6 +118,14 @@ function AdminStateProviderInner({
   const pendingUrlUpdateRef = React.useRef<string | null>(null)
   const pendingUrlPushRef = React.useRef<string | null>(null)
 
+  // Sync state from URL on mount (fixes SSR/hydration or late searchParams when opening /admin?c=contractors)
+  useEffect(() => {
+    if (initialStateRef.current) return
+    const next = parseStateFromSearch()
+    _setState((prev) => (JSON.stringify(prev) !== JSON.stringify(next) ? next : prev))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   // Update document title based on collection
   useEffect(() => {
     document.title = state.collection ? `${state.collection} - Admin Panel` : "Admin Panel"

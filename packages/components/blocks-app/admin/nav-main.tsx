@@ -27,7 +27,7 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { useAdminState } from "@/components/admin/AdminStateProvider"
+import { useAdminState } from "../app-admin/AdminStateProvider"
 
 export const NavMain = React.memo(function NavMain({
   items,

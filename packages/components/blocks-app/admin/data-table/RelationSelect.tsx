@@ -63,50 +63,6 @@ export function RelationSelect({
             return f
           }).filter((f: any) => f.value !== '')) // Remove filters with empty values
         }
-        // ALWAYS check what entity values exist in DB for taxonomy when loading taxonomy options
-        // This helps debug what entity values are actually stored in the database
-        if (relation.collection === 'taxonomy') {
-          console.log(`[RelationSelect] ===== DEBUG: Making query to taxonomy to see ALL entity values =====`)
-          const debugQueryParams = qs.stringify({
-            c: 'taxonomy',
-            p: 1,
-            ps: 1000, // Get more records to see all entity values
-          })
-
-          console.log(`[RelationSelect] Debug query URL: /api/admin/state?${debugQueryParams}`)
-
-          try {
-            const debugRes = await fetch(`/api/admin/state?${debugQueryParams}`, {
-              credentials: "include",
-            })
-            console.log(`[RelationSelect] Debug query response status:`, debugRes.status)
-
-            if (debugRes.ok) {
-              const debugJson: StateResponse = await debugRes.json()
-
-              const uniqueEntities = [...new Set(debugJson.data?.map((item: any) => item.entity) || [])]
-
-              // Group by entity to see what records exist for each
-              const byEntity: Record<string, any[]> = {}
-              debugJson.data?.forEach((item: any) => {
-                if (!byEntity[item.entity]) {
-                  byEntity[item.entity] = []
-                }
-                byEntity[item.entity].push({
-                  id: item.id,
-                  name: item.name,
-                  title: item.title,
-                })
-              })
-
-            } else {
-              const errorText = await debugRes.text()
-              console.error(`[RelationSelect] Debug query failed with status:`, debugRes.status, `Error:`, errorText)
-            }
-          } catch (debugError) {
-            console.error(`[RelationSelect] Debug query error:`, debugError)
-          }
-        }
         const queryParams = qs.stringify({
           c: relation.collection,
           p: 1,
@@ -184,7 +140,7 @@ export function RelationSelect({
     }
 
     loadOptions()
-  }, [relation, search])
+  }, [relation, search, locale])
 
   return (
     <Select value={value ? String(value) : ""} onValueChange={(val) => {

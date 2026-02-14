@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils"
 import { getDataInFieldLabel } from "./utils/dataInHelpers"
 import BaseCollection, { OLAPSettings } from "@/shared/collections/BaseCollection"
 import { LanguageCode } from "@/shared/services/i18n"
-import { useOlapSettings } from "@/components/admin/AdminStateProvider"
+import { useOlapSettings } from "../../app-admin/AdminStateProvider"
 import { useRouter } from "next/navigation"
 
 type DataTableViewProps = {

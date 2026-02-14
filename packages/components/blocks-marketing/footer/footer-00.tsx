@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ArrowUp } from "lucide-react";
-import React, { useState, useEffect } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import {
@@ -23,30 +23,16 @@ import { Container } from "@/components/misc/layout/сontainer";
 import { usePublicContent } from "@/contexts/PublicContentContext";
 import { PROJECT_SETTINGS } from "@/settings";
 import { pageRoutes, pageGroups, socialLinks, slugFromRoute } from "@/packages/content/nav-config";
-import { useChatOptional, ChatTriggerButton } from "../../blocks-app/chat";
 
-interface Footer31Props {
+interface Footer00Props {
   className?: string;
-  /** Optional replacement for the default chat trigger (opens AI chat popup). */
-  chatButton?: React.ReactNode;
 }
 
-const footerChatButtonClass = "h-11 w-11 rounded-full shadow-lg border border-border";
-
-const Footer31 = ({ className, chatButton }: Footer31Props) => {
+const Footer31 = ({ className }: Footer00Props) => {
   const { header, footer } = usePublicContent();
-  const [stickyVisible, setStickyVisible] = useState(false);
-  const hasChat = useChatOptional();
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterError, setNewsletterError] = useState("");
   const [newsletterSuccessOpen, setNewsletterSuccessOpen] = useState(false);
-
-  useEffect(() => {
-    const check = () => setStickyVisible(typeof window !== "undefined" && window.scrollY >= window.innerHeight);
-    check();
-    window.addEventListener("scroll", check, { passive: true });
-    return () => window.removeEventListener("scroll", check);
-  }, []);
   const groupsMap = footer?.groups as Record<string, string> | undefined;
   const socialMap = footer?.social as Record<string, string> | undefined;
   const linkLabels = footer?.link_labels as Record<string, string> | undefined;
@@ -106,37 +92,10 @@ const Footer31 = ({ className, chatButton }: Footer31Props) => {
     })
     .filter((item): item is { label: string; href: string } => item !== null);
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
-  const showChatButton = hasChat && !hasChat.isOpen;
-  const chatBtn = chatButton ?? (showChatButton ? <ChatTriggerButton variant="secondary" size="icon" className={footerChatButtonClass} /> : null);
-
   return (
     <section
       className={cn("dark bg-background py-32 text-foreground", className)}
     >
-      {/* Chat button: single fixed position, no scroll-based switch (avoids flicker) */}
-      {chatBtn ? (
-        <div className="fixed bottom-6 right-6 z-[9999] md:right-8">{chatBtn}</div>
-      ) : null}
-      {/* Sticky: to-top only (left); visible after 1 viewport scroll */}
-      <div
-        className={cn(
-          "fixed bottom-6 left-6 z-[9999] pointer-events-none transition-opacity duration-300 md:left-8",
-          stickyVisible ? "opacity-100 pointer-events-auto" : "opacity-0"
-        )}
-        aria-hidden={!stickyVisible}
-      >
-        <Button
-          size="icon"
-          variant="secondary"
-          className="pointer-events-auto h-11 w-11 rounded-full shadow-lg border border-border"
-          onClick={scrollToTop}
-          aria-label="Scroll to top"
-        >
-          <ArrowUp className="h-4 w-4" />
-        </Button>
-      </div>
       <Container>
         <div className="flex flex-col gap-16">
           <div className="flex flex-col gap-10">

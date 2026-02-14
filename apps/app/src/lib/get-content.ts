@@ -6,6 +6,8 @@ import * as yaml from "js-yaml";
 import { PROJECT_SETTINGS } from "@/settings";
 import { frontmatterSchema } from "@/packages/lib/validators/content.schema";
 import type { Post } from "@/packages/types/post";
+import { TextsRepository } from "@/shared/repositories/texts.repository";
+import type { altrpTextDataIn } from "@/shared/types/altrp";
 
 function getBlogContentDir(): string {
   // process.cwd() returns the directory where Next.js is running (apps/app)
@@ -99,14 +101,67 @@ async function getBlogPosts(
   }
 }
 
+function textToPost(text: {
+  title: string | null;
+  content: string | null;
+  dataIn?: altrpTextDataIn | null;
+  taid?: string | null;
+}): Post {
+  const dataIn = text.dataIn;
+  const slug = dataIn?.slug ?? text.taid ?? "";
+  const excerpt =
+    text.content != null
+      ? text.content.slice(0, 200).trim() + (text.content.length > 200 ? "…" : "")
+      : undefined;
+  return {
+    slug,
+    title: text.title ?? "",
+    description: excerpt,
+    date: dataIn?.date,
+    author: dataIn?.author,
+    excerpt,
+    content: text.content ?? undefined,
+  };
+}
+
 export async function getContent(
   type: string,
   locale: string = PROJECT_SETTINGS.defaultLanguage,
   options = {}
 ): Promise<Post[]> {
   switch (type) {
-    case "blog":
+    case "blog": {
+      try {
+        const textsRepository = TextsRepository.getInstance();
+        const docs = await textsRepository.findBlogArticles();
+        if (docs.length > 0) {
+          const withParsedDataIn = docs.map((text) => {
+            let parsed: altrpTextDataIn | null = null;
+            if (text.dataIn) {
+              try {
+                parsed =
+                  typeof text.dataIn === "string"
+                    ? (JSON.parse(text.dataIn) as altrpTextDataIn)
+                    : (text.dataIn as altrpTextDataIn);
+              } catch {
+                // ignore
+              }
+            }
+            return textToPost({ ...text, dataIn: parsed });
+          });
+          withParsedDataIn.sort((a, b) => {
+            if (!a.date && !b.date) return 0;
+            if (!a.date) return 1;
+            if (!b.date) return -1;
+            return new Date(b.date).getTime() - new Date(a.date).getTime();
+          });
+          return withParsedDataIn;
+        }
+      } catch (err) {
+        console.error("Blog from DB failed, falling back to files", err);
+      }
       return getBlogPosts(locale);
+    }
     default:
       return [];
   }

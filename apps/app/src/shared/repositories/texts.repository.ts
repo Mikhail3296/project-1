@@ -47,6 +47,18 @@ export class TextsRepository extends BaseRepository<altrpText> {
     return this.findByType(type, 'PUBLISHED') as Promise<altrpText[]>
   }
 
+  /** Blog list for APP: type ARTICLE, status_name ACTIVE, is_public = true */
+  public async findBlogArticles(): Promise<altrpText[]> {
+    const condition = withNotDeleted(
+      this.schema.deletedAt,
+      eq(this.schema.type, 'ARTICLE'),
+      eq(this.schema.statusName, 'ACTIVE'),
+      eq(this.schema.isPublic, true)
+    )
+    const rows = await this.db.select().from(this.schema).where(condition).execute()
+    return rows as altrpText[]
+  }
+
   public async updateStatus(uuid: string, statusName: string): Promise<altrpText> {
     return this.update(uuid, { statusName })
   }

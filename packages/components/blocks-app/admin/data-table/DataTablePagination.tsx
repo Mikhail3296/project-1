@@ -34,15 +34,23 @@ export function DataTablePagination({
   currentPage,
   setDefaultPageSize,
 }: DataTablePaginationProps) {
+  const selectedRecordsText = (t?.selectedRecords ?? "{count} selected · {total} total records")
+    .replace("{count}", String(table.getFilteredSelectedRowModel().rows.length))
+    .replace("{total}", String(total))
+  const pageText = (t?.page ?? "Page {page} of {total}")
+    .replace("{page}", String(currentPage))
+    .replace("{total}", String(totalPages || 1))
+  const rowsPerPageLabel = t?.rowsPerPage ?? "Rows per page"
+
   return (
     <div className="flex items-center justify-between px-0">
       <div className="text-muted-foreground hidden flex-1 text-sm lg:flex">
-        {t.selectedRecords.replace("{count}", String(table.getFilteredSelectedRowModel().rows.length)).replace("{total}", String(total))}
+        {selectedRecordsText}
       </div>
       <div className="flex w-full items-center gap-8 lg:w-fit">
         <div className="hidden items-center gap-2 lg:flex">
           <Label htmlFor="rows-per-page" className="text-sm font-medium">
-            {t.rowsPerPage}
+            {rowsPerPageLabel}
           </Label>
           <Select
             value={`${table.getState().pagination.pageSize}`}
@@ -68,7 +76,7 @@ export function DataTablePagination({
           </Select>
         </div>
         <div className="flex w-fit items-center justify-center text-sm font-medium">
-          {t.page.replace("{page}", String(currentPage)).replace("{total}", String(totalPages || 1))}
+          {pageText}
         </div>
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <Button

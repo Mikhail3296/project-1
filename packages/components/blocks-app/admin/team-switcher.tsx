@@ -5,7 +5,7 @@ import { ChevronsUpDown, Check } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
 import Image from "next/image"
 import { cn } from "@/lib/utils"
-import { useAdminState } from "@/components/admin/AdminStateProvider"
+import { useAdminState } from "../app-admin/AdminStateProvider"
 
 import {
   DropdownMenu,

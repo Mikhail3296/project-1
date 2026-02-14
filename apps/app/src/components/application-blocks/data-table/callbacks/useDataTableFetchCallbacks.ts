@@ -186,7 +186,8 @@ export function useDataTableFetchCallbacks({
               ? "json"
               : (collection === "roles" && col.name === "title") ||
                   (collection === "expanses" && col.name === "title") ||
-                  (collection === "contractors" && col.name === "title")
+                  (collection === "contractors" && col.name === "title") ||
+                  (collection === "taxonomy" && (col.name === "title" || col.name === "category"))
                 ? "json"
                 : undefined
 

@@ -155,6 +155,37 @@
     "lightMode": "Светлая тема",
     "logOut": "Выйти"
   },
+  "sqlEditor": {
+    "title": "SQL Редактор",
+    "description": "Выполнение SQL-запросов к базе данных. Разрешены только SELECT, INSERT, UPDATE и DELETE.",
+    "error": "Ошибка",
+    "pleaseEnterQuery": "Введите SQL-запрос",
+    "failedToExecute": "Не удалось выполнить запрос",
+    "replaceNullWithNull": "Заменить 'NULL' на NULL в запросе",
+    "query": "Запрос",
+    "queryHint": "Введите SQL-запрос. Нажмите Ctrl+Enter (Cmd+Enter на Mac) для выполнения.",
+    "jsonbHint": "Для jsonb-колонок (напр. taxonomy.data_in): используйте NULL без кавычек или валидный JSON с ::jsonb.",
+    "exampleInsertTaxonomy": "Пример: INSERT в taxonomy",
+    "clear": "Очистить",
+    "execute": "Выполнить",
+    "executing": "Выполняется...",
+    "placeholder": "SELECT * FROM users LIMIT 10;",
+    "results": "Результаты",
+    "success": "Успешно",
+    "rowReturned": "{n} строка возвращена",
+    "rowsReturned": "{n} строк возвращено",
+    "rowInserted": "{n} строка добавлена",
+    "rowsInserted": "{n} строк добавлено",
+    "rowUpdated": "{n} строка обновлена",
+    "rowsUpdated": "{n} строк обновлено",
+    "rowDeleted": "{n} строка удалена",
+    "rowsDeleted": "{n} строк удалено",
+    "inTable": "в таблице {t}",
+    "fromTable": "из таблицы {t}",
+    "queryExecutedSuccessfully": "Запрос выполнен успешно.",
+    "noRowsReturned": "Запрос выполнен, но строк не возвращено.",
+    "enterQueryAndExecute": "Введите SQL-запрос выше и нажмите «Выполнить» для просмотра результатов."
+  },
   "admin": {
     "deals": "Сделки",
     "tasks": "Задачи",
@@ -401,6 +432,19 @@
         "media_id": "Логотип",
         "created_at": "Создано",
         "updated_at": "Обновлено"
+      },
+      "taxonomy": {
+        "id": "ID",
+        "uuid": "UUID",
+        "entity": "Сущность",
+        "name": "Имя",
+        "title": "Заголовок",
+        "category": "Категория",
+        "sort_order": "Порядок сортировки",
+        "created_at": "Создано",
+        "updated_at": "Обновлено",
+        "deleted_at": "Удалено",
+        "data_in": "Данные (JSON)"
       }
     }
   },

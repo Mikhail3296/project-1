@@ -156,6 +156,37 @@
     "lightMode": "Light mode",
     "logOut": "Log out"
   },
+  "sqlEditor": {
+    "title": "SQL Editor",
+    "description": "Execute SQL queries against the database. Only SELECT, INSERT, UPDATE, and DELETE queries are allowed.",
+    "error": "Error",
+    "pleaseEnterQuery": "Please enter a SQL query",
+    "failedToExecute": "Failed to execute query",
+    "replaceNullWithNull": "Replace 'NULL' with NULL in query",
+    "query": "Query",
+    "queryHint": "Enter your SQL query. Press Ctrl+Enter (Cmd+Enter on Mac) to execute.",
+    "jsonbHint": "For jsonb columns (e.g. taxonomy.data_in): use NULL without quotes, or valid JSON with ::jsonb.",
+    "exampleInsertTaxonomy": "Example: INSERT into taxonomy",
+    "clear": "Clear",
+    "execute": "Execute",
+    "executing": "Executing...",
+    "placeholder": "SELECT * FROM users LIMIT 10;",
+    "results": "Results",
+    "success": "Success",
+    "rowReturned": "{n} row returned",
+    "rowsReturned": "{n} rows returned",
+    "rowInserted": "{n} row inserted",
+    "rowsInserted": "{n} rows inserted",
+    "rowUpdated": "{n} row updated",
+    "rowsUpdated": "{n} rows updated",
+    "rowDeleted": "{n} row deleted",
+    "rowsDeleted": "{n} rows deleted",
+    "inTable": "in table {t}",
+    "fromTable": "from table {t}",
+    "queryExecutedSuccessfully": "Query executed successfully.",
+    "noRowsReturned": "Query executed successfully but returned no rows.",
+    "enterQueryAndExecute": "Enter a SQL query above and click Execute to see results."
+  },
   "admin": {
     "deals": "Deals",
     "tasks": "Tasks",
@@ -406,6 +437,19 @@
         "media_id": "Logo",
         "created_at": "Created",
         "updated_at": "Updated"
+      },
+      "taxonomy": {
+        "id": "ID",
+        "uuid": "UUID",
+        "entity": "Entity",
+        "name": "Name",
+        "title": "Title",
+        "category": "Category",
+        "sort_order": "Sort order",
+        "created_at": "Created",
+        "updated_at": "Updated",
+        "deleted_at": "Deleted",
+        "data_in": "Data (JSON)"
       }
     }
   },

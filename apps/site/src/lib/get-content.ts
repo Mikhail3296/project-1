@@ -99,14 +99,67 @@ async function getBlogPosts(
   }
 }
 
+const ALTRP_API_BASE =
+  typeof process !== "undefined"
+    ? process.env.NEXT_PUBLIC_ALTRP_API_URL ??
+      process.env.ALTRP_API_URL ??
+      process.env.ALTRP_APP_URL
+    : "";
+
 export async function getContent(
   type: string,
   locale: string = PROJECT_SETTINGS.defaultLanguage,
   options = {}
 ): Promise<Post[]> {
   switch (type) {
-    case "blog":
+    case "blog": {
+      if (ALTRP_API_BASE) {
+        try {
+          const res = await fetch(`${ALTRP_API_BASE}/api/altrp/v1/public/content/blog`, {
+            next: { revalidate: 60 },
+          });
+          if (!res.ok) throw new Error(String(res.status));
+          const { docs } = (await res.json()) as {
+            docs: Array<{
+              title: string | null;
+              content: string | null;
+              taid?: string | null;
+              dataIn?: { slug?: string; date?: string; author?: string } | null;
+            }>;
+          };
+          if (docs?.length) {
+            const posts: Post[] = docs.map((text) => {
+              const d = text.dataIn;
+              const slug = d?.slug ?? text.taid ?? "";
+              const excerpt =
+                text.content != null
+                  ? text.content.slice(0, 200).trim() +
+                    (text.content.length > 200 ? "…" : "")
+                  : undefined;
+              return {
+                slug,
+                title: text.title ?? "",
+                description: excerpt,
+                date: d?.date,
+                author: d?.author,
+                excerpt,
+                content: text.content ?? undefined,
+              };
+            });
+            posts.sort((a, b) => {
+              if (!a.date && !b.date) return 0;
+              if (!a.date) return 1;
+              if (!b.date) return -1;
+              return new Date(b.date).getTime() - new Date(a.date).getTime();
+            });
+            return posts;
+          }
+        } catch (err) {
+          console.error("Blog from API failed, falling back to files", err);
+        }
+      }
       return getBlogPosts(locale);
+    }
     default:
       return [];
   }

@@ -8,32 +8,24 @@ export default class Texts extends BaseCollection {
         type: 'text',
         title: 'Название',
     });
+    /** Dropdown options: taxonomy rows with entity = 'text'. Create them in admin Taxonomy if empty. */
     type = new BaseColumn({
         title: 'Тип',
         relation: {
             collection: 'taxonomy',
             valueField: 'name',
             labelField: 'title',
-            filters: [{
-                field: 'entity',
-                op: 'eq',
-                value: 'texts',
-            }],
+            filters: [{ field: 'entity', op: 'eq', value: 'text' }],
         },
     });
+    /** Dropdown options: taxonomy rows with entity = 'content'. Create them in admin Taxonomy if empty. */
     status_name = new BaseColumn({
         title: 'Статус',
         relation: {
             collection: 'taxonomy',
             valueField: 'name',
             labelField: 'title',
-            filters: [
-                {
-                    field: 'entity',
-                    op: 'eq',
-                    value: 'texts',
-                },
-            ],
+            filters: [{ field: 'entity', op: 'eq', value: 'content' }],
         },
     });
     is_public = new BaseColumn({    

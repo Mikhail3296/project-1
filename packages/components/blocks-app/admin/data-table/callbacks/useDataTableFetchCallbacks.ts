@@ -144,6 +144,12 @@ export function useDataTableFetchCallbacks({
               label: opt.label || opt.value,
               value: opt.value || opt,
             }))
+          } else if ((options as any).type === "enum" && (options as any).enum?.values?.length) {
+            const enumOpts = (options as any).enum
+            selectOptions = enumOpts.values.map((val: string, idx: number) => ({
+              label: enumOpts.labels?.[idx] ?? val,
+              value: String(val),
+            }))
           }
 
           if (collection === "expanses" && col.name === "status_name" && segmentStatuses && segmentStatuses.length > 0) {
@@ -186,7 +192,8 @@ export function useDataTableFetchCallbacks({
               ? "json"
               : (collection === "roles" && col.name === "title") ||
                   (collection === "expanses" && col.name === "title") ||
-                  (collection === "contractors" && col.name === "title")
+                  (collection === "contractors" && col.name === "title") ||
+                  (collection === "taxonomy" && (col.name === "title" || col.name === "category"))
                 ? "json"
                 : undefined
 

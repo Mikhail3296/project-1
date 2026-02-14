@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PUBLIC_PAGES_COMPONENTS } from "@/app-public-components";
 import { getTranslations, getTranslationValue, getPageTranslations } from "@/lib/get-translations";
 import { PROJECT_SETTINGS } from "@/settings";
-import { notFound } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -18,10 +17,7 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
-  if (!PUBLIC_PAGES_COMPONENTS.home) {
-    notFound();
-  }
-  const { locale } = await params;
+const { locale } = await params;
   const pageTranslations = await getPageTranslations("home", locale);
   return <PUBLIC_PAGES_COMPONENTS.home hero={pageTranslations?.hero} />;
 }

@@ -1,67 +1,9 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
-import { ArrowUp } from "lucide-react";
+import React from "react";
 import { Navbar00 } from "./packages/components/blocks-marketing/navbar/navbar-00";
 import { Hero00, type HeroContent } from "./packages/components/blocks-marketing/hero/hero-00";
 import FooterSection from "./packages/components/blocks-marketing/footer/footer-00";
 import FAQ01 from "./packages/components/blocks-marketing/faq/faq-01";
 import { Blog00 } from "./packages/components/blocks-marketing/blog/blog-00";
-import { usePublicContent } from "@/contexts/PublicContentContext";
-import { Button } from "@/components/ui/button";
-import { ChatTriggerButton, useChatOptional } from "./packages/components/blocks-app/chat";
-
-const footerFloatingBtnClass = "h-11 w-11 rounded-full shadow-lg border border-border";
-
-function FooterWithFloatingActions() {
-  const { footer } = usePublicContent();
-  const [stickyVisible, setStickyVisible] = useState(false);
-  const hasChat = useChatOptional();
-
-  const showToTop = (footer as Record<string, unknown>)?.show_to_top !== false;
-  const showChat = (footer as Record<string, unknown>)?.show_chat !== false;
-
-  useEffect(() => {
-    const check = () => setStickyVisible(typeof window !== "undefined" && window.scrollY >= window.innerHeight);
-    check();
-    window.addEventListener("scroll", check, { passive: true });
-    return () => window.removeEventListener("scroll", check);
-  }, []);
-
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-  const chatVisible = showChat && hasChat && !hasChat.isOpen;
-
-  return (
-    <>
-      <FooterSection />
-      {showToTop ? (
-        <div
-          className={
-            stickyVisible
-              ? "fixed bottom-6 left-6 z-[9999] opacity-100 md:left-8"
-              : "fixed bottom-6 left-6 z-[9999] pointer-events-none opacity-0 transition-opacity duration-300 md:left-8"
-          }
-          aria-hidden={!stickyVisible}
-        >
-          <Button
-            size="icon"
-            variant="secondary"
-            className={footerFloatingBtnClass}
-            onClick={scrollToTop}
-            aria-label="Scroll to top"
-          >
-            <ArrowUp className="h-4 w-4" />
-          </Button>
-        </div>
-      ) : null}
-      {chatVisible ? (
-        <div className="fixed bottom-6 right-6 z-[9999] md:right-8">
-          <ChatTriggerButton variant="secondary" size="icon" className={footerFloatingBtnClass} />
-        </div>
-      ) : null}
-    </>
-  );
-}
 
 export type PublicPageComponent = ((props?: Record<string, unknown>) => React.JSX.Element) | null | undefined;
 export type PubliPagesComponent = Record<string, PublicPageComponent>;
@@ -71,7 +13,7 @@ function SiteLayout({ children }: { children: React.ReactNode }) {
     <div className="flex flex-col min-h-screen">
       <Navbar00 />
       <div className="flex-1">{children}</div>
-      <FooterWithFloatingActions />
+      <FooterSection />
     </div>
   );
 }
@@ -93,7 +35,6 @@ export const PUBLIC_PAGES_COMPONENTS: PubliPagesComponent = {
   ),
   about: (props) => (
     <SiteLayout>
-      <Hero00 hero={(props as { hero?: HeroContent })?.hero} />
       <FAQ01 />
     </SiteLayout>
   ),

@@ -347,6 +347,16 @@ export function useDataTableFormCallbacks({
       e.preventDefault()
       setCreateError(null)
       try {
+        if (collection === "media") {
+          if (formData._mediaUploadDone) {
+            setCreateOpen(false)
+            setFormData({})
+            await fetchData()
+            return
+          }
+          setCreateError("Please upload a file first")
+          return
+        }
         const i18nFields = getI18nJsonFieldsForCollection(collection)
         const dataInFields: Record<string, any> = {}
         const payload = Object.entries(formData).reduce((acc, [key, value]) => {

@@ -103,27 +103,52 @@ async function getBlogPosts(
   }
 }
 
-function textToPost(text: {
-  title: string | null;
-  content: string | null;
-  dataIn?: altrpTextDataIn | null;
-  taid?: string | null;
-}): Post {
-  const dataIn = text.dataIn as (altrpTextDataIn & { media?: string }) | null | undefined;
-  const slug = dataIn?.slug ?? text.taid ?? "";
+function extractI18nValue(val: string | Record<string, string> | null | undefined, locale: string): string {
+  if (val == null) return "";
+  if (typeof val === "string") {
+    try {
+      const parsed = JSON.parse(val) as Record<string, string>;
+      return parsed[locale] ?? parsed.en ?? parsed.ru ?? Object.values(parsed)[0] ?? val;
+    } catch {
+      return val;
+    }
+  }
+  if (typeof val === "object") {
+    return (val as Record<string, string>)[locale] ?? (val as Record<string, string>).en ?? (val as Record<string, string>).ru ?? Object.values(val as Record<string, string>)[0] ?? "";
+  }
+  return "";
+}
+
+function textToPost(
+  text: {
+    title: string | Record<string, string> | null;
+    content: string | Record<string, string> | null;
+    dataIn?: altrpTextDataIn | null;
+    taid?: string | null;
+  },
+  locale: string = PROJECT_SETTINGS.defaultLanguage
+): Post {
+  const dataIn = text.dataIn as (altrpTextDataIn & { media?: string; images?: string[]; slug?: string | Record<string, string> }) | null | undefined;
+  const slugRaw = dataIn?.slug ?? text.taid ?? "";
+  const slug = typeof slugRaw === "object" ? (slugRaw[locale] ?? slugRaw.en ?? slugRaw.ru ?? Object.values(slugRaw)[0] ?? "") : String(slugRaw ?? "");
+  const title = extractI18nValue(text.title, locale);
+  const content = extractI18nValue(text.content, locale);
   const excerpt =
-    text.content != null
-      ? text.content.slice(0, 200).trim() + (text.content.length > 200 ? "…" : "")
+    content != null && content !== ""
+      ? content.slice(0, 200).trim() + (content.length > 200 ? "…" : "")
       : undefined;
+  const media =
+    dataIn?.media ??
+    (Array.isArray(dataIn?.images) && dataIn.images.length > 0 ? dataIn.images[0] : undefined);
   return {
     slug,
-    title: text.title ?? "",
+    title,
     description: excerpt,
     date: dataIn?.date,
     author: dataIn?.author,
     excerpt,
-    content: text.content ?? undefined,
-    media: dataIn?.media,
+    content: content || undefined,
+    media,
   };
 }
 
@@ -150,7 +175,7 @@ export async function getContent(
                 // ignore
               }
             }
-            return textToPost({ ...text, dataIn: parsed });
+            return textToPost({ ...text, dataIn: parsed }, locale);
           });
           withParsedDataIn.sort((a, b) => {
             if (!a.date && !b.date) return 0;

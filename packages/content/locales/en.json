@@ -396,7 +396,9 @@
     "tabs": {
       "main": "Main",
       "info": "Info",
-      "details": "Details"
+      "details": "Details",
+      "seo": "SEO",
+      "slug": "Slug"
     },
     "editLanguage": "Language for editing",
     "applyJson": "Apply JSON",
@@ -450,6 +452,17 @@
         "updated_at": "Updated",
         "deleted_at": "Deleted",
         "data_in": "Data (JSON)"
+      },
+      "texts": {
+        "title": "Title",
+        "type": "Type",
+        "status_name": "Status",
+        "content": "Content",
+        "data_in.images": "Images",
+        "data_in.seo_title": "SEO title",
+        "data_in.seo_description": "SEO description",
+        "data_in.seo_keywords": "SEO keywords",
+        "data_in.slug": "Slug"
       }
     }
   },

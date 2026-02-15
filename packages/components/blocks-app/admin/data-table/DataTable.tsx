@@ -745,6 +745,7 @@ export function DataTable() {
     if (collection === 'roles') return ['title']
     if (collection === 'expanses') return ['title']
     if (collection === 'contractors') return ['title']
+    if (collection === 'texts') return ['title', 'content', 'data_in.seo_title', 'data_in.seo_description', 'data_in.seo_keywords', 'data_in.slug']
     return []
   }, [])
 

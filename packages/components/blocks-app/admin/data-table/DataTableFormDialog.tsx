@@ -56,6 +56,8 @@ import { Badge } from "@/components/ui/badge"
 import { ChevronsUpDown, Check } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Upload, CheckCircle2 } from "lucide-react"
+import { MediaImagesPicker } from "@/packages/components/blocks-app/cms/MediaImagesPicker"
+import { TipTapEditor } from "@/packages/components/blocks-app/cms/TipTapEditor"
 
 type LanguageCode = (typeof LANGUAGES)[number]["code"]
 
@@ -188,7 +190,7 @@ type DataTableFormDialogProps = {
   setRecordToEdit: React.Dispatch<React.SetStateAction<CollectionData | null>>
   isDuplicate: boolean
   setIsDuplicate: React.Dispatch<React.SetStateAction<boolean>>
-  editFormTab: "main" | "info" | "details"
+  editFormTab: "main" | "info" | "details" | "seo"
   setEditFormTab: React.Dispatch<React.SetStateAction<"main" | "info" | "details">>
   editDataInLanguage: LanguageCode
   setEditDataInLanguage: React.Dispatch<React.SetStateAction<LanguageCode>>
@@ -426,6 +428,7 @@ export function DataTableFormDialog({
                   <TabsList className="mb-4">
                     <TabsTrigger value="main">{t.tabs?.main || "Main"}</TabsTrigger>
                     {state.collection === "roles" && <TabsTrigger value="info">{t.tabs?.info || "Info"}</TabsTrigger>}
+                    {state.collection === "texts" && <TabsTrigger value="seo">{t.tabs?.seo || "SEO"}</TabsTrigger>}
                     <TabsTrigger value="details">{t.tabs?.details || "Details"}</TabsTrigger>
                   </TabsList>
                   <TabsContent value="main" className="mt-0">
@@ -451,6 +454,8 @@ export function DataTableFormDialog({
                           // Hide xaid in expanses form (auto-generated)
                           return false
                         }
+                        if (state.collection === "texts" && f.name === "category") return false
+                        if (state.collection === "texts" && ["data_in.seo_title", "data_in.seo_description", "data_in.seo_keywords", "data_in.slug"].includes(f.name)) return false
                         return true
                       }).map((field) => (
                         <div key={field.name} className="flex flex-col gap-2">
@@ -522,7 +527,19 @@ export function DataTableFormDialog({
                                 <p className="text-sm text-destructive">{t.form?.passwordsDoNotMatch || "Passwords do not match"}</p>
                               )}
                             </>
-                          ) : field.fieldType === "json" && getI18nJsonFieldsForCollection(state.collection).includes(field.name) ? (
+                          ) : (field.fieldType === "images" || field.name === "data_in.images") ? (
+                            <>
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
+                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
+                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              </Label>
+                              <MediaImagesPicker
+                                value={Array.isArray(formData[field.name]) ? formData[field.name] : formData[field.name] ? [formData[field.name]] : []}
+                                onChange={(urls) => handleFieldChange(field.name, urls)}
+                                placeholder={t.form?.enter?.replace("{field}", field.title || field.name) || `Select ${field.title || field.name}`}
+                              />
+                            </>
+                          ) : (field.fieldType === "json" || field.fieldType === "tiptap") && getI18nJsonFieldsForCollection(state.collection).includes(field.name) ? (
                             <>
                               <div className="flex items-center justify-between">
                                 <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
@@ -550,17 +567,25 @@ export function DataTableFormDialog({
                               >
                                 {LANGUAGES.filter((l) => enabledLanguageCodes.includes(l.code)).map((l) => (
                                   <TabsContent key={l.code} value={l.code} className="mt-0">
-                                    <Input
-                                      id={`field-${field.name}_${l.code}`}
-                                      type="text"
-                                      required={!field.nullable}
-                                      value={formData[`${field.name}_${l.code}`] || ""}
-                                      onChange={(e) => handleFieldChange(`${field.name}_${l.code}`, e.target.value)}
-                                      placeholder={
-                                        t.form?.enter?.replace("{field}", `${field.title || field.name} (${l.name})`) ||
-                                        `Enter ${field.title || field.name} (${l.name})`
-                                      }
-                                    />
+                                    {field.fieldType === "tiptap" ? (
+                                      <TipTapEditor
+                                        content={formData[`${field.name}_${l.code}`] || ""}
+                                        onChange={(html) => handleFieldChange(`${field.name}_${l.code}`, html)}
+                                        placeholder={t.form?.enter?.replace("{field}", `${field.title || field.name} (${l.name})`) || `Enter ${field.title || field.name} (${l.name})`}
+                                      />
+                                    ) : (
+                                      <Input
+                                        id={`field-${field.name}_${l.code}`}
+                                        type="text"
+                                        required={!field.nullable}
+                                        value={formData[`${field.name}_${l.code}`] || ""}
+                                        onChange={(e) => handleFieldChange(`${field.name}_${l.code}`, e.target.value)}
+                                        placeholder={
+                                          t.form?.enter?.replace("{field}", `${field.title || field.name} (${l.name})`) ||
+                                          `Enter ${field.title || field.name} (${l.name})`
+                                        }
+                                      />
+                                    )}
                                   </TabsContent>
                                 ))}
                               </Tabs>
@@ -747,6 +772,39 @@ export function DataTableFormDialog({
                       </div>
                     </TabsContent>
                   )}
+                  {state.collection === "texts" && (
+                    <TabsContent value="seo" className="mt-0">
+                      <div className="grid gap-4">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm font-medium">{t.editLanguage || "Language for editing"}</span>
+                          <Tabs value={jsonFieldLanguage["seo"] || locale} onValueChange={(v) => setJsonFieldLanguage((prev) => ({ ...prev, seo: v as LanguageCode }))} className="w-auto">
+                            <TabsList className="h-8">
+                              {LANGUAGES.filter((l) => enabledLanguageCodes.includes(l.code)).map((l) => (
+                                <TabsTrigger key={l.code} value={l.code} className="text-xs px-2 py-1">{l.shortName}</TabsTrigger>
+                              ))}
+                            </TabsList>
+                          </Tabs>
+                        </div>
+                        {["data_in.seo_title", "data_in.seo_description", "data_in.seo_keywords", "data_in.slug"].map((fieldName) => {
+                          const field = editableFields.find((f) => f.name === fieldName)
+                          if (!field) return null
+                          const seoLang = jsonFieldLanguage["seo"] || locale
+                          return (
+                            <div key={fieldName} className="flex flex-col gap-2">
+                              <Label className="text-sm font-medium">
+                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[fieldName] || field.title || fieldName}
+                              </Label>
+                              <Input
+                                value={formData[`${fieldName}_${seoLang}`] || ""}
+                                onChange={(e) => handleFieldChange(`${fieldName}_${seoLang}`, e.target.value)}
+                                placeholder={t.form?.enter?.replace("{field}", field.title || fieldName) || `Enter ${field.title || fieldName}`}
+                              />
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </TabsContent>
+                  )}
                   <TabsContent value="details" className="mt-0">
                     <div className="grid gap-4">
                       {/* Language tabs */}
@@ -793,7 +851,10 @@ export function DataTableFormDialog({
                         </div>
                         <div className="grid gap-3">
                           {(() => {
-                            const uniqueBaseKeys = getUniqueBaseKeys(createDataInEntries)
+                            const rawKeys = getUniqueBaseKeys(createDataInEntries)
+                            const uniqueBaseKeys = state.collection === "texts"
+                              ? rawKeys.filter((k) => !["category", "images"].includes(k))
+                              : rawKeys
                             if (uniqueBaseKeys.length === 0) {
                               return <div className="text-sm text-muted-foreground">Нет полей</div>
                             }
@@ -1089,6 +1150,7 @@ export function DataTableFormDialog({
                   <TabsList className="mb-4">
                     <TabsTrigger value="main">{t.tabs?.main || "Main"}</TabsTrigger>
                     {state.collection === "roles" && <TabsTrigger value="info">{t.tabs?.info || "Info"}</TabsTrigger>}
+                    {state.collection === "texts" && <TabsTrigger value="seo">{t.tabs?.seo || "SEO"}</TabsTrigger>}
                     <TabsTrigger value="details">{t.tabs?.details || "Details"}</TabsTrigger>
                   </TabsList>
                   <TabsContent value="main" className="mt-0">
@@ -1099,6 +1161,8 @@ export function DataTableFormDialog({
                             // For roles, show: title, name, description, is_system, order, xaid
                             return ["title", "name", "description", "is_system", "order", "xaid"].includes(f.name)
                           }
+                          if (state.collection === "texts" && f.name === "category") return false
+                          if (state.collection === "texts" && ["data_in.seo_title", "data_in.seo_description", "data_in.seo_keywords", "data_in.slug"].includes(f.name)) return false
                           return true
                         }
                         return false
@@ -1173,7 +1237,20 @@ export function DataTableFormDialog({
                                 <p className="text-sm text-destructive">{t.form?.passwordsDoNotMatch || "Passwords do not match"}</p>
                               )}
                             </>
-                          ) : field.fieldType === "json" && getI18nJsonFieldsForCollection(state.collection).includes(field.name) ? (
+                          ) : (field.fieldType === "images" || field.name === "data_in.images") ? (
+                            <>
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
+                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
+                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              </Label>
+                              <MediaImagesPicker
+                                value={Array.isArray(editData[field.name]) ? editData[field.name] : editData[field.name] ? [editData[field.name]] : []}
+                                onChange={(urls) => handleEditFieldChange(field.name, urls)}
+                                placeholder={t.form?.enter?.replace("{field}", field.title || field.name) || `Select ${field.title || field.name}`}
+                                disabled={field.readOnly}
+                              />
+                            </>
+                          ) : (field.fieldType === "json" || field.fieldType === "tiptap") && getI18nJsonFieldsForCollection(state.collection).includes(field.name) ? (
                             <>
                               <div className="flex items-center justify-between">
                                 <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
@@ -1201,17 +1278,26 @@ export function DataTableFormDialog({
                               >
                                 {LANGUAGES.filter((l) => enabledLanguageCodes.includes(l.code)).map((l) => (
                                   <TabsContent key={l.code} value={l.code} className="mt-0">
-                                    <Input
-                                      id={`edit-field-${field.name}_${l.code}`}
-                                      type="text"
-                                      required={!field.nullable}
-                                      value={editData[`${field.name}_${l.code}`] || ""}
-                                      onChange={(e) => handleEditFieldChange(`${field.name}_${l.code}`, e.target.value)}
-                                      placeholder={
-                                        t.form?.enter?.replace("{field}", `${field.title || field.name} (${l.name})`) ||
-                                        `Enter ${field.title || field.name} (${l.name})`
-                                      }
-                                    />
+                                    {field.fieldType === "tiptap" ? (
+                                      <TipTapEditor
+                                        content={editData[`${field.name}_${l.code}`] || ""}
+                                        onChange={(html) => handleEditFieldChange(`${field.name}_${l.code}`, html)}
+                                        placeholder={t.form?.enter?.replace("{field}", `${field.title || field.name} (${l.name})`) || `Enter ${field.title || field.name} (${l.name})`}
+                                      />
+                                    ) : (
+                                      <Input
+                                        id={`edit-field-${field.name}_${l.code}`}
+                                        type="text"
+                                        required={!field.nullable}
+                                        value={editData[`${field.name}_${l.code}`] || ""}
+                                        onChange={(e) => handleEditFieldChange(`${field.name}_${l.code}`, e.target.value)}
+                                        placeholder={
+                                          t.form?.enter?.replace("{field}", `${field.title || field.name} (${l.name})`) ||
+                                          `Enter ${field.title || field.name} (${l.name})`
+                                        }
+                                        disabled={field.readOnly}
+                                      />
+                                    )}
                                   </TabsContent>
                                 ))}
                               </Tabs>
@@ -1485,6 +1571,40 @@ export function DataTableFormDialog({
                       </div>
                     </TabsContent>
                   )}
+                  {state.collection === "texts" && (
+                    <TabsContent value="seo" className="mt-0">
+                      <div className="grid gap-4">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm font-medium">{t.editLanguage || "Language for editing"}</span>
+                          <Tabs value={jsonFieldLanguage["seo"] || locale} onValueChange={(v) => setJsonFieldLanguage((prev) => ({ ...prev, seo: v as LanguageCode }))} className="w-auto">
+                            <TabsList className="h-8">
+                              {LANGUAGES.filter((l) => enabledLanguageCodes.includes(l.code)).map((l) => (
+                                <TabsTrigger key={l.code} value={l.code} className="text-xs px-2 py-1">{l.shortName}</TabsTrigger>
+                              ))}
+                            </TabsList>
+                          </Tabs>
+                        </div>
+                        {["data_in.seo_title", "data_in.seo_description", "data_in.seo_keywords", "data_in.slug"].map((fieldName) => {
+                          const field = schema.find((f) => f.name === fieldName)
+                          if (!field) return null
+                          const seoLang = jsonFieldLanguage["seo"] || locale
+                          return (
+                            <div key={fieldName} className="flex flex-col gap-2">
+                              <Label className="text-sm font-medium">
+                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[fieldName] || field.title || fieldName}
+                              </Label>
+                              <Input
+                                value={editData[`${fieldName}_${seoLang}`] || ""}
+                                onChange={(e) => handleEditFieldChange(`${fieldName}_${seoLang}`, e.target.value)}
+                                placeholder={t.form?.enter?.replace("{field}", field.title || fieldName) || `Enter ${field.title || fieldName}`}
+                                disabled={field.readOnly}
+                              />
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </TabsContent>
+                  )}
                   <TabsContent value="details" className="mt-0">
                     <div className="grid gap-4">
                       {/* Language tabs */}
@@ -1531,7 +1651,10 @@ export function DataTableFormDialog({
                         </div>
                         <div className="grid gap-3">
                           {(() => {
-                            const uniqueBaseKeys = getUniqueBaseKeys(editDataInEntries)
+                            const rawKeys = getUniqueBaseKeys(editDataInEntries)
+                            const uniqueBaseKeys = state.collection === "texts"
+                              ? rawKeys.filter((k) => !["category", "images"].includes(k))
+                              : rawKeys
                             if (uniqueBaseKeys.length === 0) {
                               return <div className="text-sm text-muted-foreground">Нет полей</div>
                             }

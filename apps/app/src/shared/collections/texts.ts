@@ -3,10 +3,11 @@ import BaseCollection from "./BaseCollection";
 import { generateAid } from "../generate-aid";
 
 export default class Texts extends BaseCollection {
-    __title = 'Отчеты';
+    __title = 'Тексты';
     title = new BaseColumn({
-        type: 'text',
+        type: 'json',
         title: 'Название',
+        i18n: true,
     });
     /** Dropdown options: taxonomy rows with entity = 'text'. Create them in admin Taxonomy if empty. */
     type = new BaseColumn({
@@ -34,65 +35,112 @@ export default class Texts extends BaseCollection {
         hiddenTable: true,
     });
     content = new BaseColumn({
-        type: 'text',
+        type: 'json',
         title: 'Контент',
         defaultCell: 'не заполнено',
         fieldType: 'tiptap',
-        hiddenTable: true, // Hide from table, show only in edit form
+        i18n: true,
+        hiddenTable: true,
     });
-    'dataIn.images' = new BaseColumn({
+    'data_in.seo_title' = new BaseColumn({
+        title: 'SEO заголовок',
+        type: 'json',
+        i18n: true,
+        virtual: true,
+        hiddenTable: true,
+        value: (instance: any) => {
+            const dataIn = typeof instance.data_in === 'string' ? (() => { try { return JSON.parse(instance.data_in); } catch { return {}; } })() : (instance.data_in || {});
+            return dataIn.seo_title ?? {};
+        },
+        hooks: {
+            beforeSave: (value: any, instance: any) => {
+                if (!instance.data_in) instance.data_in = {};
+                instance.data_in.seo_title = value;
+            },
+        },
+    });
+    'data_in.seo_description' = new BaseColumn({
+        title: 'SEO описание',
+        type: 'json',
+        i18n: true,
+        virtual: true,
+        hiddenTable: true,
+        value: (instance: any) => {
+            const dataIn = typeof instance.data_in === 'string' ? (() => { try { return JSON.parse(instance.data_in); } catch { return {}; } })() : (instance.data_in || {});
+            return dataIn.seo_description ?? {};
+        },
+        hooks: {
+            beforeSave: (value: any, instance: any) => {
+                if (!instance.data_in) instance.data_in = {};
+                instance.data_in.seo_description = value;
+            },
+        },
+    });
+    'data_in.seo_keywords' = new BaseColumn({
+        title: 'SEO ключевые слова',
+        type: 'json',
+        i18n: true,
+        virtual: true,
+        hiddenTable: true,
+        value: (instance: any) => {
+            const dataIn = typeof instance.data_in === 'string' ? (() => { try { return JSON.parse(instance.data_in); } catch { return {}; } })() : (instance.data_in || {});
+            return dataIn.seo_keywords ?? {};
+        },
+        hooks: {
+            beforeSave: (value: any, instance: any) => {
+                if (!instance.data_in) instance.data_in = {};
+                instance.data_in.seo_keywords = value;
+            },
+        },
+    });
+    'data_in.slug' = new BaseColumn({
+        title: 'ЧПУ',
+        type: 'json',
+        i18n: true,
+        virtual: true,
+        hiddenTable: true,
+        value: (instance: any) => {
+            const dataIn = typeof instance.data_in === 'string' ? (() => { try { return JSON.parse(instance.data_in); } catch { return {}; } })() : (instance.data_in || {});
+            return dataIn.slug ?? {};
+        },
+        hooks: {
+            beforeSave: (value: any, instance: any) => {
+                if (!instance.data_in) instance.data_in = {};
+                instance.data_in.slug = value;
+            },
+        },
+    });
+    'data_in.images' = new BaseColumn({
         title: 'Изображения',
         type: 'json',
+        fieldType: 'images',
         virtual: true,
-        hiddenTable: true, // Hide from table, show only in edit form
+        hiddenTable: true,
         value: async (instance: any) => {
             let dataIn: any = null;
-            
-            // Handle both string and object formats
             if (typeof instance.data_in === 'string') {
                 try {
-                    // Try to parse JSON string (may be double-encoded)
                     let parsed = JSON.parse(instance.data_in);
-                    // If result is still a string, parse again (double-encoded case)
                     if (typeof parsed === 'string') {
-                        try {
-                            parsed = JSON.parse(parsed);
-                        } catch {
-                            // If second parse fails, use first parse result
-                        }
+                        try { parsed = JSON.parse(parsed); } catch {}
                     }
                     dataIn = parsed;
                 } catch {
-                    // If parsing fails, try to treat as plain string
-                    try {
-                        dataIn = JSON.parse(instance.data_in);
-                    } catch {
-                        return [];
-                    }
+                    try { dataIn = JSON.parse(instance.data_in); } catch { return []; }
                 }
             } else if (instance.data_in && typeof instance.data_in === 'object') {
                 dataIn = instance.data_in;
             } else {
                 return [];
             }
-            
-            // Support both old 'image' (single) and new 'images' (array) format
-            if (dataIn?.images && Array.isArray(dataIn.images)) {
-                return dataIn.images;
-            }
-            // Migrate old single image to array
-            if (dataIn?.image) {
-                return Array.isArray(dataIn.image) ? dataIn.image : [dataIn.image];
-            }
+            if (dataIn?.images && Array.isArray(dataIn.images)) return dataIn.images;
+            if (dataIn?.image) return Array.isArray(dataIn.image) ? dataIn.image : [dataIn.image];
             return [];
         },
         hooks: {
             beforeSave: (value: any, instance: any) => {
-                if (!instance.dataIn) {
-                    instance.dataIn = {};
-                }
-                // Ensure value is an array
-                instance.dataIn.images = Array.isArray(value) ? value : (value ? [value] : []);
+                if (!instance.data_in) instance.data_in = {};
+                instance.data_in.images = Array.isArray(value) ? value : (value ? [value] : []);
             }
         },
     });

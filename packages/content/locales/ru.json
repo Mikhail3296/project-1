@@ -391,7 +391,9 @@
     "tabs": {
       "main": "Основное",
       "info": "Информация",
-      "details": "Подробнее"
+      "details": "Подробнее",
+      "seo": "SEO",
+      "slug": "ЧПУ"
     },
     "editLanguage": "Язык для редактирования",
     "applyJson": "Применить JSON",
@@ -445,6 +447,17 @@
         "updated_at": "Обновлено",
         "deleted_at": "Удалено",
         "data_in": "Данные (JSON)"
+      },
+      "texts": {
+        "title": "Название",
+        "type": "Тип",
+        "status_name": "Статус",
+        "content": "Контент",
+        "data_in.images": "Изображения",
+        "data_in.seo_title": "SEO заголовок",
+        "data_in.seo_description": "SEO описание",
+        "data_in.seo_keywords": "SEO ключевые слова",
+        "data_in.slug": "ЧПУ"
       }
     }
   },

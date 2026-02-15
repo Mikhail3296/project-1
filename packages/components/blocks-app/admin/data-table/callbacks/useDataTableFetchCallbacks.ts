@@ -215,7 +215,8 @@ export function useDataTableFetchCallbacks({
             col.name === "data_in" ||
             (collection === "roles" && col.name === "raid") ||
             (collection === "expanses" && col.name === "xaid") ||
-            (collection === "contractors" && col.name === "xaid")
+            (collection === "contractors" && col.name === "xaid") ||
+            (collection === "texts" && col.name === "category")
           const hideInTable = collection === "contractors" && col.name === "id" ? false : shouldHideInTable
           const isHidden = collection === "contractors" && col.name === "id" ? false : (options.hidden || false)
 
@@ -242,7 +243,7 @@ export function useDataTableFetchCallbacks({
             virtual: options.virtual || false,
             fieldType: shouldBeSelect
               ? "select"
-              : forcedFieldType || options.type || fieldConfig?.type || inferredDbFieldType,
+              : forcedFieldType || (options as any).fieldType || options.type || fieldConfig?.type || inferredDbFieldType,
             textarea: options.textarea || false,
             enum: options.enum,
             relation: finalRelation,
@@ -273,7 +274,7 @@ export function useDataTableFetchCallbacks({
               readOnly: options.readOnly || false,
               required: options.required || false,
               virtual: true,
-              fieldType: options.type || 'text',
+              fieldType: (options as any).fieldType || options.type || 'text',
               textarea: options.textarea || false,
               enum: options.enum,
               relation: options.relation,

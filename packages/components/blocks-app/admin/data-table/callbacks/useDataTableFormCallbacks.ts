@@ -62,14 +62,14 @@ export function useDataTableFormCallbacks({
   fetchData,
 }: FormCallbacksParams) {
   const handleFieldChange = React.useCallback(
-    (fieldName: string, value: string | boolean | Date | number | null) => {
+    (fieldName: string, value: string | boolean | Date | number | string[] | null) => {
       setFormData((prev: Record<string, any>) => ({ ...prev, [fieldName]: value }))
     },
     [setFormData]
   )
 
   const handleEditFieldChange = React.useCallback(
-    (fieldName: string, value: string | boolean | Date | number | null) => {
+    (fieldName: string, value: string | boolean | Date | number | string[] | null) => {
       const field = schema.find((f) => f.name === fieldName)
       if (field?.relation) {
         console.log(`[handleEditFieldChange] Relation field ${fieldName}:`, {
@@ -121,10 +121,13 @@ export function useDataTableFormCallbacks({
                 record[col.name] === 1 || record[col.name] === true || record[col.name] === "1" || record[col.name] === "true"
             } else if (col.fieldType === "date" || col.fieldType === "time" || col.fieldType === "datetime") {
               initial[col.name] = record[col.name] ? new Date(record[col.name]) : null
-            } else if (col.fieldType === "json" && i18nFields.includes(col.name)) {
+            } else if ((col.fieldType === "json" || col.fieldType === "tiptap") && i18nFields.includes(col.name)) {
               let jsonValue = record[col.name]
-
-              if (col.name === "category" && (!jsonValue || jsonValue === "" || jsonValue === null)) {
+              if (col.name.startsWith("data_in.") && (!jsonValue || jsonValue === "" || jsonValue === null)) {
+                const dataIn = typeof record.data_in === "string" ? (() => { try { return JSON.parse(record.data_in); } catch { return {}; } })() : (record.data_in || {})
+                const dataInKey = col.name.replace("data_in.", "")
+                jsonValue = dataIn[dataInKey] ?? {}
+              } else if (col.name === "category" && (!jsonValue || jsonValue === "" || jsonValue === null)) {
                 const dataIn = record.data_in
                 if (dataIn && typeof dataIn === "string") {
                   try {
@@ -176,6 +179,9 @@ export function useDataTableFormCallbacks({
               } else {
                 initial[col.name] = {}
               }
+            } else if (col.fieldType === "images") {
+              const val = record[col.name]
+              initial[col.name] = Array.isArray(val) ? val : val != null ? [val] : []
             } else {
               initial[col.name] = record[col.name] != null ? String(record[col.name]) : ""
             }
@@ -184,6 +190,9 @@ export function useDataTableFormCallbacks({
         setEditData(initial)
         if (Object.keys(pricePrefill).length > 0) {
           setPriceInputs((prev) => ({ ...prev, ...pricePrefill }))
+        }
+        if (collection === "texts") {
+          setJsonFieldLanguage((prev) => ({ ...prev, seo: locale }))
         }
         setEditError(null)
         setEditOpen(true)
@@ -235,10 +244,13 @@ export function useDataTableFormCallbacks({
                 duplicatedRecord[col.name] === "true"
             } else if (col.fieldType === "date" || col.fieldType === "time" || col.fieldType === "datetime") {
               initial[col.name] = duplicatedRecord[col.name] ? new Date(duplicatedRecord[col.name]) : null
-            } else if (col.fieldType === "json" && i18nFields.includes(col.name)) {
+            } else if ((col.fieldType === "json" || col.fieldType === "tiptap") && i18nFields.includes(col.name)) {
               let jsonValue = duplicatedRecord[col.name]
-
-              if (col.name === "category" && (!jsonValue || jsonValue === "" || jsonValue === null)) {
+              if (col.name.startsWith("data_in.") && (!jsonValue || jsonValue === "" || jsonValue === null)) {
+                const dataIn = typeof duplicatedRecord.data_in === "string" ? (() => { try { return JSON.parse(duplicatedRecord.data_in); } catch { return {}; } })() : (duplicatedRecord.data_in || {})
+                const dataInKey = col.name.replace("data_in.", "")
+                jsonValue = dataIn[dataInKey] ?? {}
+              } else if (col.name === "category" && (!jsonValue || jsonValue === "" || jsonValue === null)) {
                 const dataIn = duplicatedRecord.data_in
                 if (dataIn && typeof dataIn === "string") {
                   try {
@@ -290,6 +302,9 @@ export function useDataTableFormCallbacks({
               } else {
                 initial[col.name] = {}
               }
+            } else if (col.fieldType === "images") {
+              const val = duplicatedRecord[col.name]
+              initial[col.name] = Array.isArray(val) ? val : val != null ? [val] : []
             } else if (col.relation) {
               const relationValue = duplicatedRecord[col.name]
               if (relationValue != null) {
@@ -313,6 +328,9 @@ export function useDataTableFormCallbacks({
         setEditData(initial)
         if (Object.keys(pricePrefill).length > 0) {
           setPriceInputs((prev) => ({ ...prev, ...pricePrefill }))
+        }
+        if (collection === "texts") {
+          setJsonFieldLanguage((prev) => ({ ...prev, seo: locale }))
         }
         setEditError(null)
         setIsDuplicate(true)
@@ -389,8 +407,14 @@ export function useDataTableFormCallbacks({
             const baseField = i18nMatch[1]
             const lang = i18nMatch[2] as LanguageCode
             if (i18nFields.includes(baseField) && enabledLanguageCodes.includes(lang)) {
-              const existing = (acc[baseField] as Record<string, string>) || {}
-              acc[baseField] = { ...existing, [lang]: (value as string) || "" }
+              if (baseField.startsWith("data_in.")) {
+                const dataInKey = baseField.replace("data_in.", "")
+                const existing = (dataInFields[dataInKey] as Record<string, string>) || {}
+                dataInFields[dataInKey] = { ...existing, [lang]: (value as string) || "" }
+              } else {
+                const existing = (acc[baseField] as Record<string, string>) || {}
+                acc[baseField] = { ...existing, [lang]: (value as string) || "" }
+              }
               return acc
             }
           }
@@ -805,8 +829,14 @@ export function useDataTableFormCallbacks({
             const baseField = i18nMatch[1]
             const lang = i18nMatch[2] as LanguageCode
             if (i18nFields.includes(baseField) && enabledLanguageCodes.includes(lang)) {
-              const existing = (acc[baseField] as Record<string, string>) || {}
-              acc[baseField] = { ...existing, [lang]: (value as string) || "" }
+              if (baseField.startsWith("data_in.")) {
+                const dataInKey = baseField.replace("data_in.", "")
+                const existing = (dataInFields[dataInKey] as Record<string, string>) || {}
+                dataInFields[dataInKey] = { ...existing, [lang]: (value as string) || "" }
+              } else {
+                const existing = (acc[baseField] as Record<string, string>) || {}
+                acc[baseField] = { ...existing, [lang]: (value as string) || "" }
+              }
               return acc
             }
           }

@@ -160,5 +160,6 @@ external/
 data/site
 
 apps/site/public/media
+apps/app/public/media
 
 !.gitkeep

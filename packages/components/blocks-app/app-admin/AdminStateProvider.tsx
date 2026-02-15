@@ -118,6 +118,18 @@ function AdminStateProviderInner({
   })
   const pendingUrlUpdateRef = React.useRef<string | null>(null)
   const pendingUrlPushRef = React.useRef<string | null>(null)
+  const justSetSearchRef = React.useRef(false)
+
+  // Sync state from URL on mount (fixes SSR/hydration or late searchParams when opening /admin?c=contractors)
+  useEffect(() => {
+    if (initialStateRef.current) return
+    if (typeof window === "undefined") return
+    const params = new URLSearchParams(window.location.search)
+    const c = params.get("c")
+    if (c == null || c === state.collection) return
+    const fromUrl = parseStateFromSearchParams(params, pathname)
+    _setState((prev) => (JSON.stringify(prev) !== JSON.stringify(fromUrl) ? fromUrl : prev))
+  }, [])
 
   // Update document title based on collection
   useEffect(() => {
@@ -142,8 +154,15 @@ function AdminStateProviderInner({
     }
     const next = parseStateFromSearch()
     _setState((prev) => {
-      const changed = JSON.stringify(prev) !== JSON.stringify(next)
-      return changed ? next : prev
+      // When URL has no "s" param, keep current search so we don't clear user-set search before router.replace updates URL
+      let nextSearch = searchParams.has("s") ? next.search : prev.search
+      // If we just set search from UI and URL would clear it, preserve (race: router.replace not yet applied)
+      if (justSetSearchRef.current && prev.search && !nextSearch) {
+        nextSearch = prev.search
+      }
+      const nextState = { ...next, search: nextSearch }
+      const changed = JSON.stringify(prev) !== JSON.stringify(nextState)
+      return changed ? nextState : prev
     })
   }, [searchParams, pathname, parseStateFromSearch])
 
@@ -153,6 +172,10 @@ function AdminStateProviderInner({
       // Don't sync URL if initialState was provided (isolated provider)
       if (initialStateRef.current) {
         return next
+      }
+      if (next.search !== prev.search) {
+        justSetSearchRef.current = true
+        setTimeout(() => { justSetSearchRef.current = false }, 300)
       }
       // Sync URL with replace (no history entry) - defer to useEffect to avoid render warnings
 

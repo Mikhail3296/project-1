@@ -1,94 +1,58 @@
 {
   "en": {
     "hero": {
-      "badge": "About us",
-      "title": "Our mission is your success",
-      "description": "We build transparent and ethical financial solutions for everyone.",
+      "badge": "About The Project",
+      "title": "Digital Product Generation Platform",
+      "subtitle": "The project is built with a strong focus on Developer Experience (DX) and scalability.",
+      "description": "Altrp is a modern, type-safe, and high-performance monorepo for building web applications. It consists of 4 main projects: site, cms, bot, and app.",
       "button1": "Contact us",
-      "button2": "Our principles"
+      "button2": "Key Features"
     },
+    "statsTitle": "By the numbers",
+    "imageAlts": ["Charter team member working", "Modern workspace setup", "Team collaboration", "Founding team collaboration"],
     "mission": {
-      "quote": "Our mission is to make financial services accessible, transparent, and ethical for everyone.",
-      "paragraph1": "Altrp is a financial platform operating on the principles of Islamic finance. We offer interest-free installment plans and investment products that comply with Sharia norms.",
-      "paragraph2": "We believe that finance should serve people, not the other way around. That's why we build our work on principles of fairness, transparency, and mutual benefit."
+      "quote": "The project is built with a strong focus on Developer Experience (DX) and scalability, leveraging the best tools from the modern web ecosystem.",
+      "paragraph1": "Altrp is a modern, type-safe, and high-performance monorepo for building web applications. It consists of 4 main projects: site (Static website — Next.js 15, React 19, Tailwind CSS 4), cms (Admin panel with MDX support), bot (AI agents and Telegram bots with SQLite), and app (Payload Backend with PostgreSQL).",
+      "paragraph2": "The project is built with a strong focus on Developer Experience (DX) and scalability, leveraging the best tools from the modern web ecosystem. Linting, formatting, Git hooks, and code generation come out-of-the-box."
     },
     "values": {
-      "title": "Our Principles",
+      "title": "Key Features",
       "items": [
         {
+          "icon": "Zap",
+          "title": "Blazing Fast",
+          "description": "Powered by Bun and Next.js App Router with Server Components."
+        },
+        {
           "icon": "Shield",
-          "title": "Transparency",
-          "description": "We maintain an open policy and provide complete information about our terms and processes."
+          "title": "Git-Powered CMS",
+          "description": "All content is version-controlled in the repository and easily editable."
         },
         {
           "icon": "Heart",
-          "title": "Partnership",
-          "description": "We build long-term relationships with clients, investors, and partners based on mutual respect."
-        },
-        {
-          "icon": "Zap",
-          "title": "Innovation",
-          "description": "We use modern technologies to ensure fast and convenient service."
+          "title": "Type Safety",
+          "description": "TypeScript throughout, with schema validation for content and forms via Zod."
         },
         {
           "icon": "Users",
-          "title": "Responsibility",
-          "description": "We take responsibility for every project and guarantee the fulfillment of obligations."
+          "title": "Superior DX",
+          "description": "Linting, formatting, Git hooks, and code generation out-of-the-box."
         }
       ]
     },
     "team": {
-      "title": "Key People",
-      "description": "Our team consists of experienced professionals who share our values and strive to achieve common goals.",
-      "members": [
-        {
-          "name": "Ivan Ivanov",
-          "title": "Chief Executive Officer",
-          "imageUrl": "https://images.pexels.com/photos/3785079/pexels-photo-3785079.jpeg?auto=compress&cs=tinysrgb&w=600"
-        },
-        {
-          "name": "Maria Petrova",
-          "title": "Chief Financial Officer",
-          "imageUrl": "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=600"
-        },
-        {
-          "name": "Alexey Sidorov",
-          "title": "Director of Development",
-          "imageUrl": "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=600"
-        },
-        {
-          "name": "Elena Kozlova",
-          "title": "Head of Customer Service",
-          "imageUrl": "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=600"
-        }
-      ]
+      "title": "Project Structure",
+      "description": "This is a monorepo with 4 main applications: site (Static website, port 3100), cms (MDX or SQLite Admin panel, port 3200), bot (AI bots, port 3300), and app (Payload CMS, port 3000). Shared packages: components, lib, content.",
+      "members": []
     },
     "legal": {
       "title": "Details and Documents",
       "items": [
         {
-          "title": "Details",
-          "content": {
-            "company": "LLC 'Esnad Finance'",
-            "inn": "INN: 1234567890",
-            "kpp": "KPP: 123456789",
-            "ogrn": "OGRN: 1234567890123",
-            "address": "Address: Moscow, Example St., 1"
-          }
-        },
-        {
-          "title": "Licenses",
-          "content": {
-            "license": "License for microfinance activities No. 12345678901234567",
-            "issuedBy": "Issued by: Central Bank of the Russian Federation",
-            "issueDate": "Issue date: 01.01.2020"
-          }
-        },
-        {
           "title": "Privacy Policy",
           "content": {
-            "paragraph1": "We are committed to protecting your personal information in accordance with the requirements of Russian legislation.",
-            "paragraph2": "All data is processed in accordance with Federal Law 'On Personal Data' No. 152-FZ.",
+            "paragraph1": "We are committed to protecting your personal information.",
+            "paragraph2": "All data is processed in accordance with applicable legislation.",
             "linkText": "Learn more about the privacy policy",
             "linkHref": "/privacy"
           }
@@ -98,94 +62,58 @@
   },
   "ru": {
     "hero": {
-      "badge": "О нас",
-      "title": "Наша миссия — ваш успех",
-      "description": "Мы создаём прозрачные и этичные финансовые решения для всех.",
+      "badge": "О проекте",
+      "title": "Платформа для создания цифровых продуктов",
+      "subtitle": "Упор на удобство разработчиков (DX) и масштабируемость.",
+      "description": "Altrp — современный, типобезопасный и высокопроизводительный монорепозиторий для веб-приложений. В него входят 4 проекта: site, cms, bot и app.",
       "button1": "Связаться",
-      "button2": "Наши принципы"
+      "button2": "Ключевые возможности"
     },
+    "statsTitle": "По цифрам",
+    "imageAlts": ["Работа команды", "Современное рабочее пространство", "Командное взаимодействие", "Команда основателей"],
     "mission": {
-      "quote": "Наша миссия — сделать финансовые услуги доступными, прозрачными и этичными для всех.",
-      "paragraph1": "Altrp — это финансовая платформа, работающая по принципам исламского финансирования. Мы предлагаем рассрочку без процентов и инвестиционные продукты, соответствующие нормам Шариата.",
-      "paragraph2": "Мы верим, что финансы должны служить людям, а не наоборот. Поэтому мы строим нашу работу на принципах справедливости, прозрачности и взаимной выгоды."
+      "quote": "Проект ориентирован на удобство разработчиков (DX) и масштабируемость, с опорой на лучшие инструменты современной веб-экосистемы.",
+      "paragraph1": "Altrp — современный, типобезопасный и высокопроизводительный монорепозиторий. 4 проекта: site (статический сайт — Next.js 15, React 19, Tailwind CSS 4), cms (админ-панель с MDX), bot (AI-агенты и Telegram-боты на SQLite), app (Payload Backend с PostgreSQL).",
+      "paragraph2": "Упор на Developer Experience (DX) и масштабируемость. Линтинг, форматирование, Git-хуки и генерация кода включены из коробки."
     },
     "values": {
-      "title": "Наши принципы",
+      "title": "Ключевые возможности",
       "items": [
         {
+          "icon": "Zap",
+          "title": "Высокая скорость",
+          "description": "Bun и Next.js App Router с серверными компонентами."
+        },
+        {
           "icon": "Shield",
-          "title": "Прозрачность",
-          "description": "Мы ведем открытую политику и предоставляем полную информацию о наших условиях и процессах."
+          "title": "CMS на Git",
+          "description": "Контент в репозитории под версионированием, удобное редактирование."
         },
         {
           "icon": "Heart",
-          "title": "Партнерство",
-          "description": "Строим долгосрочные отношения с клиентами, инвесторами и партнерами на основе взаимного уважения."
-        },
-        {
-          "icon": "Zap",
-          "title": "Технологичность",
-          "description": "Используем современные технологии для обеспечения быстрого и удобного сервиса."
+          "title": "Типобезопасность",
+          "description": "TypeScript и валидация схем контента и форм через Zod."
         },
         {
           "icon": "Users",
-          "title": "Ответственность",
-          "description": "Несем ответственность за каждый проект и гарантируем выполнение обязательств."
+          "title": "Удобство для разработчиков",
+          "description": "Линтинг, форматирование, Git-хуки и генерация кода из коробки."
         }
       ]
     },
     "team": {
-      "title": "Ключевые лица",
-      "description": "Наша команда состоит из опытных профессионалов, которые разделяют наши ценности и стремятся к достижению общих целей.",
-      "members": [
-        {
-          "name": "Иван Иванов",
-          "title": "Генеральный директор",
-          "imageUrl": "https://images.pexels.com/photos/3785079/pexels-photo-3785079.jpeg?auto=compress&cs=tinysrgb&w=600"
-        },
-        {
-          "name": "Мария Петрова",
-          "title": "Финансовый директор",
-          "imageUrl": "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=600"
-        },
-        {
-          "name": "Алексей Сидоров",
-          "title": "Директор по развитию",
-          "imageUrl": "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=600"
-        },
-        {
-          "name": "Елена Козлова",
-          "title": "Руководитель клиентского сервиса",
-          "imageUrl": "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=600"
-        }
-      ]
+      "title": "Структура проекта",
+      "description": "Монорепозиторий из 4 приложений: site (статический сайт, порт 3100), cms (админ-панель MDX/SQLite, порт 3200), bot (AI-боты, порт 3300), app (Payload CMS, порт 3000). Общие пакеты: components, lib, content.",
+      "members": []
     },
     "legal": {
       "title": "Реквизиты и документы",
       "items": [
         {
-          "title": "Реквизиты",
-          "content": {
-            "company": "ООО \"Эснад Финанс\"",
-            "inn": "ИНН: 1234567890",
-            "kpp": "КПП: 123456789",
-            "ogrn": "ОГРН: 1234567890123",
-            "address": "Адрес: г. Москва, ул. Примерная, д. 1"
-          }
-        },
-        {
-          "title": "Лицензии",
-          "content": {
-            "license": "Лицензия на осуществление микрофинансовой деятельности №12345678901234567",
-            "issuedBy": "Выдана: Центральным банком Российской Федерации",
-            "issueDate": "Дата выдачи: 01.01.2020"
-          }
-        },
-        {
           "title": "Политика конфиденциальности",
           "content": {
-            "paragraph1": "Мы обязуемся защищать вашу личную информацию в соответствии с требованиями законодательства РФ.",
-            "paragraph2": "Все данные обрабатываются в соответствии с Федеральным законом \"О персональных данных\" №152-ФЗ.",
+            "paragraph1": "Мы обязуемся защищать вашу личную информацию.",
+            "paragraph2": "Данные обрабатываются в соответствии с применимым законодательством.",
             "linkText": "Подробнее о политике конфиденциальности",
             "linkHref": "/privacy"
           }
@@ -195,42 +123,38 @@
   },
   "ar": {
     "hero": {
-      "badge": "من نحن",
-      "title": "مهمتنا هي نجاحكم",
-      "description": "نبني حلولاً مالية شفافة وأخلاقية للجميع.",
+      "badge": "عن المشروع",
+      "title": "منصة إنشاء المنتجات الرقمية",
+      "subtitle": "تركيز قوي على تجربة المطور (DX) وقابلية التوسع.",
+      "description": "Altrp مستودع أحادي حديث وآمن من حيث الأنواع وعالي الأداء لبناء تطبيقات الويب. يتكون من 4 مشاريع: site وcms وbot وapp.",
       "button1": "اتصل بنا",
-      "button2": "مبادئنا"
+      "button2": "الميزات الرئيسية"
     },
+    "statsTitle": "بالأرقام",
+    "imageAlts": ["عضو فريق يعمل", "مساحة عمل حديثة", "تعاون الفريق", "تعاون الفريق المؤسس"],
     "mission": {
-      "quote": "مهمتنا هي جعل الخدمات المالية متاحة وشفافة وأخلاقية للجميع.",
-      "paragraph1": "Altrp منصة مالية تعمل وفق مبادئ التمويل الإسلامي. نقدم خطط تقسيط بدون فائدة ومنتجات استثمارية تتوافق مع أحكام الشريعة.",
-      "paragraph2": "نؤمن بأن المالية يجب أن تخدم الناس وليس العكس. لذلك نبني عملنا على مبادئ الإنصاف والشفافية والمنفعة المتبادلة."
+      "quote": "المشروع مبني على تركيز قوي على تجربة المطور (DX) وقابلية التوسع، بالاعتماد على أفضل أدوات النظام البيئي الحديث للويب.",
+      "paragraph1": "Altrp مستودع أحادي حديث وآمن وعالي الأداء. 4 مشاريع: site (موقع ثابت — Next.js 15, React 19, Tailwind CSS 4)، cms (لوحة إدارة مع MDX)، bot (وكلاء ذكاء اصطناعي وبوتات تيليجرام مع SQLite)، app (Payload Backend مع PostgreSQL).",
+      "paragraph2": "تركيز على تجربة المطور (DX) وقابلية التوسع. الفحص والتنسيق وربط Git وتوليد الكود متوفرة جاهزة."
     },
     "values": {
-      "title": "مبادئنا",
+      "title": "الميزات الرئيسية",
       "items": [
-        {"icon": "Shield", "title": "الشفافية", "description": "نحافظ على سياسة مفتوحة ونقدم معلومات كاملة عن شروطنا وعملياتنا."},
-        {"icon": "Heart", "title": "الشراكة", "description": "نبني علاقات طويلة الأمد مع العملاء والمستثمرين والشركاء على أساس الاحترام المتبادل."},
-        {"icon": "Zap", "title": "الابتكار", "description": "نستخدم التقنيات الحديثة لضمان خدمة سريعة ومريحة."},
-        {"icon": "Users", "title": "المسؤولية", "description": "نتحمل المسؤولية عن كل مشروع ونضمن الوفاء بالالتزامات."}
+        {"icon": "Zap", "title": "أداء عالي", "description": "Bun وNext.js App Router مع مكونات الخادم."},
+        {"icon": "Shield", "title": "CMS يعتمد على Git", "description": "المحتوى تحت التحكم بالإصدارات في المستودع، تحرير سهل."},
+        {"icon": "Heart", "title": "أمان الأنواع", "description": "TypeScript والتحقق من مخططات المحتوى والنماذج عبر Zod."},
+        {"icon": "Users", "title": "تجربة مطور متميزة", "description": "فحص وتنسيق وربط Git وتوليد كود جاهز."}
       ]
     },
     "team": {
-      "title": "الفريق الرئيسي",
-      "description": "يتكون فريقنا من محترفين ذوي خبرة يشاركوننا قيمنا ويسعون لتحقيق أهداف مشتركة.",
-      "members": [
-        {"name": "Ivan Ivanov", "title": "الرئيس التنفيذي", "imageUrl": "https://images.pexels.com/photos/3785079/pexels-photo-3785079.jpeg?auto=compress&cs=tinysrgb&w=600"},
-        {"name": "Maria Petrova", "title": "الرئيس المالي", "imageUrl": "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=600"},
-        {"name": "Alexey Sidorov", "title": "مدير التطوير", "imageUrl": "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=600"},
-        {"name": "Elena Kozlova", "title": "رئيس خدمة العملاء", "imageUrl": "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=600"}
-      ]
+      "title": "هيكل المشروع",
+      "description": "مستودع أحادي من 4 تطبيقات: site (موقع ثابت، منفذ 3100)، cms (لوحة إدارة MDX/SQLite، منفذ 3200)، bot (بوتات ذكاء اصطناعي، منفذ 3300)، app (Payload CMS، منفذ 3000). حزم مشتركة: components، lib، content.",
+      "members": []
     },
     "legal": {
       "title": "التفاصيل والوثائق",
       "items": [
-        {"title": "التفاصيل", "content": {"company": "LLC 'Esnad Finance'", "inn": "INN: 1234567890", "kpp": "KPP: 123456789", "ogrn": "OGRN: 1234567890123", "address": "العنوان: موسكو، شارع المثال، 1"}},
-        {"title": "التراخيص", "content": {"license": "ترخيص الأنشطة المالية الصغيرة رقم 12345678901234567", "issuedBy": "صادر عن: البنك المركزي للاتحاد الروسي", "issueDate": "تاريخ الإصدار: 01.01.2020"}},
-        {"title": "سياسة الخصوصية", "content": {"paragraph1": "نلتزم بحماية معلوماتك الشخصية وفق متطلبات التشريعات.", "paragraph2": "تتم معالجة جميع البيانات وفق القانون الاتحادي \"البيانات الشخصية\" رقم 152-FZ.", "linkText": "المزيد عن سياسة الخصوصية", "linkHref": "/privacy"}}
+        {"title": "سياسة الخصوصية", "content": {"paragraph1": "نلتزم بحماية معلوماتك الشخصية.", "paragraph2": "تتم معالجة البيانات وفق التشريعات المعمول بها.", "linkText": "المزيد عن سياسة الخصوصية", "linkHref": "/privacy"}}
       ]
     }
   }

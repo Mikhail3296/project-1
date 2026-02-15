@@ -18,12 +18,12 @@ import {
   Terminal,
 } from "lucide-react"
 import { Logo } from "@/components/misc/logo/logo"
-import { PROJECT_SETTINGS, LANGUAGES } from "@/settings"
+import { PROJECT_SETTINGS, LANGUAGES, RTL_LOCALES } from "@/settings"
 import { usePathname } from "next/navigation"
 
-import { NavMain } from "@/components/application-blocks/nav-main"
-import { NavUser } from "@/components/application-blocks/nav-user"
-import { TeamSwitcher } from "@/components/application-blocks/team-switcher"
+import { NavMain } from "@/components/blocks-app/admin/nav-main"
+import { NavUser } from "@/components/blocks-app/admin/nav-user"
+import { TeamSwitcher } from "@/components/blocks-app/admin/team-switcher"
 
 // Memoized versions to prevent re-renders
 const NavMainMemo = React.memo(NavMain)
@@ -37,7 +37,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar"
 import { useResizableSidebar } from "@/packages/hooks/use-resizable-sidebar"
-import { useAdminState, useAdminCollection } from "@/packages/components/blocks-app/app-admin/AdminStateProvider"
+import { useAdminState, useAdminCollection } from "../app-admin/AdminStateProvider"
 import { useMe } from "@/providers/MeProvider"
 import { getInitialLocale, LanguageCode } from "@/lib/getInitialLocale"
 import { collectionToEntityKey } from "@/shared/utils/collection-display"
@@ -121,7 +121,6 @@ const globalUserPropsRef = globalRefs.userPropsRef
 
 // Custom comparison to prevent re-renders on state changes that don't affect sidebar
 const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  const { handleMouseDown } = useResizableSidebar()
   const pathname = usePathname()
   
   // Only subscribe to collection changes, not entire state
@@ -160,7 +159,8 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
     }
   }, [locale, supportedLanguageCodes])
 
-
+  const isRtl = RTL_LOCALES.includes(locale)
+  const { handleMouseDown } = useResizableSidebar(isRtl ? "right" : "left")
   
   // Use global ref to preserve translations across component remounts
   const translationsRef = globalTranslationsRef
@@ -912,9 +912,9 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
     }
   }, [activeRoleName])
   const platformLabel = platformLabelRef.current
-  
+
   return (
-    <Sidebar collapsible="icon" {...props}>
+    <Sidebar collapsible="icon" side={isRtl ? "right" : "left"} {...props}>
       <SidebarHeader>
         <TeamSwitcherMemo teams={teams as any} translations={translations} />
       </SidebarHeader>

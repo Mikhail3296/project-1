@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import { PUBLIC_PAGES_COMPONENTS } from "@/app-public-components";
 import { getTranslations, getTranslationValue, getPageTranslations } from "@/lib/get-translations";
 import { PROJECT_SETTINGS } from "@/settings";
-import { PUBLIC_PAGES_COMPONENTS } from "@/app-public-components";
-import { notFound } from "next/navigation";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const translations = await getTranslations();
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const translations = await getTranslations(locale);
   const title = getTranslationValue(translations, "pages.about_us.title") || "About Us";
   const description = getTranslationValue(translations, "pages.about_us.description") || "";
 
@@ -15,15 +19,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AboutPage() {
-
-  if(!PUBLIC_PAGES_COMPONENTS.about){
-    notFound()
-  }
-  const translations = await getTranslations();
-  const pageTranslations = await getPageTranslations("about_us");
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const translations = await getTranslations(locale);
   const title = getTranslationValue(translations, "pages.about_us.title") || "About Us";
-
+  const pageTranslations = await getPageTranslations("about_us", locale);
 
   return (
     <PUBLIC_PAGES_COMPONENTS.about
@@ -33,6 +37,8 @@ export default async function AboutPage() {
       values={pageTranslations.values}
       team={pageTranslations.team}
       legal={pageTranslations.legal}
+      statsTitle={pageTranslations.statsTitle}
+      imageAlts={pageTranslations.imageAlts}
     />
   );
 }

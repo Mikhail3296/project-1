@@ -1,9 +1,15 @@
 import { PUBLIC_PAGES_COMPONENTS } from "@/app-public-components";
-import { NotFoundClient } from "@/packages/components/pages/NotFoundClient";
-
 
 export default function NotFound() {
-  const _NotFoundcomponent = PUBLIC_PAGES_COMPONENTS['404'] || NotFoundClient
-  return <_NotFoundcomponent/>;
+  const Component = PUBLIC_PAGES_COMPONENTS["404"];
+  if (!Component) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center">
+        <h1 className="text-2xl font-semibold">404</h1>
+        <p className="mt-2 text-muted-foreground">Page not found</p>
+      </div>
+    );
+  }
+  return <Component />;
 }
 

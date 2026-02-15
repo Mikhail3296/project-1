@@ -43,7 +43,7 @@ const Hero00 = ({ hero, className }: Hero00Props) => {
             ) : null}
 
             {title ? (
-              <h1 className="bg-gradient-to-r font-serif from-foreground to-foreground/70 bg-clip-text pb-3 text-5xl font-bold text-transparent md:text-6xl lg:text-7xl">
+              <h1 className="bg-gradient-to-r font-heading from-foreground to-foreground/70 bg-clip-text pb-3 text-5xl font-bold text-transparent md:text-6xl lg:text-7xl">
                 {title}
               </h1>
             ) : null}

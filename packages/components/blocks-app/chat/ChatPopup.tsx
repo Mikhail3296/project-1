@@ -15,7 +15,7 @@ export function ChatPopup() {
   return (
     <div
       className={cn(
-        'fixed bottom-4 right-4 z-50 flex flex-col',
+        'fixed bottom-4 right-4 z-[10000] flex flex-col',
         'w-[min(calc(100vw-2rem),400px)] h-[min(calc(100vh-8rem),560px)]',
         'rounded-xl border bg-background shadow-lg overflow-hidden'
       )}

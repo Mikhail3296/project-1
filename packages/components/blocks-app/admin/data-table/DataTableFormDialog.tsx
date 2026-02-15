@@ -414,9 +414,9 @@ export function DataTableFormDialog({
           <div className="flex h-full flex-col text-foreground">
             <div className="border-b px-6 py-4">
               <ResponsiveDialogHeader>
-                <ResponsiveDialogTitle className="text-foreground">{t.addRecord.title.replace("{collection}", collectionLabel)}</ResponsiveDialogTitle>
+                <ResponsiveDialogTitle className="text-foreground">{(t?.addRecord?.title ?? "Add record to {collection}").replace("{collection}", collectionLabel)}</ResponsiveDialogTitle>
                 <ResponsiveDialogDescription className="text-muted-foreground">
-                  {t.addRecord.description}
+                  {t?.addRecord?.description ?? "Fill in the fields below."}
                 </ResponsiveDialogDescription>
               </ResponsiveDialogHeader>
             </div>
@@ -666,6 +666,7 @@ export function DataTableFormDialog({
                                 required={!field.nullable}
                                 translations={t}
                                 search={state.search}
+                                locale={locale}
                               />
                             </>
                           ) : field.textarea ? (
@@ -1317,6 +1318,7 @@ export function DataTableFormDialog({
                                 required={!field.nullable}
                                 translations={t}
                                 search={state.search}
+                                locale={locale}
                               />
                             </>
                           ) : field.textarea ? (

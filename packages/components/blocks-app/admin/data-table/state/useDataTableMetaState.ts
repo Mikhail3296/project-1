@@ -38,12 +38,13 @@ export function useDataTableMetaState(collection: string) {
 
   const supportedLanguageCodes = React.useMemo(() => LANGUAGES.map((l) => l.code), [])
 
-  // Load Taxonomy config when collection is taxonomy
+  // Load Taxonomy config when collection is taxonomy (store instance to avoid "cannot be invoked without 'new'" across bundle boundary)
   React.useEffect(() => {
     if (collection === "taxonomy" && typeof window !== "undefined") {
       import("@/shared/collections/taxonomy")
         .then((module) => {
-          setTaxonomyConfig(module.default)
+          const Ctor = module.default
+          setTaxonomyConfig(typeof Ctor === "function" ? new Ctor() : Ctor)
         })
         .catch((e) => {
           console.error("[DataTable] Failed to load Taxonomy config:", e)

@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 interface ChatTriggerButtonProps {
   className?: string
   size?: 'default' | 'sm' | 'lg' | 'icon'
-  variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
+  variant?: 'default' | 'primary' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
 }
 
 export function ChatTriggerButton({

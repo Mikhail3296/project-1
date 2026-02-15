@@ -3,6 +3,7 @@ import BaseCollection from "./BaseCollection";
 
 export default class Taxonomy extends BaseCollection {
     __title = 'Таксономия';
+    /** Entity select options come from this enum (not from DB). DB table only needs column "entity". */
     entity = new BaseColumn({
         type: 'enum',
         title: 'Сущность',
@@ -10,6 +11,8 @@ export default class Taxonomy extends BaseCollection {
             values: [
                 'products',
                 'category',
+                'text',
+                'content',
                 'texts',
                 'base_moves',
                 'wallet_transactions',
@@ -20,6 +23,8 @@ export default class Taxonomy extends BaseCollection {
             labels: [
                 'Продукты',
                 'Категория',
+                'Тип (тексты)',
+                'Статус (контент)',
                 'Новости',
                 'Машины',
                 'Транзакции кошелька',

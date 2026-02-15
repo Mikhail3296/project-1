@@ -6,7 +6,7 @@ const SIDEBAR_WIDTH_KEY = "sidebar-width"
 const MIN_WIDTH = 200
 const MAX_WIDTH = 400
 
-export function useResizableSidebar() {
+export function useResizableSidebar(side: "left" | "right" = "left") {
   const [width, setWidth] = useState(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem(SIDEBAR_WIDTH_KEY)
@@ -31,13 +31,14 @@ export function useResizableSidebar() {
     if (!isResizing.current) return
 
     const deltaX = e.clientX - startX.current
-    const newWidth = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, startWidth.current + deltaX))
+    const delta = side === "right" ? -deltaX : deltaX
+    const newWidth = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, startWidth.current + delta))
     
     setWidth(newWidth)
     
     // Update CSS variable
     document.documentElement.style.setProperty("--sidebar-width", `${newWidth}px`)
-  }, [])
+  }, [side])
 
   const handleMouseUp = useCallback(() => {
     if (!isResizing.current) return

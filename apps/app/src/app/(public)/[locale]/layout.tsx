@@ -1,18 +1,12 @@
 import { notFound } from "next/navigation";
-import { DocumentDirection } from "@/components/DocumentDirection";
+import { DocumentDirection } from "@/packages/components/misc/document-direction";
+import { ChatLayoutWrapper } from "@/packages/components/blocks-app/chat";
 import { SiteLocaleProvider } from "@/contexts/LocaleContext";
 import { PublicContentProvider } from "@/contexts/PublicContentContext";
 import { getPageTranslations } from "@/lib/get-translations";
 import { LANGUAGES } from "@/settings";
 
 export const dynamic = "force-dynamic";
-
-/** Only allow known locales so /admin, /login etc. are not matched as [locale] */
-export const dynamicParams = false;
-
-export async function generateStaticParams() {
-  return LANGUAGES.map((l) => ({ locale: l.code }));
-}
 
 export default async function Layout({
   params,
@@ -35,7 +29,9 @@ export default async function Layout({
   return (
     <SiteLocaleProvider locale={locale}>
       <PublicContentProvider header={header} footer={footer}>
-        <DocumentDirection locale={locale}>{children}</DocumentDirection>
+        <ChatLayoutWrapper>
+          <DocumentDirection locale={locale}>{children}</DocumentDirection>
+        </ChatLayoutWrapper>
       </PublicContentProvider>
     </SiteLocaleProvider>
   );

@@ -45,9 +45,7 @@ export const systemSeed = {
         },
     ],
 
-    taxonomy: [
-
-    ],
+    taxonomy: [],
 
     settings: [
         // Scoring weights - веса для расчета скорингового балла

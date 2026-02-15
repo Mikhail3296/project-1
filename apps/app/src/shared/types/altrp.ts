@@ -425,6 +425,8 @@ export interface altrpTextDataIn {
     date: string
     author: string
     readTime: number
+    /** Locale code (e.g. en, ru). Null/absent = default language. */
+    locale?: string | null
 }
 
 /**

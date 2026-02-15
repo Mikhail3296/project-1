@@ -222,8 +222,13 @@ const onRequestGet = async (context: AuthenticatedRequestContext) => {
 
             switch (f.op) {
               case "eq":
-                whereParts.push(`${colExpr} = $${bindings.length + 1}`)
-                bindings.push(f.value)
+                if (state.collection === "taxonomy" && f.field === "entity") {
+                  whereParts.push(`LOWER(${colExpr}) = LOWER($${bindings.length + 1})`)
+                  bindings.push(f.value)
+                } else {
+                  whereParts.push(`${colExpr} = $${bindings.length + 1}`)
+                  bindings.push(f.value)
+                }
                 break
               case "neq":
                 whereParts.push(`${colExpr} != $${bindings.length + 1}`)

@@ -22,7 +22,7 @@ import {
   Tabs,
   TabsContent,
 } from "@/components/ui/tabs"
-import { useAdminState } from "@/packages/components/blocks-app/app-admin/AdminStateProvider"
+import { useAdminState } from "../../app-admin/AdminStateProvider"
 import { useDeviceType } from "@/hooks/use-device-type"
 import type {
   DataInEntry,

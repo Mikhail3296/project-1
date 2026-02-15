@@ -4,7 +4,7 @@ import * as React from "react"
 import type { RoleCollectionConfig } from "@/shared/types/role-schema-settings"
 import { formatCollectionToDisplayLabel } from "@/shared/utils/collection-display"
 import { RoleCollectionConfigSettingsItem } from "./RoleCollectionConfigSettingsItem"
-import { ColumnFilterMultiselect } from "@/components/application-blocks/data-table/ColumnFilterMultiselect"
+import { ColumnFilterMultiselect } from "@/components/blocks-app/admin/data-table/ColumnFilterMultiselect"
 import { useQuery } from "@/hooks/api/useQuery"
 import { Label } from "@/components/ui/label"
 

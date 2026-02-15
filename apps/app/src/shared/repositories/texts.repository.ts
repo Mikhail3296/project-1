@@ -1,4 +1,4 @@
-import { eq, sql } from 'drizzle-orm'
+import { and, eq, or, sql } from 'drizzle-orm'
 import BaseRepository from './BaseRepositroy'
 import { schema } from '../schema'
 import { NewText, Text } from '../schema/types'
@@ -45,6 +45,28 @@ export class TextsRepository extends BaseRepository<altrpText> {
 
   public async findPublishedByType(type: string): Promise<altrpText[]> {
     return this.findByType(type, 'PUBLISHED') as Promise<altrpText[]>
+  }
+
+  /** Blog list for APP: type ARTICLES, status_name ACTIVE, is_public = true. Optional locale filters by dataIn.locale (null/absent = default). */
+  public async findBlogArticles(locale?: string): Promise<altrpText[]> {
+    const baseCondition = withNotDeleted(
+      this.schema.deletedAt,
+      eq(this.schema.type, 'ARTICLES'),
+      eq(this.schema.statusName, 'ACTIVE'),
+      eq(this.schema.isPublic, true)
+    )
+    const localeNorm = locale?.toLowerCase().trim()
+    const condition = localeNorm
+      ? and(
+          baseCondition,
+          or(
+            sql`${this.schema.dataIn}::jsonb->>'locale' = ${localeNorm}`,
+            localeNorm === 'en' ? sql`${this.schema.dataIn}::jsonb->>'locale' IS NULL` : sql`1=0`
+          )
+        )
+      : baseCondition
+    const rows = await this.db.select().from(this.schema).where(condition).execute()
+    return rows as altrpText[]
   }
 
   public async updateStatus(uuid: string, statusName: string): Promise<altrpText> {

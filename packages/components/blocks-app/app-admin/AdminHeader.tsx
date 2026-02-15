@@ -19,7 +19,7 @@ import { useAdminCollection } from "@/packages/components/blocks-app/app-admin/A
 import { getCollection } from "@/shared/collections/getCollection"
 import { LANGUAGES, PROJECT_SETTINGS } from "@/settings"
 import { useNotifications } from "./NotificationsContext"
-import { ChatTriggerButton } from "@/components/chat"
+import { ChatTriggerButton } from "../chat"
 import {
   DropdownMenu,
   DropdownMenuContent,

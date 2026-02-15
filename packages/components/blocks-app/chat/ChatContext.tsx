@@ -29,3 +29,8 @@ export function useChat() {
   }
   return ctx
 }
+
+/** Returns chat context or undefined when outside ChatProvider (for optional usage e.g. in footer). */
+export function useChatOptional(): ChatContextValue | undefined {
+  return useContext(ChatContext)
+}

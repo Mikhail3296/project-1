@@ -438,10 +438,10 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
         const params = new URLSearchParams()
         params.set("c", name)
         params.set("p", "1")
-        
+        const basePath = pathname?.startsWith('/e') ? '/e' : '/admin'
         return {
           title: t.collection(name),
-          url: `/admin?${params.toString()}`,
+          url: `${basePath}?${params.toString()}`,
         }
       }),
     }))
@@ -478,10 +478,10 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
           const params = new URLSearchParams()
           params.set("c", name)
           params.set("p", "1")
-          
+          const basePath = pathname?.startsWith('/e') ? '/e' : '/admin'
           return {
             title: t.collection(name),
-            url: `/admin?${params.toString()}`,
+            url: `${basePath}?${params.toString()}`,
           }
         }),
       }))

@@ -70,16 +70,18 @@ function AdminStateProviderInner({
     }
     const paramCollection = params.get("c")
     const isAdminRoot = path === "/admin" || path === "/admin/"
+    const isEditorRoot = path === "/e" || path === "/e/"
     let collectionFromPath = ""
-    if (!paramCollection && path && path.startsWith("/admin/")) {
+    if (!paramCollection && path) {
       const pathParts = path.split("/").filter(Boolean)
-      if (pathParts.length >= 2 && pathParts[0] === "admin") {
-        const potentialCollection = pathParts[1]
-        const specialRoutes = ["settings", "sql-editor", "seed", "dashboard"]
-        const allCollections = Object.values(COLLECTION_GROUPS).flat()
-        if (!specialRoutes.includes(potentialCollection) && allCollections.includes(potentialCollection)) {
-          collectionFromPath = potentialCollection
-        }
+      const prefix = pathParts[0]
+      const potentialCollection = pathParts[1]
+      const specialAdminRoutes = ["settings", "sql-editor", "seed", "dashboard"]
+      const allCollections = Object.values(COLLECTION_GROUPS).flat()
+      if (prefix === "admin" && pathParts.length >= 2 && !specialAdminRoutes.includes(potentialCollection) && allCollections.includes(potentialCollection)) {
+        collectionFromPath = potentialCollection
+      } else if (prefix === "e" && pathParts.length >= 2 && allCollections.includes(potentialCollection)) {
+        collectionFromPath = potentialCollection
       }
     }
     const collection =
@@ -89,7 +91,9 @@ function AdminStateProviderInner({
           ? collectionFromPath
           : isAdminRoot
             ? DEFAULT_STATE.collection
-            : ""
+            : isEditorRoot
+              ? "deals"
+              : ""
     const page = Math.max(1, Number(params.get("p") || DEFAULT_STATE.page))
     const pageSize = Math.max(1, Number(params.get("ps") || DEFAULT_STATE.pageSize))
     const search = params.get("s") || DEFAULT_STATE.search
@@ -120,15 +124,23 @@ function AdminStateProviderInner({
   const pendingUrlPushRef = React.useRef<string | null>(null)
   const justSetSearchRef = React.useRef(false)
 
-  // Sync state from URL on mount (fixes SSR/hydration or late searchParams when opening /admin?c=contractors)
+  // Sync state from URL on mount; when on /e or /admin with no c, replace URL with default collection
   useEffect(() => {
     if (initialStateRef.current) return
     if (typeof window === "undefined") return
     const params = new URLSearchParams(window.location.search)
     const c = params.get("c")
-    if (c == null || c === state.collection) return
     const fromUrl = parseStateFromSearchParams(params, pathname)
-    _setState((prev) => (JSON.stringify(prev) !== JSON.stringify(fromUrl) ? fromUrl : prev))
+    const basePath = pathname?.replace(/\/$/, "") || ""
+    if (!c && fromUrl.collection && (basePath === "/e" || basePath === "/admin")) {
+      params.set("c", fromUrl.collection)
+      params.set("p", String(fromUrl.page))
+      params.set("ps", String(fromUrl.pageSize))
+      router.replace(`${basePath}?${params.toString()}`)
+    }
+    if (c != null && c !== state.collection) {
+      _setState((prev) => (JSON.stringify(prev) !== JSON.stringify(fromUrl) ? fromUrl : prev))
+    }
   }, [])
 
   // Update document title based on collection

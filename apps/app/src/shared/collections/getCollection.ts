@@ -24,10 +24,12 @@ const collections: Record<string, BaseCollection> = {
 
 export const getCollection = (collection: string, role: string = 'Administrator'): BaseCollection => {
     switch (role) {
-        case 'Administrator': 
+        case 'Administrator':
+            return collections[collection] || collections.base;
+        case 'Editor':
+        case 'editor':
             return collections[collection] || collections.base;
         default:
-        throw new Error('Wrong Role')
-
+            return collections[collection] || collections.base;
     }
 }

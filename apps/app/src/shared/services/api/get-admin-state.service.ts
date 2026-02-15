@@ -1,6 +1,6 @@
 import { COLLECTION_GROUPS } from "@/shared/collections"
 import { getCollection } from "@/shared/collections/getCollection"
-import { withAdminGuard, AuthenticatedRequestContext } from '@/shared/api-guard'
+import { withEditorGuard, AuthenticatedRequestContext } from '@/shared/api-guard'
 import { getPostgresClient, executeRawQuery, createDb } from '@/shared/repositories/utils'
 import { type SortingState, type ColumnSort } from "@tanstack/react-table"
 import { LanguageCode } from "@/lib/getInitialLocale"
@@ -463,4 +463,4 @@ const onRequestGet = async (context: AuthenticatedRequestContext) => {
     }
   }
 
-  export const getAdminState =  withAdminGuard(onRequestGet)
+  export const getAdminState = withEditorGuard(onRequestGet)

@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import {
@@ -16,76 +16,18 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Logo } from "@/components/misc/logo/logo";
 import { LanguageSwitcher } from "@/components/misc/language-switcher";
 import { ThemeToggle } from "@/components/misc/theme-toggle";
 import { Container } from "@/components/misc/layout/сontainer";
 import { usePublicContent } from "@/contexts/PublicContentContext";
 import { PROJECT_SETTINGS } from "@/settings";
 import { pageRoutes, pageGroups, socialLinks, slugFromRoute } from "@/packages/content/nav-config";
-import { ChatTriggerButton, useChatOptional } from "@/packages/components/blocks-app/chat";
 
 interface Footer00Props {
   className?: string;
-  showFloatingActions?: boolean;
-  showToTopButton?: boolean;
-  showChatButton?: boolean;
 }
 
-const footerFloatingBtnClass = "h-11 w-11 rounded-full shadow-lg border border-border";
-
-function FooterFloatingActions({
-  showToTopButton,
-  showChatButton,
-}: {
-  showToTopButton: boolean;
-  showChatButton: boolean;
-}) {
-  const [stickyVisible, setStickyVisible] = useState(false);
-  const hasChat = useChatOptional();
-  const chatVisible = showChatButton && hasChat && !hasChat.isOpen;
-
-  useEffect(() => {
-    const check = () => setStickyVisible(typeof window !== "undefined" && window.scrollY >= window.innerHeight);
-    check();
-    window.addEventListener("scroll", check, { passive: true });
-    return () => window.removeEventListener("scroll", check);
-  }, []);
-
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
-  return (
-    <>
-      {showToTopButton ? (
-        <div
-          className={
-            stickyVisible
-              ? "fixed bottom-6 left-6 z-9999 opacity-100 md:left-8"
-              : "fixed bottom-6 left-6 z-9999 pointer-events-none opacity-0 transition-opacity duration-300 md:left-8"
-          }
-          aria-hidden={!stickyVisible}
-        >
-          <Button
-            size="icon"
-            variant="secondary"
-            className={footerFloatingBtnClass}
-            onClick={scrollToTop}
-            aria-label="Scroll to top"
-          >
-            <ArrowUp className="h-4 w-4" />
-          </Button>
-        </div>
-      ) : null}
-      {chatVisible ? (
-        <div className="fixed bottom-6 right-6 z-9999 md:right-8">
-          <ChatTriggerButton variant="secondary" size="icon" className={footerFloatingBtnClass} />
-        </div>
-      ) : null}
-    </>
-  );
-}
-
-const Footer31 = ({ className, showFloatingActions = true, showToTopButton = true, showChatButton = true }: Footer00Props) => {
+const Footer00 = ({ className }: Footer00Props) => {
   const { header, footer } = usePublicContent();
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterError, setNewsletterError] = useState("");
@@ -105,8 +47,6 @@ const Footer31 = ({ className, showFloatingActions = true, showToTopButton = tru
   const newsletterOk = (footer?.newsletter_ok as string) ?? "OK";
   const newsletterErrorEmpty = (footer?.newsletter_error_empty as string) ?? "Enter your email";
   const newsletterErrorInvalid = (footer?.newsletter_error_invalid as string) ?? "Invalid email address";
-  const showToTopFromContent = (footer as Record<string, unknown>)?.show_to_top !== false;
-  const showChatFromContent = (footer as Record<string, unknown>)?.show_chat !== false;
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const handleNewsletterSubmit = (e: React.FormEvent) => {
@@ -224,7 +164,7 @@ const Footer31 = ({ className, showFloatingActions = true, showToTopButton = tru
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder={newsletterPlaceholder}
-                    className="mt-10 rounded-none border-0 bg-transparent p-0 uppercase shadow-none placeholder:text-foreground/20 focus-visible:ring-0 lg:text-base"
+                    className="mt-10 rounded-none border-0 bg-transparent dark:bg-transparent p-0 uppercase shadow-none placeholder:text-foreground/20 focus-visible:ring-0 lg:text-base"
                     aria-invalid={!!newsletterError}
                     aria-describedby={newsletterError ? "newsletter-error" : undefined}
                   />
@@ -283,17 +223,11 @@ const Footer31 = ({ className, showFloatingActions = true, showToTopButton = tru
           © {new Date().getFullYear()} {PROJECT_SETTINGS.name}, {allRightsReserved}
         </div>
       </Container>
-      {showFloatingActions ? (
-        <FooterFloatingActions
-          showToTopButton={showToTopButton && showToTopFromContent}
-          showChatButton={showChatButton && showChatFromContent}
-        />
-      ) : null}
     </section>
   );
 };
 
-export default Footer31;
+export default Footer00;
 
 const CenteredLogo = () => {
   const ContainerVariants = {

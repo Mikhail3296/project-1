@@ -2,8 +2,9 @@ import React from "react";
 import { Navbar00 } from "./packages/components/blocks-marketing/navbar/navbar-00";
 import { Hero00, type HeroContent } from "./packages/components/blocks-marketing/hero/hero-00";
 import FooterSection from "./packages/components/blocks-marketing/footer/footer-00";
-import FAQ01 from "./packages/components/blocks-marketing/faq/faq-01";
+import { About00 } from "./packages/components/blocks-marketing/about/about-00";
 import { Blog00 } from "./packages/components/blocks-marketing/blog/blog-00";
+import { ScrollToTopFloating, ChatFloating } from "./packages/components/blocks-marketing/footer/footer-floating-actions";
 
 export type PublicPageComponent = ((props?: Record<string, unknown>) => React.JSX.Element) | null | undefined;
 export type PubliPagesComponent = Record<string, PublicPageComponent>;
@@ -14,6 +15,8 @@ function SiteLayout({ children }: { children: React.ReactNode }) {
       <Navbar00 />
       <div className="flex-1">{children}</div>
       <FooterSection />
+      <ScrollToTopFloating />
+      <ChatFloating />
     </div>
   );
 }
@@ -35,7 +38,7 @@ export const PUBLIC_PAGES_COMPONENTS: PubliPagesComponent = {
   ),
   about: (props) => (
     <SiteLayout>
-      <FAQ01 />
+      <About00 />
     </SiteLayout>
   ),
   ads: (props) => (

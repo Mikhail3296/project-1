@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
 import { Geist_Mono } from "next/font/google";
+import { Unbounded } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { PROJECT_SETTINGS } from "@/settings";
@@ -25,8 +26,14 @@ const fontMono = Geist_Mono({
   preload: true,
   fallback: ["ui-monospace", "monospace"],
 });
+const fontHeading = Unbounded({
+  variable: "--font-heading",
+  subsets: ["latin", "cyrillic"],
+  preload: true,
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+});
 
-const fontClassNames = [fontSans.variable, fontSerif.variable, fontMono.variable].join(" ");
+const fontClassNames = [fontSans.variable, fontSerif.variable, fontMono.variable, fontHeading.variable].join(" ");
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://altrp.org'),

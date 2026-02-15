@@ -1,6 +1,5 @@
-import { Navbar00 } from "@/packages/components/blocks-marketing/navbar/navbar-00";
-import { Hero00 } from "@/packages/components/blocks-marketing/hero/hero-00";
-import FooterSection from "@/packages/components/blocks-marketing/footer/footer-00";
+import { PUBLIC_PAGES_COMPONENTS } from "@/app-public-components";
+import { ChatLayoutWrapper } from "@/packages/components/blocks-app/chat";
 import { DocumentDirection } from "@/packages/components/misc/document-direction";
 import { SiteLocaleProvider } from "@/contexts/LocaleContext";
 import { PublicContentProvider } from "@/contexts/PublicContentContext";
@@ -22,15 +21,11 @@ export default async function RootHomePage() {
   return (
     <SiteLocaleProvider locale={locale}>
       <PublicContentProvider header={header} footer={footer}>
-        <DocumentDirection locale={locale}>
-          <div className="flex min-h-screen flex-col">
-            <Navbar00 />
-            <main className="flex-1">
-              <Hero00 hero={pageTranslations?.hero} />
-            </main>
-            <FooterSection />
-          </div>
-        </DocumentDirection>
+        <ChatLayoutWrapper>
+          <DocumentDirection locale={locale}>
+            {PUBLIC_PAGES_COMPONENTS.home?.({ hero: pageTranslations?.hero }) ?? null}
+          </DocumentDirection>
+        </ChatLayoutWrapper>
       </PublicContentProvider>
     </SiteLocaleProvider>
   );

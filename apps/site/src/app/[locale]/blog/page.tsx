@@ -5,8 +5,11 @@ import { PROJECT_SETTINGS } from "@/settings";
 import { getContent } from "@/lib/get-content";
 import { notFound } from "next/navigation";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const translations = await getTranslations();
+type PageParams = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: PageParams): Promise<Metadata> {
+  const { locale } = await params;
+  const translations = await getTranslations(locale);
   const title = getTranslationValue(translations, "pages.blog.title") || "Blog";
   const description = getTranslationValue(translations, "pages.blog.description") || "";
 
@@ -16,14 +19,22 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function BlogPage() {
+export default async function BlogPage({ params }: PageParams) {
   if (!PUBLIC_PAGES_COMPONENTS.blog) {
     notFound();
   }
-  const translations = await getTranslations();
+  const { locale } = await params;
+  const translations = await getTranslations(locale);
   const title = getTranslationValue(translations, "pages.blog.title") || "Blog";
   const description = getTranslationValue(translations, "pages.blog.description") || "";
-  const blogPosts = await getContent("blog");
+  const blogPosts = await getContent("blog", locale);
 
-  return <PUBLIC_PAGES_COMPONENTS.blog title={title} description={description} blogPosts={blogPosts} />;
+  return (
+    <PUBLIC_PAGES_COMPONENTS.blog
+      title={title}
+      description={description}
+      blogPosts={blogPosts}
+      basePath={`/${locale}/blog`}
+    />
+  );
 }

@@ -21,9 +21,9 @@ import { Logo } from "@/components/misc/logo/logo"
 import { PROJECT_SETTINGS, LANGUAGES, RTL_LOCALES } from "@/settings"
 import { usePathname } from "next/navigation"
 
-import { NavMain } from "@/components/application-blocks/nav-main"
-import { NavUser } from "@/components/application-blocks/nav-user"
-import { TeamSwitcher } from "@/components/application-blocks/team-switcher"
+import { NavMain } from "@/components/blocks-app/admin/nav-main"
+import { NavUser } from "@/components/blocks-app/admin/nav-user"
+import { TeamSwitcher } from "@/components/blocks-app/admin/team-switcher"
 
 // Memoized versions to prevent re-renders
 const NavMainMemo = React.memo(NavMain)

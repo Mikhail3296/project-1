@@ -1,31 +1,102 @@
 import { type SVGProps, useId } from "react";
 
 import { cn } from "@/lib/utils";
-
+import { Container } from "@/components/misc/layout/сontainer";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
 
-interface About00Props {
-  className?: string;
+interface AboutHero {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  description?: string;
+  button1?: string;
+  button2?: string;
 }
 
-const About00 = ({ className }: About00Props) => {
+interface AboutMission {
+  quote?: string;
+  paragraph1?: string;
+  paragraph2?: string;
+}
+
+interface AboutValueItem {
+  icon?: string;
+  title?: string;
+  description?: string;
+}
+
+interface AboutValues {
+  title?: string;
+  items?: AboutValueItem[];
+}
+
+interface AboutTeamMember {
+  name?: string;
+  title?: string;
+  imageUrl?: string;
+}
+
+interface AboutTeam {
+  title?: string;
+  description?: string;
+  members?: AboutTeamMember[];
+}
+
+interface AboutLegal {
+  title?: string;
+  items?: unknown[];
+}
+
+export interface About00Props {
+  className?: string;
+  hero?: AboutHero;
+  mission?: AboutMission;
+  values?: AboutValues;
+  team?: AboutTeam;
+  legal?: AboutLegal;
+  statsTitle?: string;
+  imageAlts?: [string, string, string, string];
+}
+
+const STATS = ["10x", "1", "100%", "4"] as const;
+
+const DEFAULT_IMAGE_ALTS: [string, string, string, string] = [
+  "Charter team member working",
+  "Modern workspace setup",
+  "Team collaboration",
+  "Founding team collaboration",
+];
+
+const About00 = ({ className, hero, mission, values, team, statsTitle, imageAlts }: About00Props) => {
+  const alts = imageAlts ?? DEFAULT_IMAGE_ALTS;
+  const statItems = values?.items?.slice(0, 4) ?? [
+    { title: "Transparency", description: "" },
+    { title: "Partnership", description: "" },
+    { title: "Innovation", description: "" },
+    { title: "Responsibility", description: "" },
+  ];
+
   return (
     <section className={cn("py-32", className)}>
       {/* Hero Section */}
-      <section className="relative container max-w-5xl py-10 md:py-12 lg:py-15">
+      <section className="relative py-10 md:py-12 lg:py-15">
+        <Container className="max-w-5xl">
         <div className="">
           <h1 className="text-4xl font-semibold tracking-tight md:text-5xl lg:text-6xl">
-            A different
-            <br />
-            kind of bank.
+            {hero?.title ?? "Our mission is your success"}
+            {hero?.subtitle ? (
+              <>
+                <br />
+                {hero.subtitle}
+              </>
+            ) : null}
           </h1>
           <p className="mt-4 max-w-2xl text-2xl text-muted-foreground md:text-3xl">
-            We&apos;re on a mission to transform financial services by
-            harnessing vast amounts of untapped financial data.
+            {hero?.description ?? "We build transparent and ethical financial solutions for everyone."}
           </p>
         </div>
         {/* Background decoration */}
@@ -34,158 +105,146 @@ const About00 = ({ className }: About00Props) => {
             <PlusSigns className="h-full w-full text-foreground/[0.05]" />
           </div>
         </>
+        </Container>
       </section>
 
       {/* Stats Section */}
-      <section className="container max-w-5xl border-y py-5">
+      <section className="border-y py-5">
+        <Container className="max-w-5xl">
         <h2 className="font-mono text-sm font-semibold tracking-widest text-accent-foreground">
-          By the numbers
+          {statsTitle ?? "By the numbers"}
         </h2>
         <div className="mt-6 grid grid-cols-2 gap-8 md:grid-cols-4">
           <div>
             <h3 className="text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">
-              $150M
+              {STATS[0]}
             </h3>
-            <p className="mt-1 font-medium text-muted-foreground">Raised</p>
+            <p className="mt-1 font-medium text-muted-foreground">{statItems[0]?.title ?? "Transparency"}</p>
           </div>
           <div>
             <h3 className="text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">
-              20K
+              {STATS[1]}
             </h3>
-            <p className="mt-1 font-medium text-muted-foreground">Companies</p>
+            <p className="mt-1 font-medium text-muted-foreground">{statItems[1]?.title ?? "Partnership"}</p>
           </div>
           <div>
             <h3 className="text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">
-              1.3B
+              {STATS[2]}
             </h3>
             <p className="mt-1 font-medium text-muted-foreground">
-              Monthly transactions
+              {statItems[2]?.title ?? "Innovation"}
             </p>
           </div>
           <div>
             <h3 className="text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">
-              1.5K
+              {STATS[3]}
             </h3>
             <p className="mt-1 font-medium text-muted-foreground">
-              Connections per minute
+              {statItems[3]?.title ?? "Responsibility"}
             </p>
           </div>
         </div>
+        </Container>
       </section>
 
       {/* Mission Section */}
-      <section className="container max-w-5xl py-10 md:py-12 lg:py-15">
+      <section className="py-10 md:py-12 lg:py-15">
+        <Container className="max-w-5xl">
         <div className="max-w-2xl space-y-5 md:space-y-8 lg:space-y-10">
           <p className="text-lg">
-            Financial services have changed, are changing, and will continue to
-            change — for the better. Now is the time for finance to be
-            developer-first and API-driven. But in order to do this — it needs a
-            new foundation.
+            {mission?.quote ?? "Our mission is to make financial services accessible, transparent, and ethical for everyone."}
           </p>
 
           <h2 className="text-2xl font-medium tracking-tight md:text-3xl">
-            We were always told that banks can&apos;t be platforms.
+            {values?.title ?? "Our Principles"}
           </h2>
           <p className="text-lg">
-            Everyone tried fixing the problem by layering APIs on legacy
-            systems, creating abstractions and inefficiencies. We have spent
-            years building and scaling companies like Plaid, Stripe, and Affirm,
-            confronting these limitations firsthand. The current solutions
-            aren&apos;t good enough. We believe that banking infrastructure must
-            be reimagined as an API platform. But we had to start from ground
-            zero.
+            {mission?.paragraph1 ?? "We are a financial platform operating on principles of fairness and transparency. We offer solutions that serve people first."}
+          </p>
+          <p className="text-lg">
+            {mission?.paragraph2 ?? "We believe that finance should serve people, not the other way around. We build our work on principles of mutual benefit."}
           </p>
         </div>
+        </Container>
       </section>
 
       {/* Image Grid Section */}
-      <section className="my-5 pb-10 md:my-8 md:pb-12 lg:my-12 lg:pb-15">
-        <Carousel
-          opts={{
-            align: "start",
-          }}
-        >
-          <CarouselContent className="-ml-4">
-            <CarouselItem className="basis-[80%] lg:basis-1/3 xl:basis-[40%]">
-              <div className="relative h-[330px] lg:h-[440px] xl:h-[600px]">
-                <img
-                  src="https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg"
-                  alt="Charter team member working"
-                  className="object-cover"
-                />
-              </div>
-            </CarouselItem>
-            <CarouselItem className="basis-[80%] lg:basis-1/3 xl:basis-[40%]">
-              <div className="relative h-[330px] lg:h-[440px] xl:h-[600px]">
-                <img
-                  src="https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg"
-                  alt="Modern workspace setup"
-                  className="object-cover"
-                />
-              </div>
-            </CarouselItem>
-            <CarouselItem className="basis-[80%] lg:basis-1/3 xl:basis-[40%]">
-              <div className="relative h-[330px] lg:h-[440px] xl:h-[600px]">
-                <img
-                  src="https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg"
-                  alt="Team collaboration"
-                  className="object-cover"
-                />
-              </div>
-            </CarouselItem>
-          </CarouselContent>
-        </Carousel>
+      <section className="my-5 overflow-x-hidden pb-10 md:my-8 md:pb-12 lg:my-12 lg:pb-15">
+        <Container className="max-w-5xl">
+          <Carousel opts={{ align: "start" }}>
+            <CarouselContent>
+              <CarouselItem className="basis-full md:basis-1/2 lg:basis-1/3">
+                <div className="relative h-[330px] lg:h-[440px] xl:h-[600px]">
+                  <img
+                    src="/images/image.svg"
+                    alt={alts[0]}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </CarouselItem>
+              <CarouselItem className="basis-full md:basis-1/2 lg:basis-1/3">
+                <div className="relative h-[330px] lg:h-[440px] xl:h-[600px]">
+                  <img
+                    src="/images/image.svg"
+                    alt={alts[1]}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </CarouselItem>
+              <CarouselItem className="basis-full md:basis-1/2 lg:basis-1/3">
+                <div className="relative h-[330px] lg:h-[440px] xl:h-[600px]">
+                  <img
+                    src="/images/image.svg"
+                    alt={alts[2]}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </CarouselItem>
+            </CarouselContent>
+          </Carousel>
+        </Container>
       </section>
 
       {/* CoreAPI Section */}
-      <section className="container">
+      <section>
+        <Container>
         <div className="mr-0 ml-auto max-w-2xl space-y-5 md:space-y-8 lg:space-y-10">
           <p className="text-lg">
-            We started building CoreAPI in 2019 and launched in 2022. Every
-            endpoint has been designed from the ground up — with no technical
-            debt or legacy systems. We are purpose-built to power financial
-            innovation for the next hundred years.
+            {mission?.paragraph1 ?? "We are a financial platform operating on principles of fairness and transparency. We offer solutions that serve people first."}
           </p>
 
           <h2 className="text-2xl font-medium tracking-tight md:text-3xl">
-            We are a bit of a unique company — not your standard tech or fintech
-            company.
+            {values?.title ?? "Our Principles"}
           </h2>
 
           <p className="text-lg">
-            We are 100% founder and team-owned, profitable, and we keep our team
-            lean. Over time, this page will become more polished, but for now,
-            we&apos;re focused on delivering for developers.
+            {mission?.paragraph2 ?? "We believe that finance should serve people, not the other way around. We build our work on principles of mutual benefit."}
           </p>
         </div>
+        </Container>
       </section>
 
       {/* Founding Team Section */}
-      <section className="container py-10 md:py-12 lg:py-15">
+      <section className="py-10 md:py-12 lg:py-15">
+        <Container>
         <div className="grid gap-5 md:grid-cols-2 md:gap-10 lg:gap-16">
           <div className="order-2 md:order-1">
             <h2 className="text-4xl font-semibold tracking-tight md:text-4xl">
-              The founding team
+              {team?.title ?? "Key People"}
             </h2>
             <p className="mt-5 text-lg md:mt-6">
-              We started building CoreAPI in 2019 and launched in 2022. Every
-              endpoint has been designed from the ground up — with no technical
-              debt or legacy systems. We are purpose-built to power financial
-              innovation for the next hundred years. We are 100% founder and
-              team-owned, profitable, and we keep our team lean. Over time, this
-              page will become more polished, but for now, we&apos;re focused on
-              delivering for developers. If you&apos;re interested in building
-              the future of financial APIs, check out our open roles below.
+              {team?.description ?? "Our team consists of experienced professionals who share our values and strive to achieve common goals."}
             </p>
           </div>
           <img
-            src="https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg"
-            alt="Founding team collaboration"
+            src={team?.members?.[0]?.imageUrl ?? "/images/image.svg"}
+            alt={alts[3]}
             width={480}
             height={400}
             className="order-1 object-cover md:order-2"
           />
         </div>
+        </Container>
       </section>
     </section>
   );

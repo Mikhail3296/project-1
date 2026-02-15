@@ -10,10 +10,12 @@ import { TextsRepository } from "@/shared/repositories/texts.repository";
 import type { altrpTextDataIn } from "@/shared/types/altrp";
 
 function getBlogContentDir(): string {
-  // process.cwd() returns the directory where Next.js is running (apps/app)
-  // We need to go up to project root, then to packages/content/mdxs/blog
-  const projectRoot = process.cwd();
-  return path.resolve(projectRoot, "../../packages/content/mdxs/blog");
+  const cwd = process.cwd();
+  const fromRoot = path.resolve(cwd, "packages/content/mdxs/blog");
+  const fromApp = path.resolve(cwd, "../../packages/content/mdxs/blog");
+  const fsSync = require("fs") as { existsSync: (p: string) => boolean };
+  if (fsSync.existsSync(fromRoot)) return fromRoot;
+  return fromApp;
 }
 
 async function getBlogPosts(
@@ -107,7 +109,7 @@ function textToPost(text: {
   dataIn?: altrpTextDataIn | null;
   taid?: string | null;
 }): Post {
-  const dataIn = text.dataIn;
+  const dataIn = text.dataIn as (altrpTextDataIn & { media?: string }) | null | undefined;
   const slug = dataIn?.slug ?? text.taid ?? "";
   const excerpt =
     text.content != null
@@ -121,6 +123,7 @@ function textToPost(text: {
     author: dataIn?.author,
     excerpt,
     content: text.content ?? undefined,
+    media: dataIn?.media,
   };
 }
 
@@ -133,7 +136,7 @@ export async function getContent(
     case "blog": {
       try {
         const textsRepository = TextsRepository.getInstance();
-        const docs = await textsRepository.findBlogArticles();
+        const docs = await textsRepository.findBlogArticles(locale);
         if (docs.length > 0) {
           const withParsedDataIn = docs.map((text) => {
             let parsed: altrpTextDataIn | null = null;

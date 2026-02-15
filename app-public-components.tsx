@@ -2,7 +2,7 @@ import React from "react";
 import { Navbar00 } from "./packages/components/blocks-marketing/navbar/navbar-00";
 import { Hero00, type HeroContent } from "./packages/components/blocks-marketing/hero/hero-00";
 import FooterSection from "./packages/components/blocks-marketing/footer/footer-00";
-import { About00 } from "./packages/components/blocks-marketing/about/about-00";
+import { About00, type About00Props } from "./packages/components/blocks-marketing/about/about-00";
 import { Blog00 } from "./packages/components/blocks-marketing/blog/blog-00";
 import { ScrollToTopFloating, ChatFloating } from "./packages/components/blocks-marketing/footer/footer-floating-actions";
 
@@ -11,9 +11,9 @@ export type PubliPagesComponent = Record<string, PublicPageComponent>;
 
 function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col overflow-x-hidden">
       <Navbar00 />
-      <div className="flex-1">{children}</div>
+      <div className="flex-1 min-w-0">{children}</div>
       <FooterSection />
       <ScrollToTopFloating />
       <ChatFloating />
@@ -38,7 +38,7 @@ export const PUBLIC_PAGES_COMPONENTS: PubliPagesComponent = {
   ),
   about: (props) => (
     <SiteLayout>
-      <About00 />
+      <About00 {...(props as About00Props)} />
     </SiteLayout>
   ),
   ads: (props) => (
@@ -61,6 +61,7 @@ export const PUBLIC_PAGES_COMPONENTS: PubliPagesComponent = {
       <Blog00
         title={(props as { title?: string })?.title}
         blogPosts={(props as { blogPosts?: Array<{ slug: string; title: string; description?: string; date?: string; author?: string; media?: string }> })?.blogPosts}
+        basePath={(props as { basePath?: string })?.basePath}
       />
     </SiteLayout>
   ),

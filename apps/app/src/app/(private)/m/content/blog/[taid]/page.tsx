@@ -26,6 +26,7 @@ import {
 import { Loader2, Save, ArrowLeft, Plus } from 'lucide-react'
 import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import { slugify } from '@/lib/slugify'
+import { LANGUAGES } from '@/settings'
 import { altrpText, TaxonomyOption } from '@/shared/types/altrp'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { DateTimePicker } from '@/components/ui/date-time-picker'
@@ -54,6 +55,7 @@ export default function AdminBlogEditPage() {
     readTime: 0,
     date: new Date(),
     statusName: 'DRAFT' as 'DRAFT' | 'ON_APPROVAL' | 'PUBLISHED',
+    locale: 'en',
   })
 
   // Отслеживаем, был ли slug изменен вручную
@@ -150,6 +152,7 @@ export default function AdminBlogEditPage() {
           readTime: dataIn.readTime || 0,
           date: text.createdAt ? new Date(text.createdAt) : new Date(),
           statusName: (text.statusName as 'DRAFT' | 'ON_APPROVAL' | 'PUBLISHED') || 'DRAFT',
+          locale: dataIn.locale ?? 'en',
         })
         // Сбрасываем флаг при загрузке, чтобы slug обновлялся автоматически при изменении заголовка
         slugManuallyChanged.current = false
@@ -207,6 +210,7 @@ export default function AdminBlogEditPage() {
           author: formData.author.trim() || 'Altrp',
           readTime: formData.readTime || 0,
           date: formData.date.toISOString(),
+          locale: formData.locale || 'en',
         },
         isPublic: formData.statusName === 'PUBLISHED',
       }
@@ -381,6 +385,27 @@ export default function AdminBlogEditPage() {
                 />
                 <p className="text-xs text-muted-foreground">
                   Автоматически генерируется из заголовка (обновляется с задержкой 500мс)
+                </p>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="locale">Язык (locale)</Label>
+                <Select
+                  value={formData.locale}
+                  onValueChange={(value) => setFormData((prev) => ({ ...prev, locale: value }))}>
+                  <SelectTrigger id="locale">
+                    <SelectValue placeholder="Язык" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {LANGUAGES.map((lang) => (
+                      <SelectItem key={lang.code} value={lang.code}>
+                        {lang.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <p className="text-xs text-muted-foreground">
+                  Пост будет отображаться на странице /{formData.locale}/blog
                 </p>
               </div>
 

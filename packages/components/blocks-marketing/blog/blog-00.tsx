@@ -3,8 +3,7 @@
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/misc/layout/сontainer";
 
-const PLACEHOLDER_IMAGE =
-  "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg";
+const DEFAULT_IMAGE = "/images/image.svg";
 
 interface BlogPostCard {
   date: string;
@@ -20,7 +19,7 @@ const FALLBACK_POSTS: BlogPostCard[] = [
     date: "June 15, 2024",
     author: "Alex Johnson",
     title: "The Future of AI: How Machine Learning is Transforming Industries",
-    image: PLACEHOLDER_IMAGE,
+    image: DEFAULT_IMAGE,
     link: "#",
     description:
       "Explore how artificial intelligence and machine learning technologies are revolutionizing various industries.",
@@ -29,7 +28,7 @@ const FALLBACK_POSTS: BlogPostCard[] = [
     date: "June 12, 2024",
     author: "Maya Patel",
     title: "Principles of Minimalist Design: Less is More in Modern UX/UI",
-    image: PLACEHOLDER_IMAGE,
+    image: DEFAULT_IMAGE,
     link: "#",
     description: "Discover the principles of minimalist design and how they can help you create more intuitive interfaces.",
   },
@@ -50,7 +49,7 @@ function toCard(post: BlogPostInput, basePath = "/blog"): BlogPostCard {
     date: post.date ?? "",
     author: post.author ?? "",
     link: `${basePath}/${post.slug}`,
-    image: post.media ?? PLACEHOLDER_IMAGE,
+    image: post.media ?? DEFAULT_IMAGE,
     description: post.description ?? post.title,
   };
 }
@@ -59,11 +58,12 @@ interface Blog00Props {
   className?: string;
   title?: string;
   blogPosts?: BlogPostInput[];
+  basePath?: string;
 }
 
-const Blog00 = ({ className, title = "Latest Tech Blog", blogPosts }: Blog00Props) => {
+const Blog00 = ({ className, title = "Latest Tech Blog", blogPosts, basePath = "/blog" }: Blog00Props) => {
   const cards: BlogPostCard[] =
-    blogPosts?.length ? blogPosts.map((p) => toCard(p)) : FALLBACK_POSTS;
+    blogPosts?.length ? blogPosts.map((p) => toCard(p, basePath)) : FALLBACK_POSTS;
   const first = cards[0];
   const rest = cards.slice(1);
 

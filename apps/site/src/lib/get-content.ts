@@ -8,10 +8,12 @@ import { frontmatterSchema } from "@/packages/lib/validators/content.schema";
 import type { Post } from "@/packages/types/post";
 
 function getBlogContentDir(): string {
-  // process.cwd() returns the directory where Next.js is running (apps/site)
-  // We need to go up to project root, then to packages/content/mdxs/blog
-  const projectRoot = process.cwd(); // apps/site
-  return path.resolve(projectRoot, "../../packages/content/mdxs/blog");
+  const cwd = process.cwd();
+  const fromRoot = path.resolve(cwd, "packages/content/mdxs/blog");
+  const fromApp = path.resolve(cwd, "../../packages/content/mdxs/blog");
+  const fsSync = require("fs") as { existsSync: (p: string) => boolean };
+  if (fsSync.existsSync(fromRoot)) return fromRoot;
+  return fromApp;
 }
 
 async function getBlogPosts(
@@ -115,7 +117,9 @@ export async function getContent(
     case "blog": {
       if (ALTRP_API_BASE) {
         try {
-          const res = await fetch(`${ALTRP_API_BASE}/api/altrp/v1/public/content/blog`, {
+          const url = new URL(`${ALTRP_API_BASE}/api/altrp/v1/public/content/blog`);
+          url.searchParams.set("locale", locale);
+          const res = await fetch(url.toString(), {
             next: { revalidate: 60 },
           });
           if (!res.ok) throw new Error(String(res.status));
@@ -129,7 +133,7 @@ export async function getContent(
           };
           if (docs?.length) {
             const posts: Post[] = docs.map((text) => {
-              const d = text.dataIn;
+              const d = text.dataIn as { slug?: string; date?: string; author?: string; media?: string } | undefined;
               const slug = d?.slug ?? text.taid ?? "";
               const excerpt =
                 text.content != null
@@ -144,6 +148,7 @@ export async function getContent(
                 author: d?.author,
                 excerpt,
                 content: text.content ?? undefined,
+                media: d?.media ?? "/images/image.svg",
               };
             });
             posts.sort((a, b) => {

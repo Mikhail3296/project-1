@@ -86,6 +86,7 @@ export default {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui"],
         serif: ["var(--font-serif)", "ui-serif"],
         mono: ["var(--font-mono)", "ui-monospace"],
+        heading: ["var(--font-heading)", "ui-sans-serif", "system-ui"],
         "playfair-display": ["var(--font-playfair-display)", "serif"],
         roboto: ["var(--font-roboto)", "sans-serif"],
       },

@@ -4,7 +4,7 @@ import * as React from 'react'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
-import { InstallmentApplicationForm } from '@/components/cabinet/forms/InstallmentApplicationForm'
+import { InstallmentApplicationForm } from '@/components/blocks-app/cabinet/forms/InstallmentApplicationForm'
 import type { altrpHuman } from '@/shared/types/altrp'
 
 type DealDetailResponse = {

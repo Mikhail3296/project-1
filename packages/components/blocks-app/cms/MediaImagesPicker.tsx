@@ -87,7 +87,12 @@ export function MediaImagesPicker({
         if (!response.ok) throw new Error("Upload failed");
         const result = (await response.json()) as { success?: boolean; data?: { url?: string; fileName?: string; uuid?: string } };
         if (result.success && result.data) {
-          const newUrl = result.data.url || (result.data.fileName ? `/media/${result.data.fileName}` : result.data.uuid);
+          const newUrl =
+            result.data.url ??
+            (result.data.fileName ? `/media/${result.data.fileName}` : result.data.uuid ?? "");
+          if (!newUrl) {
+            throw new Error("Upload succeeded, but media URL is missing");
+          }
           onChange([...urls, newUrl]);
           await loadMediaList(searchQuery);
         }

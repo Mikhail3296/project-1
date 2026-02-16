@@ -158,7 +158,7 @@ type DataTableFormDialogProps = {
   getI18nJsonFieldsForCollection: (collection: string) => string[]
   formData: Record<string, any>
   setFormData: React.Dispatch<React.SetStateAction<Record<string, any>>>
-  handleFieldChange: (fieldName: string, value: string | boolean | Date | number | null) => void
+  handleFieldChange: (fieldName: string, value: string | boolean | Date | number | string[] | null) => void
   createOpen: boolean
   setCreateOpen: React.Dispatch<React.SetStateAction<boolean>>
   createError: string | null
@@ -206,7 +206,7 @@ type DataTableFormDialogProps = {
   setEditTitleInputs: React.Dispatch<React.SetStateAction<Record<string, string>>>
   editValueInputs: Record<string, string>
   setEditValueInputs: React.Dispatch<React.SetStateAction<Record<string, string>>>
-  handleEditFieldChange: (fieldName: string, value: string | boolean | Date | number | null) => void
+  handleEditFieldChange: (fieldName: string, value: string | boolean | Date | number | string[] | null) => void
   handleEditSubmit: (e: React.FormEvent) => Promise<void>
   jsonFieldLanguage: Record<string, LanguageCode>
   setJsonFieldLanguage: React.Dispatch<React.SetStateAction<Record<string, LanguageCode>>>

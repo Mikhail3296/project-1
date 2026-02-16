@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { useParams, useRouter } from "next/navigation"
-import { DeveloperHeader } from "@/components/developer/DeveloperHeader"
-import { CampaignWizard, type CampaignData } from "@/components/developer/CampaignWizard"
+import { DeveloperHeader } from "@/components/blocks-app/developer/DeveloperHeader"
+import { CampaignWizard, type CampaignData } from "@/components/blocks-app/developer/CampaignWizard"
 
 export default function NewCampaignPage() {
   const params = useParams()

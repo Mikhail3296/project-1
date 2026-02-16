@@ -128,9 +128,17 @@ function textToPost(
   },
   locale: string = PROJECT_SETTINGS.defaultLanguage
 ): Post {
-  const dataIn = text.dataIn as (altrpTextDataIn & { media?: string; images?: string[]; slug?: string | Record<string, string> }) | null | undefined;
-  const slugRaw = dataIn?.slug ?? text.taid ?? "";
-  const slug = typeof slugRaw === "object" ? (slugRaw[locale] ?? slugRaw.en ?? slugRaw.ru ?? Object.values(slugRaw)[0] ?? "") : String(slugRaw ?? "");
+  type TextDataIn = Omit<altrpTextDataIn, "slug"> & {
+    media?: string;
+    images?: string[];
+    slug?: string | Record<string, string>;
+  };
+  const dataIn = text.dataIn as TextDataIn | null | undefined;
+  const slugRaw: string | Record<string, string> = dataIn?.slug ?? text.taid ?? "";
+  const slug =
+    typeof slugRaw === "object"
+      ? slugRaw[locale] ?? slugRaw.en ?? slugRaw.ru ?? Object.values(slugRaw)[0] ?? ""
+      : String(slugRaw ?? "");
   const title = extractI18nValue(text.title, locale);
   const content = extractI18nValue(text.content, locale);
   const excerpt =

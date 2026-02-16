@@ -10,9 +10,9 @@ import { Badge } from '@/components/ui/badge'
 import { Loader2, ArrowLeft, Send, Image as ImageIcon, X, Lock } from 'lucide-react'
 import type { altrpSupportChat, altrpSupportMessage } from '@/shared/types/altrp-support'
 import { Input } from '@/components/ui/input'
-import { useConsumerHeader } from '@/components/cabinet/ConsumerHeaderContext'
+import { useConsumerHeader } from '@/components/blocks-app/cabinet/ConsumerHeaderContext'
 import { useRoomSocket } from '@/hooks/use-user-socket'
-import { SupportMessage } from '@/components/support/SupportMessage'
+import { SupportMessage } from '@/components/blocks-app/support/SupportMessage'
 import Link from 'next/link'
 
 interface ChatDetail {

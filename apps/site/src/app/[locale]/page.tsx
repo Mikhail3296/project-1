@@ -4,7 +4,6 @@ import { getTranslations, getTranslationValue, getPageTranslations } from "@/lib
 import { PROJECT_SETTINGS } from "@/settings";
 import { notFound } from "next/navigation";
 
-export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

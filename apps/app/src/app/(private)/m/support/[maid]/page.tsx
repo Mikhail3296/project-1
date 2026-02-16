@@ -13,7 +13,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { AdminHeader } from '@/packages/components/blocks-app/app-admin/AdminHeader'
 import { useRoomSocket } from '@/hooks/use-user-socket'
-import { SupportMessage } from '@/components/support/SupportMessage'
+import { SupportMessage } from '@/components/blocks-app/support/SupportMessage'
 import {
   Select,
   SelectContent,

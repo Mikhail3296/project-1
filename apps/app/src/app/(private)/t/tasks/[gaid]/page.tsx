@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import { Loader2 } from "lucide-react"
 import Image from "next/image"
-import { ReportForm } from "@/components/tester/ReportForm"
+import { ReportForm } from "@/components/blocks-app/tester/ReportForm"
 
 interface CampaignData {
   campaign: any

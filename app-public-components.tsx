@@ -6,7 +6,7 @@ import { About00, type About00Props } from "./packages/components/blocks-marketi
 import { Blog00 } from "./packages/components/blocks-marketing/blog/blog-00";
 import { ScrollToTopFloating, ChatFloating } from "./packages/components/blocks-marketing/footer/footer-floating-actions";
 
-export type PublicPageComponent = ((props?: Record<string, unknown>) => React.JSX.Element) | null | undefined;
+export type PublicPageComponent = (props?: Record<string, unknown>) => React.JSX.Element;
 export type PubliPagesComponent = Record<string, PublicPageComponent>;
 
 function SiteLayout({ children }: { children: React.ReactNode }) {

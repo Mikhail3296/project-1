@@ -1,4 +1,4 @@
-import UserWalletPageComponent from '@/components/wallets/UserWalletPage'
+import UserWalletPageComponent from '@/components/blocks-app/wallets/UserWalletPage'
 import { WalletRepository } from '@/shared/repositories/wallet.repository'
 import { notFound } from 'next/navigation'
 import { altrpWallet, WalletType } from '@/shared/types/altrp-finance'

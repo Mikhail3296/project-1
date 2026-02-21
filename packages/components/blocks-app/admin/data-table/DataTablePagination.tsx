@@ -49,7 +49,7 @@ export function DataTablePagination({
       </div>
       <div className="flex w-full items-center gap-8 lg:w-fit">
         <div className="hidden items-center gap-2 lg:flex">
-          <Label htmlFor="rows-per-page" className="text-sm font-medium">
+          <Label htmlFor="rows-per-page" className="text-sm font-medium text-start">
             {rowsPerPageLabel}
           </Label>
           <Select
@@ -78,7 +78,7 @@ export function DataTablePagination({
         <div className="flex w-fit items-center justify-center text-sm font-medium">
           {pageText}
         </div>
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <div className="ms-auto flex items-center gap-2 lg:ms-0">
           <Button
             variant="outline"
             className="hidden h-8 w-8 p-0 lg:flex"
@@ -86,7 +86,7 @@ export function DataTablePagination({
             disabled={currentPage === 1}
           >
             <span className="sr-only">Go to first page</span>
-            <IconChevronsLeft />
+            <IconChevronsLeft className="rtl:rotate-180" />
           </Button>
           <Button
             variant="outline"
@@ -106,7 +106,7 @@ export function DataTablePagination({
             disabled={currentPage >= totalPages}
           >
             <span className="sr-only">Go to next page</span>
-            <IconChevronRight />
+            <IconChevronRight className="rtl:rotate-180" />
           </Button>
           <Button
             variant="outline"
@@ -116,7 +116,7 @@ export function DataTablePagination({
             disabled={currentPage >= totalPages}
           >
             <span className="sr-only">Go to last page</span>
-            <IconChevronsRight />
+            <IconChevronsRight className="rtl:rotate-180" />
           </Button>
         </div>
       </div>

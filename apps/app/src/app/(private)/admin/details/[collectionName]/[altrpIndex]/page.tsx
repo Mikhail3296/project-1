@@ -45,7 +45,7 @@ export default async function AdminDetailsCollectionPage({ params }: { params: P
     })
     return (
         <div className="flex h-screen w-full overflow-hidden">
-            <SidebarProvider>
+            <SidebarProvider resizable>
                 <AppSidebar />
                 <SidebarInset className="flex flex-col flex-1 overflow-hidden">
                     <AdminHeader

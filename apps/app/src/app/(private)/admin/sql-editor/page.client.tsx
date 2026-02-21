@@ -147,7 +147,7 @@ export default function SqlEditorPageClient() {
 
   return (
     <div className="flex h-screen w-full overflow-hidden">
-      <SidebarProvider>
+      <SidebarProvider resizable>
         <AppSidebar />
         <SidebarInset className="flex flex-col flex-1 overflow-hidden">
           <AdminHeader title={t("title", "SQL Editor")} />

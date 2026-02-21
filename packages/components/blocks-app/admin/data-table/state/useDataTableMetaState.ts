@@ -167,8 +167,18 @@ export function useDataTableMetaState(collection: string) {
             const translationsModule = await import(`@/packages/content/locales/${locale}.json`)
             setTranslations(translationsModule.default || translationsModule)
           } catch {
-            const translationsModule = await import("@/packages/content/locales/en.json")
-            setTranslations(translationsModule.default || translationsModule)
+            if (locale === "ar") {
+              try {
+                const arModule = await import("@/packages/content/locales/ar.json")
+                setTranslations(arModule.default || arModule)
+              } catch {
+                const translationsModule = await import("@/packages/content/locales/en.json")
+                setTranslations(translationsModule.default || translationsModule)
+              }
+            } else {
+              const translationsModule = await import("@/packages/content/locales/en.json")
+              setTranslations(translationsModule.default || translationsModule)
+            }
           }
         } catch (fallbackError) {
           console.error("Fallback import also failed:", fallbackError)

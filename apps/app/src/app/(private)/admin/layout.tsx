@@ -27,6 +27,14 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("sidebar-locale-changed", handler)
   }, [])
 
+  React.useEffect(() => {
+    if (typeof document === "undefined") return
+    document.documentElement.dir = dir
+    return () => {
+      document.documentElement.dir = "ltr"
+    }
+  }, [dir])
+
   return (
     <div className="min-h-screen bg-background" dir={dir}>
       <AdminStateProvider>

@@ -164,24 +164,14 @@ export function useDataTableFetchCallbacks({
             fieldTitle = taxonomyFields[fieldKey]
           }
 
-          const dataTableFieldTitle = (translations as any)?.fields?.[collection]?.[col.name] as string | undefined
+          const dataTableFieldTitle = (translations as any)?.dataTable?.fields?.[collection]?.[col.name] as string | undefined
           if (dataTableFieldTitle) {
             fieldTitle = dataTableFieldTitle
           }
 
           if (!fieldTitle && collection === "roles" && col.name === "xaid") {
-            const loc = locale as string
-            if (loc === "ru") {
-              fieldTitle = "Проекты"
-            } else if (loc === "rs") {
-              fieldTitle = "Projekti"
-            } else {
-              fieldTitle = "Expanse"
-            }
-            console.warn(
-              "[DataTable] Using hardcoded fallback for roles.xaid, translations available:",
-              !!translations?.fields?.roles
-            )
+            fieldTitle =
+              (translations as any)?.dataTable?.fields?.roles?.xaid ?? "Expanse"
           }
 
           const defaultTitle = col.name.charAt(0).toUpperCase() + col.name.slice(1).replace(/_/g, " ")
@@ -261,7 +251,7 @@ export function useDataTableFetchCallbacks({
           // Only add virtual fields that start with data_in. and are not already in schema
           if (options.virtual && fieldName.startsWith('data_in.') && !dbColumnNames.has(fieldName)) {
             const fieldTitle = options.title || fieldName.replace('data_in.', '').replace(/([A-Z])/g, ' $1').trim()
-            const dataTableFieldTitle = (translations as any)?.fields?.[collection]?.[fieldName] as string | undefined
+            const dataTableFieldTitle = (translations as any)?.dataTable?.fields?.[collection]?.[fieldName] as string | undefined
             
             extendedColumns.push({
               name: fieldName,
@@ -342,7 +332,7 @@ export function useDataTableFetchCallbacks({
                   }
 
                   if (titleValue && typeof titleValue === "object") {
-                    label = titleValue[locale] || titleValue.en || titleValue.ru || titleValue.rs || "-"
+                    label = titleValue[locale] || titleValue.en || titleValue.ru || titleValue.rs || titleValue.ar || "-"
                   } else {
                     label = String(titleValue || "-")
                   }

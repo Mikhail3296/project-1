@@ -115,7 +115,7 @@ export default function ContractorDetailPage() {
   if (loading) {
     return (
       <div className="flex h-screen w-full overflow-hidden">
-        <SidebarProvider>
+        <SidebarProvider resizable>
           <AppSidebar />
           <SidebarInset className="flex flex-col flex-1 overflow-hidden">
             <AdminHeader 
@@ -142,7 +142,7 @@ export default function ContractorDetailPage() {
   if (error || !contractor) {
     return (
       <div className="flex h-screen w-full overflow-hidden">
-        <SidebarProvider>
+        <SidebarProvider resizable>
           <AppSidebar />
           <SidebarInset className="flex flex-col flex-1 overflow-hidden">
             <AdminHeader 
@@ -199,7 +199,7 @@ export default function ContractorDetailPage() {
 
   return (
     <div className="flex h-screen w-full overflow-hidden">
-      <SidebarProvider>
+      <SidebarProvider resizable>
         <AppSidebar />
         <SidebarInset className="flex flex-col flex-1 overflow-hidden">
           <AdminHeader

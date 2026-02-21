@@ -33,7 +33,22 @@ import {
 } from "@/packages/components/ui/revola"
 import { DateTimePicker } from "@/packages/components/ui/date-time-picker"
 import { PhoneInput } from "@/packages/components/ui/phone-input"
-import { LANGUAGES } from "@/settings"
+import { LANGUAGES, RTL_LOCALES } from "@/settings"
+
+const FALLBACK_AR_USERS: Record<string, string> = {
+  human_aid: "الشخص",
+  email: "البريد الإلكتروني",
+  password_hash: "كلمة المرور",
+  is_active: "نشط",
+  last_login_at: "آخر تسجيل دخول",
+  email_verified_at: "تم التحقق من البريد",
+  reset_password_token: "رمز إعادة تعيين كلمة المرور",
+  reset_password_expiration: "انتهاء صلاحية الرمز",
+  login_attempts: "محاولات تسجيل الدخول",
+  lock_until: "مقفل حتى",
+  created_at: "تم الإنشاء",
+  updated_at: "تم التحديث",
+}
 import { ComboboxSelect } from "./ComboboxSelect"
 import { RelationSelect } from "./RelationSelect"
 import { formatDateTimeForLocale } from "./functions/formatDateTimeForLocale"
@@ -108,14 +123,14 @@ function MediaCreateUpload({
 
   return (
     <div className="flex flex-col gap-3">
-      <Label className="text-sm font-medium">
+      <Label className="text-sm font-medium text-start">
         {(translations as any)?.dataTable?.fields?.media?.file_name ?? "File"}
-        {!done && <span className="text-destructive ml-1">*</span>}
+        {!done && <span className="text-destructive ms-1">*</span>}
       </Label>
       {done ? (
         <div className="flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-2 text-sm">
           <CheckCircle2 className="h-5 w-5 shrink-0 text-green-600" />
-          <span>{fileName ?? (translations?.form?.uploadSuccess ?? "File uploaded. Click Submit to add.")}</span>
+          <span>{fileName ?? ((translations as any)?.dataTable?.form?.uploadSuccess ?? "File uploaded. Click Submit to add.")}</span>
         </div>
       ) : (
         <>
@@ -134,8 +149,8 @@ function MediaCreateUpload({
             disabled={uploading}
             onClick={() => fileInputRef.current?.click()}
           >
-            <Upload className="mr-2 h-4 w-4" />
-            {uploading ? (translations?.form?.uploading ?? "Uploading...") : (translations?.form?.uploadImage ?? "Choose file")}
+            <Upload className="me-2 h-4 w-4" />
+            {uploading ? ((translations as any)?.dataTable?.form?.uploading ?? "Uploading...") : ((translations as any)?.dataTable?.form?.uploadImage ?? "Choose file")}
           </Button>
         </>
       )}
@@ -372,15 +387,31 @@ export function DataTableFormDialog({
         title = role.title
       }
       if (typeof title === 'object' && title !== null) {
-        return title[locale] || title.en || title.ru || title.rs || role.name || 'Роль'
+        return title[locale] || title.en || title.ru || title.rs || role.name || (t?.fields?.roles?.title ?? 'Role')
       } else {
-        return String(title) || role.name || 'Роль'
+        return String(title) || role.name || (t?.fields?.roles?.title ?? 'Role')
       }
     }
-    return role.name || 'Роль'
-  }, [locale])
+    return role.name || (t?.fields?.roles?.title ?? 'Role')
+  }, [locale, t])
   
   const selectedRoles = roles.filter((role) => (editData.roleUuids || []).includes(role.uuid))
+
+  const getFieldLabel = React.useCallback(
+    (field: ColumnSchemaExtended, fieldName?: string) => {
+      const name = fieldName ?? field.name
+      const tLabel = (translations as any)?.dataTable?.fields?.[state.collection]?.[name]
+      if (tLabel) return tLabel
+      if (RTL_LOCALES.includes(locale) && state.collection === "users" && FALLBACK_AR_USERS[name])
+        return FALLBACK_AR_USERS[name]
+      const title = field.title
+      if (typeof title === "string") return title
+      if (title && typeof title === "object")
+        return (title as Record<string, string>)?.[locale] || (title as Record<string, string>)?.en || name
+      return name
+    },
+    [translations, state.collection, locale]
+  )
 
   return (
     <>
@@ -412,7 +443,7 @@ export function DataTableFormDialog({
         direction="right"
         handleOnly
       >
-        <ResponsiveDialogContent className="h-[calc(100svh-16px)] w-[560px] max-w-[95vw] overflow-hidden p-0 text-foreground">
+        <ResponsiveDialogContent className="h-[calc(100svh-16px)] w-[560px] max-w-[95vw] overflow-hidden p-0 text-foreground" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
           <div className="flex h-full flex-col text-foreground">
             <div className="border-b px-6 py-4">
               <ResponsiveDialogHeader>
@@ -422,17 +453,17 @@ export function DataTableFormDialog({
                 </ResponsiveDialogDescription>
               </ResponsiveDialogHeader>
             </div>
-            <form onSubmit={handleCreateSubmit} className="flex min-h-0 flex-1 flex-col text-foreground">
-              <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4 text-foreground">
+            <form onSubmit={handleCreateSubmit} className="flex min-h-0 flex-1 flex-col text-foreground" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
+              <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4 text-foreground" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
                 <Tabs value={createFormTab} onValueChange={(v) => setCreateFormTab(v as any)} className="w-full">
                   <TabsList className="mb-4">
-                    <TabsTrigger value="main">{t.tabs?.main || "Main"}</TabsTrigger>
-                    {state.collection === "roles" && <TabsTrigger value="info">{t.tabs?.info || "Info"}</TabsTrigger>}
-                    {state.collection === "texts" && <TabsTrigger value="seo">{t.tabs?.seo || "SEO"}</TabsTrigger>}
-                    <TabsTrigger value="details">{t.tabs?.details || "Details"}</TabsTrigger>
+                    <TabsTrigger value="main">{t.tabs?.main ?? "Main"}</TabsTrigger>
+                    {state.collection === "roles" && <TabsTrigger value="info">{t.tabs?.info ?? "Info"}</TabsTrigger>}
+                    {state.collection === "texts" && <TabsTrigger value="seo">{t.tabs?.seo ?? "SEO"}</TabsTrigger>}
+                    <TabsTrigger value="details">{t.tabs?.details ?? "Details"}</TabsTrigger>
                   </TabsList>
                   <TabsContent value="main" className="mt-0">
-                    <div className="grid gap-4">
+                    <div className="grid gap-4" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
                       {state.collection === "media" ? (
                         <MediaCreateUpload
                           formData={formData}
@@ -458,48 +489,48 @@ export function DataTableFormDialog({
                         if (state.collection === "texts" && ["data_in.seo_title", "data_in.seo_description", "data_in.seo_keywords", "data_in.slug"].includes(f.name)) return false
                         return true
                       }).map((field) => (
-                        <div key={field.name} className="flex flex-col gap-2">
+                        <div key={field.name} className="flex flex-col gap-2 text-start">
                           {field.fieldType === "boolean" ? (
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 rtl:flex-row-reverse">
                               <Checkbox
                                 id={`field-${field.name}`}
                                 checked={formData[field.name] === true}
                                 onCheckedChange={(checked) => handleFieldChange(field.name, checked === true)}
                               />
-                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium cursor-pointer">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start cursor-pointer">
+                                {getFieldLabel(field)}
                               </Label>
                             </div>
                           ) : field.fieldType === "date" || field.fieldType === "time" || field.fieldType === "datetime" ? (
                             <>
-                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <DateTimePicker
                                 mode={field.fieldType}
                                 value={formData[field.name] || null}
                                 onChange={(date) => handleFieldChange(field.name, date)}
-                                placeholder={t.form?.select?.replace("{field}", field.title || field.name) || `Select ${field.title || field.name}`}
+                                placeholder={(t.form?.select ?? "Select {field}").replace("{field}", getFieldLabel(field))}
                               />
                             </>
                           ) : field.fieldType === "phone" ? (
                             <>
-                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <PhoneInput
                                 value={formData[field.name] || ""}
                                 onChange={(value) => handleFieldChange(field.name, value || "")}
-                                placeholder={t.form?.enter?.replace("{field}", field.title || field.name) || `Enter ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                               />
                             </>
                           ) : field.fieldType === "password" ? (
                             <>
-                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <Input
                                 id={`field-${field.name}`}
@@ -507,12 +538,12 @@ export function DataTableFormDialog({
                                 required={!field.nullable}
                                 value={formData[field.name] || ""}
                                 onChange={(e) => handleFieldChange(field.name, e.target.value)}
-                                placeholder={t.form?.enter?.replace("{field}", field.title || field.name) || `Enter ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                                 minLength={8}
                               />
-                              <Label htmlFor={`field-${field.name}-confirm`} className="text-sm font-medium">
-                                {t.form?.confirm?.replace("{field}", field.title || field.name) || `Confirm ${field.title || field.name}`}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`field-${field.name}-confirm`} className="text-sm font-medium text-start">
+                                {(t.form?.confirm ?? "Confirm {field}").replace("{field}", getFieldLabel(field))}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <Input
                                 id={`field-${field.name}-confirm`}
@@ -520,7 +551,7 @@ export function DataTableFormDialog({
                                 required={!field.nullable}
                                 value={formData[`${field.name}_confirm`] || ""}
                                 onChange={(e) => handleFieldChange(`${field.name}_confirm`, e.target.value)}
-                                placeholder={t.form?.confirm?.replace("{field}", field.title || field.name) || `Confirm ${field.title || field.name}`}
+                                placeholder={(t.form?.confirm ?? "Confirm {field}").replace("{field}", getFieldLabel(field))}
                                 minLength={8}
                               />
                               {formData[field.name] && formData[`${field.name}_confirm`] && formData[field.name] !== formData[`${field.name}_confirm`] && (
@@ -529,22 +560,22 @@ export function DataTableFormDialog({
                             </>
                           ) : (field.fieldType === "images" || field.name === "data_in.images") ? (
                             <>
-                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <MediaImagesPicker
                                 value={Array.isArray(formData[field.name]) ? formData[field.name] : formData[field.name] ? [formData[field.name]] : []}
                                 onChange={(urls) => handleFieldChange(field.name, urls)}
-                                placeholder={t.form?.enter?.replace("{field}", field.title || field.name) || `Select ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                               />
                             </>
                           ) : (field.fieldType === "json" || field.fieldType === "tiptap") && getI18nJsonFieldsForCollection(state.collection).includes(field.name) ? (
                             <>
                               <div className="flex items-center justify-between">
-                                <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
-                                  {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                  {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                                <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start">
+                                  {getFieldLabel(field)}
+                                  {!field.nullable && <span className="text-destructive ms-1">*</span>}
                                 </Label>
                                 <Tabs
                                   value={jsonFieldLanguage[field.name] || locale}
@@ -571,7 +602,7 @@ export function DataTableFormDialog({
                                       <TipTapEditor
                                         content={formData[`${field.name}_${l.code}`] || ""}
                                         onChange={(html) => handleFieldChange(`${field.name}_${l.code}`, html)}
-                                        placeholder={t.form?.enter?.replace("{field}", `${field.title || field.name} (${l.name})`) || `Enter ${field.title || field.name} (${l.name})`}
+                                        placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", `${getFieldLabel(field)} (${l.name})`)}
                                       />
                                     ) : (
                                       <Input
@@ -580,10 +611,7 @@ export function DataTableFormDialog({
                                         required={!field.nullable}
                                         value={formData[`${field.name}_${l.code}`] || ""}
                                         onChange={(e) => handleFieldChange(`${field.name}_${l.code}`, e.target.value)}
-                                        placeholder={
-                                          t.form?.enter?.replace("{field}", `${field.title || field.name} (${l.name})`) ||
-                                          `Enter ${field.title || field.name} (${l.name})`
-                                        }
+                                        placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", `${getFieldLabel(field)} (${l.name})`)}
                                       />
                                     )}
                                   </TabsContent>
@@ -592,9 +620,9 @@ export function DataTableFormDialog({
                             </>
                           ) : (field as any).fieldType === "price" ? (
                             <>
-                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <Input
                                 id={`field-${field.name}`}
@@ -635,21 +663,21 @@ export function DataTableFormDialog({
                                     handleFieldChange(field.name, cents)
                                   }
                                 }}
-                                placeholder={`Enter ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                               />
                             </>
                           ) : field.fieldType === "select" && field.selectOptions ? (
                             <>
-                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <ComboboxSelect
                                 id={`field-${field.name}`}
                                 options={field.selectOptions}
                                 value={formData[field.name] || ""}
                                 onValueChange={(value) => handleFieldChange(field.name, value)}
-                                placeholder={t.form?.select?.replace("{field}", field.title || field.name) || `Select ${field.title || field.name}`}
+                                placeholder={(t.form?.select ?? "Select {field}").replace("{field}", getFieldLabel(field))}
                                 disabled={false}
                                 required={!field.nullable}
                                 translations={t}
@@ -657,9 +685,9 @@ export function DataTableFormDialog({
                             </>
                           ) : field.fieldType === "enum" && field.enum ? (
                             <>
-                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <Select
                                 value={formData[field.name] || ""}
@@ -667,7 +695,7 @@ export function DataTableFormDialog({
                                 required={!field.nullable}
                               >
                                 <SelectTrigger>
-                                  <SelectValue placeholder={`Select ${field.title || field.name}`} />
+                                  <SelectValue placeholder={(t.form?.select ?? "Select {field}").replace("{field}", getFieldLabel(field))} />
                                 </SelectTrigger>
                                 <SelectContent className="max-h-[300px] z-9999" position="popper" sideOffset={5}>
                                   {field.enum.values.map((val, index) => (
@@ -680,9 +708,9 @@ export function DataTableFormDialog({
                             </>
                           ) : field.relation ? (
                             <>
-                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <RelationSelect
                                 relation={field.relation}
@@ -696,39 +724,39 @@ export function DataTableFormDialog({
                             </>
                           ) : field.textarea ? (
                             <>
-                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <Textarea
                                 id={`field-${field.name}`}
                                 required={!field.nullable}
                                 value={formData[field.name] || ""}
                                 onChange={(e) => handleFieldChange(field.name, e.target.value)}
-                                placeholder={`Enter ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                                 rows={6}
                               />
                             </>
                           ) : field.name === "description" ? (
                             <>
-                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <Textarea
                                 id={`field-${field.name}`}
                                 required={!field.nullable}
                                 value={formData[field.name] || ""}
                                 onChange={(e) => handleFieldChange(field.name, e.target.value)}
-                                placeholder={t.form?.enter?.replace("{field}", field.title || field.name) || `Enter ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                                 rows={4}
                               />
                             </>
                           ) : (
                             <>
-                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <Input
                                 id={`field-${field.name}`}
@@ -736,7 +764,7 @@ export function DataTableFormDialog({
                                 required={!field.nullable}
                                 value={formData[field.name] || ""}
                                 onChange={(e) => handleFieldChange(field.name, e.target.value)}
-                                placeholder={t.form?.enter?.replace("{field}", field.title || field.name) || `Enter ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                               />
                             </>
                           )}
@@ -746,14 +774,14 @@ export function DataTableFormDialog({
                   </TabsContent>
                   {state.collection === "roles" && (
                     <TabsContent value="info" className="mt-0">
-                      <div className="grid gap-4">
+                      <div className="grid gap-4" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
                         {schema.filter((f) => ["id", "uuid", "order", "created_at", "updated_at"].includes(f.name)).map((field) => {
                           // For create form, these fields won't have values yet
                           const value = formData[field.name] ?? null
                           return (
-                            <div key={field.name} className="flex flex-col gap-2">
-                              <Label className="text-sm font-medium select-text">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
+                            <div key={field.name} className="flex flex-col gap-2 text-start">
+                              <Label className="text-sm font-medium text-start select-text">
+                                {getFieldLabel(field)}
                               </Label>
                               <div className="text-sm select-text">
                                 {field.name === "created_at" || field.name === "updated_at" ? (
@@ -774,9 +802,9 @@ export function DataTableFormDialog({
                   )}
                   {state.collection === "texts" && (
                     <TabsContent value="seo" className="mt-0">
-                      <div className="grid gap-4">
+                      <div className="grid gap-4" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
                         <div className="flex items-center justify-between">
-                          <span className="text-sm font-medium">{t.editLanguage || "Language for editing"}</span>
+                          <span className="text-sm font-medium text-start">{t.editLanguage ?? "Language for editing"}</span>
                           <Tabs value={jsonFieldLanguage["seo"] || locale} onValueChange={(v) => setJsonFieldLanguage((prev) => ({ ...prev, seo: v as LanguageCode }))} className="w-auto">
                             <TabsList className="h-8">
                               {LANGUAGES.filter((l) => enabledLanguageCodes.includes(l.code)).map((l) => (
@@ -791,13 +819,13 @@ export function DataTableFormDialog({
                           const seoLang = jsonFieldLanguage["seo"] || locale
                           return (
                             <div key={fieldName} className="flex flex-col gap-2">
-                              <Label className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[fieldName] || field.title || fieldName}
+                              <Label className="text-sm font-medium text-start">
+                                {getFieldLabel(field, fieldName)}
                               </Label>
                               <Input
                                 value={formData[`${fieldName}_${seoLang}`] || ""}
                                 onChange={(e) => handleFieldChange(`${fieldName}_${seoLang}`, e.target.value)}
-                                placeholder={t.form?.enter?.replace("{field}", field.title || fieldName) || `Enter ${field.title || fieldName}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field, fieldName))}
                               />
                             </div>
                           )
@@ -806,10 +834,10 @@ export function DataTableFormDialog({
                     </TabsContent>
                   )}
                   <TabsContent value="details" className="mt-0">
-                    <div className="grid gap-4">
+                    <div className="grid gap-4" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
                       {/* Language tabs */}
                       <div className="flex items-center justify-between">
-                        <div className="text-sm font-medium">{t.editLanguage || "Language for editing"}</div>
+                        <div className="text-sm font-medium text-start">{t.editLanguage ?? "Language for editing"}</div>
                         <Tabs
                           value={createDataInLanguage}
                           onValueChange={(value) => setCreateDataInLanguage(value as LanguageCode)}
@@ -826,7 +854,7 @@ export function DataTableFormDialog({
                       </div>
 
                       {/* Data_in fields */}
-                      <div className="grid gap-4">
+                      <div className="grid gap-4" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
                         <div className="flex items-center justify-end">
                           <Button
                             type="button"
@@ -845,8 +873,8 @@ export function DataTableFormDialog({
                               })
                             }}
                           >
-                            <IconPlus className="mr-2 h-4 w-4" />
-                            {t.addField || "Add field"}
+                            <IconPlus className="me-2 h-4 w-4" />
+                            {t.addField ?? "Add field"}
                           </Button>
                         </div>
                         <div className="grid gap-3">
@@ -856,7 +884,7 @@ export function DataTableFormDialog({
                               ? rawKeys.filter((k) => !["category", "images"].includes(k))
                               : rawKeys
                             if (uniqueBaseKeys.length === 0) {
-                              return <div className="text-sm text-muted-foreground">Нет полей</div>
+                              return <div className="text-sm text-muted-foreground">{t?.noFields ?? 'No fields'}</div>
                             }
                             return uniqueBaseKeys.map((baseKey, idx) => {
                               const { title: currentTitle, value: currentValue } = getTitleAndValueForLanguage(createDataInEntries, baseKey, createDataInLanguage)
@@ -1033,7 +1061,7 @@ export function DataTableFormDialog({
                       {/* Raw JSON */}
                       <div className="grid gap-2">
                         <div className="flex items-center justify-between">
-                          <div className="text-sm font-medium">Raw JSON</div>
+                          <div className="text-sm font-medium text-start">Raw JSON</div>
                           <Button
                             type="button"
                             variant="outline"
@@ -1042,8 +1070,8 @@ export function DataTableFormDialog({
                               void copyToClipboard(createDataInRaw || "")
                             }}
                           >
-                            <IconCopy className="mr-2 h-4 w-4" />
-                            {t.copy || "Копировать"}
+                            <IconCopy className="me-2 h-4 w-4" />
+                            {t?.copy ?? 'Copy'}
                           </Button>
                         </div>
                         <Textarea
@@ -1126,7 +1154,7 @@ export function DataTableFormDialog({
         direction="right"
         handleOnly
       >
-        <ResponsiveDialogContent className="h-[calc(100svh-16px)] w-[560px] max-w-[95vw] overflow-hidden p-0 text-foreground">
+        <ResponsiveDialogContent className="h-[calc(100svh-16px)] w-[560px] max-w-[95vw] overflow-hidden p-0 text-foreground" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
           <div className="flex h-full flex-col text-foreground">
             <div className="border-b px-6 py-4">
               <ResponsiveDialogHeader>
@@ -1144,17 +1172,17 @@ export function DataTableFormDialog({
                 </ResponsiveDialogDescription>
               </ResponsiveDialogHeader>
             </div>
-            <form onSubmit={handleEditSubmit} className="flex min-h-0 flex-1 flex-col text-foreground">
-              <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4 text-foreground">
+            <form onSubmit={handleEditSubmit} className="flex min-h-0 flex-1 flex-col text-foreground" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
+              <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4 text-foreground" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
                 <Tabs value={editFormTab} onValueChange={(v) => setEditFormTab(v as any)} className="w-full">
                   <TabsList className="mb-4">
-                    <TabsTrigger value="main">{t.tabs?.main || "Main"}</TabsTrigger>
-                    {state.collection === "roles" && <TabsTrigger value="info">{t.tabs?.info || "Info"}</TabsTrigger>}
-                    {state.collection === "texts" && <TabsTrigger value="seo">{t.tabs?.seo || "SEO"}</TabsTrigger>}
-                    <TabsTrigger value="details">{t.tabs?.details || "Details"}</TabsTrigger>
+                    <TabsTrigger value="main">{t.tabs?.main ?? "Main"}</TabsTrigger>
+                    {state.collection === "roles" && <TabsTrigger value="info">{t.tabs?.info ?? "Info"}</TabsTrigger>}
+                    {state.collection === "texts" && <TabsTrigger value="seo">{t.tabs?.seo ?? "SEO"}</TabsTrigger>}
+                    <TabsTrigger value="details">{t.tabs?.details ?? "Details"}</TabsTrigger>
                   </TabsList>
                   <TabsContent value="main" className="mt-0">
-                    <div className="grid gap-4">
+                    <div className="grid gap-4" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
                       {schema.filter((f) => {
                         if (!isAutoGeneratedField(f.name, !!f.relation) && !f.primary && !f.hidden && f.name !== "data_in") {
                           if (state.collection === "roles") {
@@ -1167,69 +1195,70 @@ export function DataTableFormDialog({
                         }
                         return false
                       }).map((field) => (
-                        <div key={field.name} className="flex flex-col gap-2">
+                        <div key={field.name} className="flex flex-col gap-2 text-start">
                           {field.fieldType === "boolean" ? (
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 rtl:flex-row-reverse">
                               <Checkbox
                                 id={`edit-field-${field.name}`}
                                 checked={editData[field.name] === true}
                                 onCheckedChange={(checked) => handleEditFieldChange(field.name, checked === true)}
                                 disabled={field.readOnly}
                               />
-                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium cursor-pointer">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start cursor-pointer">
+                                {getFieldLabel(field)}
                               </Label>
                             </div>
                           ) : field.fieldType === "date" || field.fieldType === "time" || field.fieldType === "datetime" ? (
                             <>
-                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <DateTimePicker
                                 mode={field.fieldType}
                                 value={editData[field.name] || null}
                                 onChange={(date) => handleEditFieldChange(field.name, date)}
-                                placeholder={t.form?.select?.replace("{field}", field.title || field.name) || `Select ${field.title || field.name}`}
+                                placeholder={(t.form?.select ?? "Select {field}").replace("{field}", getFieldLabel(field))}
                                 disabled={field.readOnly}
                               />
                             </>
                           ) : field.fieldType === "phone" ? (
                             <>
-                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <PhoneInput
                                 value={editData[field.name] || ""}
                                 onChange={(value) => handleEditFieldChange(field.name, value || "")}
-                                placeholder={t.form?.enter?.replace("{field}", field.title || field.name) || `Enter ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                                 disabled={field.readOnly}
                               />
                             </>
                           ) : field.fieldType === "password" ? (
                             <>
-                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
-                                {field.title || field.name} (leave empty to keep current)
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {` (${t.form?.passwordLeaveEmpty ?? "leave empty to keep current"})`}
                               </Label>
                               <Input
                                 id={`edit-field-${field.name}`}
                                 type="password"
                                 value={editData[field.name] || ""}
                                 onChange={(e) => handleEditFieldChange(field.name, e.target.value)}
-                                placeholder={t.form?.enter?.replace("{field}", field.title || field.name) || `Enter ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                                 minLength={8}
                                 disabled={field.readOnly}
                               />
-                              <Label htmlFor={`edit-field-${field.name}-confirm`} className="text-sm font-medium">
-                                {t.form?.confirm?.replace("{field}", field.title || field.name) || `Confirm ${field.title || field.name}`}
+                              <Label htmlFor={`edit-field-${field.name}-confirm`} className="text-sm font-medium text-start">
+                                {(t.form?.confirm ?? "Confirm {field}").replace("{field}", getFieldLabel(field))}
                               </Label>
                               <Input
                                 id={`edit-field-${field.name}-confirm`}
                                 type="password"
                                 value={editData[`${field.name}_confirm`] || ""}
                                 onChange={(e) => handleEditFieldChange(`${field.name}_confirm`, e.target.value)}
-                                placeholder={t.form?.confirm?.replace("{field}", field.title || field.name) || `Confirm ${field.title || field.name}`}
+                                placeholder={(t.form?.confirm ?? "Confirm {field}").replace("{field}", getFieldLabel(field))}
                                 minLength={8}
                                 disabled={field.readOnly}
                               />
@@ -1239,23 +1268,23 @@ export function DataTableFormDialog({
                             </>
                           ) : (field.fieldType === "images" || field.name === "data_in.images") ? (
                             <>
-                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <MediaImagesPicker
                                 value={Array.isArray(editData[field.name]) ? editData[field.name] : editData[field.name] ? [editData[field.name]] : []}
                                 onChange={(urls) => handleEditFieldChange(field.name, urls)}
-                                placeholder={t.form?.enter?.replace("{field}", field.title || field.name) || `Select ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                                 disabled={field.readOnly}
                               />
                             </>
                           ) : (field.fieldType === "json" || field.fieldType === "tiptap") && getI18nJsonFieldsForCollection(state.collection).includes(field.name) ? (
                             <>
                               <div className="flex items-center justify-between">
-                                <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
-                                  {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                  {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                                <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start">
+                                  {getFieldLabel(field)}
+                                  {!field.nullable && <span className="text-destructive ms-1">*</span>}
                                 </Label>
                                 <Tabs
                                   value={jsonFieldLanguage[field.name] || locale}
@@ -1282,7 +1311,7 @@ export function DataTableFormDialog({
                                       <TipTapEditor
                                         content={editData[`${field.name}_${l.code}`] || ""}
                                         onChange={(html) => handleEditFieldChange(`${field.name}_${l.code}`, html)}
-                                        placeholder={t.form?.enter?.replace("{field}", `${field.title || field.name} (${l.name})`) || `Enter ${field.title || field.name} (${l.name})`}
+                                        placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", `${getFieldLabel(field)} (${l.name})`)}
                                       />
                                     ) : (
                                       <Input
@@ -1291,10 +1320,7 @@ export function DataTableFormDialog({
                                         required={!field.nullable}
                                         value={editData[`${field.name}_${l.code}`] || ""}
                                         onChange={(e) => handleEditFieldChange(`${field.name}_${l.code}`, e.target.value)}
-                                        placeholder={
-                                          t.form?.enter?.replace("{field}", `${field.title || field.name} (${l.name})`) ||
-                                          `Enter ${field.title || field.name} (${l.name})`
-                                        }
+                                        placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", `${getFieldLabel(field)} (${l.name})`)}
                                         disabled={field.readOnly}
                                       />
                                     )}
@@ -1304,9 +1330,9 @@ export function DataTableFormDialog({
                             </>
                           ) : (field as any).fieldType === "price" ? (
                             <>
-                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <Input
                                 id={`edit-field-${field.name}`}
@@ -1347,22 +1373,22 @@ export function DataTableFormDialog({
                                     handleEditFieldChange(field.name, cents)
                                   }
                                 }}
-                                placeholder={`Enter ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                                 disabled={field.readOnly}
                               />
                             </>
                           ) : field.fieldType === "select" && field.selectOptions ? (
                             <>
-                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <ComboboxSelect
                                 id={`edit-field-${field.name}`}
                                 options={field.selectOptions}
                                 value={editData[field.name] || ""}
                                 onValueChange={(value) => handleEditFieldChange(field.name, value)}
-                                placeholder={t.form?.select?.replace("{field}", field.title || field.name) || `Select ${field.title || field.name}`}
+                                placeholder={(t.form?.select ?? "Select {field}").replace("{field}", getFieldLabel(field))}
                                 disabled={field.readOnly}
                                 required={!field.nullable}
                                 translations={t}
@@ -1370,9 +1396,9 @@ export function DataTableFormDialog({
                             </>
                           ) : field.fieldType === "enum" && field.enum ? (
                             <>
-                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <Select
                                 value={editData[field.name] || ""}
@@ -1380,7 +1406,7 @@ export function DataTableFormDialog({
                                 required={!field.nullable}
                               >
                                 <SelectTrigger>
-                                  <SelectValue placeholder={`Select ${field.title || field.name}`} />
+                                  <SelectValue placeholder={(t.form?.select ?? "Select {field}").replace("{field}", getFieldLabel(field))} />
                                 </SelectTrigger>
                                 <SelectContent className="max-h-[300px] z-9999" position="popper" sideOffset={5}>
                                   {field.enum.values.map((val, index) => (
@@ -1393,9 +1419,9 @@ export function DataTableFormDialog({
                             </>
                           ) : field.relation ? (
                             <>
-                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <RelationSelect
                                 relation={field.relation}
@@ -1409,39 +1435,39 @@ export function DataTableFormDialog({
                             </>
                           ) : field.textarea ? (
                             <>
-                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <Textarea
                                 id={`edit-field-${field.name}`}
                                 required={!field.nullable}
                                 value={editData[field.name] || ""}
                                 onChange={(e) => handleEditFieldChange(field.name, e.target.value)}
-                                placeholder={`Enter ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                                 rows={6}
                               />
                             </>
                           ) : field.name === "description" ? (
                             <>
-                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <Textarea
                                 id={`edit-field-${field.name}`}
                                 required={!field.nullable}
                                 value={editData[field.name] || ""}
                                 onChange={(e) => handleEditFieldChange(field.name, e.target.value)}
-                                placeholder={t.form?.enter?.replace("{field}", field.title || field.name) || `Enter ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                                 rows={4}
                               />
                             </>
                           ) : (
                             <>
-                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
-                                {!field.nullable && <span className="text-destructive ml-1">*</span>}
+                              <Label htmlFor={`edit-field-${field.name}`} className="text-sm font-medium text-start">
+                                {getFieldLabel(field)}
+                                {!field.nullable && <span className="text-destructive ms-1">*</span>}
                               </Label>
                               <Input
                                 id={`edit-field-${field.name}`}
@@ -1449,7 +1475,7 @@ export function DataTableFormDialog({
                                 required={!field.nullable}
                                 value={editData[field.name] || ""}
                                 onChange={(e) => handleEditFieldChange(field.name, e.target.value)}
-                                placeholder={t.form?.enter?.replace("{field}", field.title || field.name) || `Enter ${field.title || field.name}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field))}
                                 disabled={field.readOnly}
                               />
                             </>
@@ -1460,7 +1486,7 @@ export function DataTableFormDialog({
                       {/* Roles field for users collection */}
                       {state.collection === "users" && (
                         <div className="flex flex-col gap-2">
-                          <Label>Роли</Label>
+                          <Label className="text-start">{t?.fields?.roles?.plural ?? t?.roles ?? 'Roles'}</Label>
                           <Popover open={rolePopoverOpen} onOpenChange={setRolePopoverOpen}>
                             <PopoverTrigger asChild>
                               <Button
@@ -1474,17 +1500,17 @@ export function DataTableFormDialog({
                                   {selectedRoles.length > 0
                                     ? selectedRoles.length === 1
                                       ? getRoleLabel(selectedRoles[0])
-                                      : `Выбрано: ${selectedRoles.length}`
-                                    : 'Выберите роли...'}
+                                      : (t?.roles?.selected ?? 'Selected: {n}').replace('{n}', String(selectedRoles.length))
+                                    : (t?.roles?.selectRoles ?? 'Select roles...')}
                                 </span>
-                                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-50" />
                               </Button>
                             </PopoverTrigger>
                             <PopoverContent className="w-full p-0" align="start">
                               <Command>
-                                <CommandInput placeholder="Поиск ролей..." />
+                                <CommandInput placeholder={t?.roles?.searchRoles ?? 'Search roles...'} />
                                 <CommandList>
-                                  <CommandEmpty>Роли не найдены</CommandEmpty>
+                                  <CommandEmpty>{t?.roles?.noRolesFound ?? 'No roles found'}</CommandEmpty>
                                   <CommandGroup>
                                     {roles.map((role) => {
                                       const isSelected = (editData.roleUuids || []).includes(role.uuid)
@@ -1503,14 +1529,14 @@ export function DataTableFormDialog({
                                         >
                                           <Check
                                             className={cn(
-                                              'mr-2 h-4 w-4',
+                                              'me-2 h-4 w-4',
                                               isSelected ? 'opacity-100' : 'opacity-0'
                                             )}
                                           />
                                           {roleLabel}
                                           {role.isSystem && (
-                                            <Badge variant="secondary" className="ml-2">
-                                              Системная
+                                            <Badge variant="secondary" className="ms-2">
+                                              {t?.fields?.roles?.is_system ?? 'System'}
                                             </Badge>
                                           )}
                                         </CommandItem>
@@ -1532,7 +1558,7 @@ export function DataTableFormDialog({
                                       const currentRoleUuids = editData.roleUuids || []
                                       handleEditFieldChange('roleUuids', currentRoleUuids.filter((id: string) => id !== role.uuid))
                                     }}
-                                    className="ml-2 hover:text-destructive"
+                                    className="ms-2 hover:text-destructive"
                                   >
                                     ×
                                   </button>
@@ -1546,13 +1572,13 @@ export function DataTableFormDialog({
                   </TabsContent>
                   {state.collection === "roles" && (
                     <TabsContent value="info" className="mt-0">
-                      <div className="grid gap-4">
+                      <div className="grid gap-4" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
                         {schema.filter((f) => ["id", "uuid", "order", "created_at", "updated_at"].includes(f.name)).map((field) => {
                           const value = editData[field.name] ?? null
                           return (
-                            <div key={field.name} className="flex flex-col gap-2">
-                              <Label className="text-sm font-medium select-text">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[field.name] || field.title || field.name}
+                            <div key={field.name} className="flex flex-col gap-2 text-start">
+                              <Label className="text-sm font-medium text-start select-text">
+                                {getFieldLabel(field)}
                               </Label>
                               <div className="text-sm select-text">
                                 {field.name === "created_at" || field.name === "updated_at" ? (
@@ -1573,9 +1599,9 @@ export function DataTableFormDialog({
                   )}
                   {state.collection === "texts" && (
                     <TabsContent value="seo" className="mt-0">
-                      <div className="grid gap-4">
+                      <div className="grid gap-4" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
                         <div className="flex items-center justify-between">
-                          <span className="text-sm font-medium">{t.editLanguage || "Language for editing"}</span>
+                          <span className="text-sm font-medium text-start">{t.editLanguage ?? "Language for editing"}</span>
                           <Tabs value={jsonFieldLanguage["seo"] || locale} onValueChange={(v) => setJsonFieldLanguage((prev) => ({ ...prev, seo: v as LanguageCode }))} className="w-auto">
                             <TabsList className="h-8">
                               {LANGUAGES.filter((l) => enabledLanguageCodes.includes(l.code)).map((l) => (
@@ -1590,13 +1616,13 @@ export function DataTableFormDialog({
                           const seoLang = jsonFieldLanguage["seo"] || locale
                           return (
                             <div key={fieldName} className="flex flex-col gap-2">
-                              <Label className="text-sm font-medium">
-                                {(translations as any)?.dataTable?.fields?.[state.collection]?.[fieldName] || field.title || fieldName}
+                              <Label className="text-sm font-medium text-start">
+                                {getFieldLabel(field, fieldName)}
                               </Label>
                               <Input
                                 value={editData[`${fieldName}_${seoLang}`] || ""}
                                 onChange={(e) => handleEditFieldChange(`${fieldName}_${seoLang}`, e.target.value)}
-                                placeholder={t.form?.enter?.replace("{field}", field.title || fieldName) || `Enter ${field.title || fieldName}`}
+                                placeholder={(t.form?.enter ?? "Enter {field}").replace("{field}", getFieldLabel(field, fieldName))}
                                 disabled={field.readOnly}
                               />
                             </div>
@@ -1606,10 +1632,10 @@ export function DataTableFormDialog({
                     </TabsContent>
                   )}
                   <TabsContent value="details" className="mt-0">
-                    <div className="grid gap-4">
+                    <div className="grid gap-4" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
                       {/* Language tabs */}
                       <div className="flex items-center justify-between">
-                        <div className="text-sm font-medium">{t.editLanguage || "Language for editing"}</div>
+                        <div className="text-sm font-medium text-start">{t.editLanguage ?? "Language for editing"}</div>
                         <Tabs
                           value={editDataInLanguage}
                           onValueChange={(value) => setEditDataInLanguage(value as LanguageCode)}
@@ -1626,7 +1652,7 @@ export function DataTableFormDialog({
                       </div>
 
                       {/* Data_in fields */}
-                      <div className="grid gap-4">
+                      <div className="grid gap-4" dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
                         <div className="flex items-center justify-end">
                           <Button
                             type="button"
@@ -1645,8 +1671,8 @@ export function DataTableFormDialog({
                               })
                             }}
                           >
-                            <IconPlus className="mr-2 h-4 w-4" />
-                            {t.addField || "Add field"}
+                            <IconPlus className="me-2 h-4 w-4" />
+                            {t.addField ?? "Add field"}
                           </Button>
                         </div>
                         <div className="grid gap-3">
@@ -1656,7 +1682,7 @@ export function DataTableFormDialog({
                               ? rawKeys.filter((k) => !["category", "images"].includes(k))
                               : rawKeys
                             if (uniqueBaseKeys.length === 0) {
-                              return <div className="text-sm text-muted-foreground">Нет полей</div>
+                              return <div className="text-sm text-muted-foreground">{t?.noFields ?? 'No fields'}</div>
                             }
                             return uniqueBaseKeys.map((baseKey, idx) => {
                               const { title: currentTitle, value: currentValue } = getTitleAndValueForLanguage(editDataInEntries, baseKey, editDataInLanguage)
@@ -1833,7 +1859,7 @@ export function DataTableFormDialog({
                       {/* Raw JSON */}
                       <div className="grid gap-2">
                         <div className="flex items-center justify-between">
-                          <div className="text-sm font-medium">Raw JSON</div>
+                          <div className="text-sm font-medium text-start">Raw JSON</div>
                           <Button
                             type="button"
                             variant="outline"
@@ -1842,8 +1868,8 @@ export function DataTableFormDialog({
                               void copyToClipboard(editDataInRaw || "")
                             }}
                           >
-                            <IconCopy className="mr-2 h-4 w-4" />
-                            {t.copy || "Копировать"}
+                            <IconCopy className="me-2 h-4 w-4" />
+                            {t?.copy ?? 'Copy'}
                           </Button>
                         </div>
                         <Textarea

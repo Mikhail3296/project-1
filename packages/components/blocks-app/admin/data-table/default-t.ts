@@ -23,7 +23,12 @@ export const defaultT = {
     cancel: "Cancel",
     create: "Create",
     save: "Save",
-    passwordsDoNotMatch: "Passwords do not match"
+    passwordsDoNotMatch: "Passwords do not match",
+    passwordLeaveEmpty: "leave empty to keep current",
+    uploadSuccess: "File uploaded. Click Submit to add.",
+    uploadImage: "Choose file",
+    uploading: "Uploading...",
+    removeOption: "Remove {label}"
   },
   editRecord: {
     title: "Edit record in {collection}",
@@ -100,10 +105,13 @@ export const defaultT = {
   importNoData: "File contains no data to import",
   importError: "Error importing file",
   main: "Main",
+  selectAll: "Select all",
+  selectRow: "Select row",
   tabs: {
     main: "Main",
     info: "Info",
-    details: "Details"
+    details: "Details",
+    seo: "SEO"
   },
   editLanguage: "Language for editing",
   applyJson: "Apply JSON",
@@ -115,24 +123,24 @@ export const defaultT = {
   widthReset: "Reset",
   widthPixels: "pixels",
   statusFilter: {
-    filter: "По статусу",
+    filter: "By status",
     filterBy: "Filter by status",
     clear: "Clear filter",
     selected: "selected",
     selectedPlural: "selected"
   },
   cityFilter: {
-    filter: "По городу",
+    filter: "By city",
     filterBy: "Filter by city",
     clear: "Clear filter",
     selected: "selected",
     selectedPlural: "selected"
   },
   filterSettings: "Filter Settings",
-  filters: "Кнопки-фильтры",
-  showColumnFilters: "Фильтры в столбцах",
+  filters: "Filter buttons",
+  showColumnFilters: "Filters in columns",
   dateFilter: {
-    filter: "По дате",
+    filter: "By date",
     filterBy: "Filter by",
     created: "Created",
     updated: "Updated",

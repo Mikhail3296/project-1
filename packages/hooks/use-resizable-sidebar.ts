@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width"
 const MIN_WIDTH = 200
@@ -18,6 +18,7 @@ export function useResizableSidebar(side: "left" | "right" = "left") {
   const isResizing = useRef(false)
   const startX = useRef(0)
   const startWidth = useRef(0)
+  const currentWidthRef = useRef(width)
 
   const handleMouseDown = useCallback((e: React.MouseEvent) => {
     isResizing.current = true
@@ -33,10 +34,8 @@ export function useResizableSidebar(side: "left" | "right" = "left") {
     const deltaX = e.clientX - startX.current
     const delta = side === "right" ? -deltaX : deltaX
     const newWidth = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, startWidth.current + delta))
-    
+    currentWidthRef.current = newWidth
     setWidth(newWidth)
-    
-    // Update CSS variable
     document.documentElement.style.setProperty("--sidebar-width", `${newWidth}px`)
   }, [side])
 
@@ -46,15 +45,15 @@ export function useResizableSidebar(side: "left" | "right" = "left") {
     isResizing.current = false
     document.body.style.cursor = ""
     document.body.style.userSelect = ""
-    
-    // Save to localStorage
-    localStorage.setItem(SIDEBAR_WIDTH_KEY, width.toString())
+    localStorage.setItem(SIDEBAR_WIDTH_KEY, currentWidthRef.current.toString())
+  }, [])
+
+  useLayoutEffect(() => {
+    currentWidthRef.current = width
+    document.documentElement.style.setProperty("--sidebar-width", `${width}px`)
   }, [width])
 
   useEffect(() => {
-    // Set initial width
-    document.documentElement.style.setProperty("--sidebar-width", `${width}px`)
-
     document.addEventListener("mousemove", handleMouseMove)
     document.addEventListener("mouseup", handleMouseUp)
 
@@ -62,7 +61,7 @@ export function useResizableSidebar(side: "left" | "right" = "left") {
       document.removeEventListener("mousemove", handleMouseMove)
       document.removeEventListener("mouseup", handleMouseUp)
     }
-  }, [handleMouseMove, handleMouseUp, width])
+  }, [handleMouseMove, handleMouseUp])
 
   return {
     width,

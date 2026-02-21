@@ -6,7 +6,7 @@ import { Unbounded } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { MeProvider } from "@/providers/MeProvider";
-import { ChatProvider, ChatPopup } from "@/packages/components/blocks-app/chat";
+import { ChatLayoutWrapper } from "@/packages/components/blocks-app/chat";
 import { PROJECT_SETTINGS } from "@/settings";
 
 const fontSans = Inter({
@@ -117,12 +117,11 @@ export default function RootLayout({
 
       <body className={`${fontClassNames} antialiased font-sans overflow-x-hidden`} suppressHydrationWarning>
         <MeProvider>
-          <ChatProvider>
+          <ChatLayoutWrapper>
             <ThemeProvider attribute="class" defaultTheme={PROJECT_SETTINGS.defaultTheme} enableSystem={false}>
               {children}
-              <ChatPopup />
             </ThemeProvider>
-          </ChatProvider>
+          </ChatLayoutWrapper>
         </MeProvider>
       </body>
     </html>

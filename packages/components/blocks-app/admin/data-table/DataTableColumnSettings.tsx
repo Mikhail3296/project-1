@@ -531,11 +531,6 @@ export function DataTableColumnSettings({
                     const dataTableFieldTitle = (translations as any)?.dataTable?.fields?.[collection]?.[columnId] as string | undefined
                     if (dataTableFieldTitle) {
                       columnTitle = dataTableFieldTitle
-                    } else {
-                      const directFieldTitle = (translations as any)?.fields?.[collection]?.[columnId] as string | undefined
-                      if (directFieldTitle) {
-                        columnTitle = directFieldTitle
-                      }
                     }
                   }
                   const canSort = column?.getCanSort() ?? false
@@ -761,7 +756,7 @@ export function DataTableColumnSettings({
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <div className="flex items-center justify-between gap-4 px-2 py-1.5">
-                <Label htmlFor="card-view-mobile-switch" className="text-sm font-medium cursor-pointer">
+                <Label htmlFor="card-view-mobile-switch" className="text-sm font-medium text-start cursor-pointer">
                   {t.cardView || "Card View"}
                 </Label>
                 <Switch
@@ -788,7 +783,7 @@ export function DataTableColumnSettings({
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <div className="flex items-center justify-between gap-4 px-2 py-1.5">
-                <Label htmlFor="card-view-desktop-switch" className="text-sm font-medium cursor-pointer">
+                <Label htmlFor="card-view-desktop-switch" className="text-sm font-medium text-start cursor-pointer">
                   {t.cardView || "Card View"}
                 </Label>
                 <Switch

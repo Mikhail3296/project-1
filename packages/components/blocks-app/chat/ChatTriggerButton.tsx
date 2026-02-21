@@ -17,7 +17,7 @@ export function ChatTriggerButton({
   size = 'sm',
   variant = 'ghost',
 }: ChatTriggerButtonProps) {
-  const { open } = useChat()
+  const { toggle } = useChat()
 
   return (
     <Button
@@ -25,8 +25,8 @@ export function ChatTriggerButton({
       variant={variant}
       size={size}
       className={cn(className)}
-      onClick={open}
-      aria-label="Open AI chat"
+      onClick={toggle}
+      aria-label="Toggle AI chat"
     >
       <MessageCircle className="h-4 w-4" />
     </Button>

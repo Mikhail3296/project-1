@@ -62,6 +62,16 @@ export const useResponsiveDialog = () => {
   return context;
 };
 
+function getEffectiveDirection(
+  direction: "top" | "right" | "bottom" | "left",
+  dir: string | null
+): "top" | "right" | "bottom" | "left" {
+  if (dir !== "rtl") return direction;
+  if (direction === "right") return "left";
+  if (direction === "left") return "right";
+  return direction;
+}
+
 const ResponsiveDialog = ({
   modal = true,
   dismissible = true,
@@ -79,6 +89,24 @@ const ResponsiveDialog = ({
   alert?: boolean;
 }) => {
   const [internalState, setInternalState] = React.useState<boolean>(false);
+  const [dir, setDir] = React.useState<string | null>(
+    typeof document !== "undefined" ? document.documentElement.dir : null
+  );
+
+  React.useEffect(() => {
+    if (typeof document === "undefined") return;
+    setDir(document.documentElement.dir || "ltr");
+    const observer = new MutationObserver(() => {
+      setDir(document.documentElement.dir || "ltr");
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["dir"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const effectiveDirection = getEffectiveDirection(direction, dir);
 
   const isControlledOpen = typeof controlledOpen === "undefined";
   const toggleInternalState = () => setInternalState((prev) => !prev);
@@ -105,14 +133,14 @@ const ResponsiveDialog = ({
     <ResponsiveDialogProvider
       modal={effectiveModal}
       dismissible={effectiveDismissible}
-      direction={direction}
+      direction={effectiveDirection}
       onlyDrawer={onlyDrawer}
       onlyDialog={onlyDialog}
       alert={alert}
     >
       <ResponsiveDialog
         modal={effectiveModal}
-        direction={direction}
+        direction={effectiveDirection}
         dismissible={effectiveDismissible}
         shouldScaleBackground={shouldScaleBackground}
         open={open}
@@ -323,7 +351,7 @@ const ResponsiveDialogContent = React.forwardRef<
           {shouldShowCloseButton && (
             <ResponsiveDialogClose
               className={cn(
-                "ring-offset-background focus-visible:ring-ring data-[state=open]:bg-accent absolute top-4 right-4 rounded-sm opacity-70 backdrop-blur-sm transition-opacity hover:opacity-100 focus:ring-offset-2 focus:outline-none focus-visible:ring-2 disabled:pointer-events-none data-[state=open]:text-white",
+                "ring-offset-background focus-visible:ring-ring data-[state=open]:bg-accent absolute top-4 end-4 rounded-sm opacity-70 backdrop-blur-sm transition-opacity hover:opacity-100 focus:ring-offset-2 focus:outline-none focus-visible:ring-2 disabled:pointer-events-none data-[state=open]:text-white",
                 closeButtonClassName,
               )}
             >
@@ -345,7 +373,7 @@ const ResponsiveDialogHeader = ({
   return (
     <div
       className={cn(
-        "flex flex-col gap-1.5 text-center sm:text-left",
+        "flex flex-col gap-1.5 text-center sm:text-start",
         className,
       )}
       {...props}
@@ -361,7 +389,7 @@ const ResponsiveDialogFooter = ({
   return (
     <footer
       className={cn(
-        "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
+        "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end rtl:sm:flex-row-reverse",
         className,
       )}
       {...props}

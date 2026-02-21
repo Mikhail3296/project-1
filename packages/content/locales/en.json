@@ -245,6 +245,49 @@
     }
   },
   "dataTable": {
+    "collections": {
+      "texts": "Texts",
+      "taxonomy": "Taxonomy",
+      "products": "My Games",
+      "goals": "Campaigns",
+      "deals": "Deals",
+      "deals_products": "Product Orders",
+      "base_moves": "Vehicles",
+      "contractors": "Contractors",
+      "roles": "Roles",
+      "users": "Users",
+      "media": "Media",
+      "relations": "Relations",
+      "locations": "Locations",
+      "humans": "Humans",
+      "employees": "Employees",
+      "user_roles": "User Roles"
+    },
+    "noFields": "No fields",
+    "selectAll": "Select all",
+    "selectRow": "Select row",
+    "fields": {
+      "users": {
+        "human_aid": "Human",
+        "email": "Email",
+        "password_hash": "Password",
+        "is_active": "Is active",
+        "last_login_at": "Last login at",
+        "email_verified_at": "Email verified at",
+        "reset_password_token": "Reset password token",
+        "reset_password_expiration": "Reset password expiration",
+        "login_attempts": "Login attempts",
+        "lock_until": "Lock until",
+        "created_at": "Created",
+        "updated_at": "Updated"
+      }
+    },
+    "roles": {
+      "selected": "Selected: {n}",
+      "selectRoles": "Select roles...",
+      "searchRoles": "Search roles...",
+      "noRolesFound": "No roles found"
+    },
     "toggleSidebar": "Toggle Sidebar",
     "adminPanel": "Admin Panel",
     "search": "Search...",
@@ -274,7 +317,12 @@
       "create": "Create",
       "save": "Save",
       "clear": "Clear",
-      "passwordsDoNotMatch": "Passwords do not match"
+      "passwordsDoNotMatch": "Passwords do not match",
+      "passwordLeaveEmpty": "leave empty to keep current",
+      "uploadSuccess": "File uploaded. Click Submit to add.",
+      "uploadImage": "Choose file",
+      "uploading": "Uploading...",
+      "removeOption": "Remove {label}"
     },
     "actions": {
       "view": "View",
@@ -414,7 +462,8 @@
         "id": "ID",
         "uuid": "UUID",
         "raid": "RAID",
-        "title": "Title",
+        "title": "Role",
+        "plural": "Roles",
         "name": "Name",
         "description": "Description",
         "is_system": "System role",
@@ -457,6 +506,7 @@
         "title": "Title",
         "type": "Type",
         "status_name": "Status",
+        "is_public": "Public",
         "content": "Content",
         "data_in.images": "Images",
         "data_in.seo_title": "SEO title",

@@ -412,54 +412,64 @@ export default function AdminProfilePageClient() {
   }, [locale])
 
   const tProfile = React.useMemo(() => {
-    const p = translations?.profile
-    return (
-      p || {
-        title: "Profile",
-        tabs: { personal: "Personal", security: "Security" },
-        fields: {
-          avatar: "Avatar",
-          firstName: "First name",
-          lastName: "Last name",
-          middleName: "Middle name",
-          email: "Email",
-          currentPassword: "Current password",
-          newPassword: "New password",
-          confirmPassword: "Confirm new password",
-        },
-        actions: {
-          save: "Save",
-          saving: "Saving...",
-          changePassword: "Change password",
-          changing: "Saving...",
-          requestEmailChange: "Send verification link",
-          removeAvatar: "Remove avatar",
-          removing: "Removing...",
-        },
-        email: {
-          title: "Change email",
-          newEmail: "New email",
-          description: "We will send a verification link to your new email address.",
-          success: "Verification link sent to the new email.",
-          errors: {
-            invalid: "Please enter a valid email.",
-            sameAsCurrent: "New email must be different from current email.",
-            failed: "Failed to request email change.",
-          },
-        },
-        alerts: { errorTitle: "Error", successTitle: "Success" },
-        messages: { profileUpdated: "Profile updated", avatarUpdated: "Avatar updated", passwordUpdated: "Password updated" },
+    const fallback = {
+      title: "Profile",
+      tabs: { personal: "Personal", security: "Security", activity: "Activity" },
+      fields: {
+        avatar: "Avatar",
+        firstName: "First name",
+        lastName: "Last name",
+        middleName: "Middle name",
+        email: "Email",
+        currentPassword: "Current password",
+        newPassword: "New password",
+        confirmPassword: "Confirm new password",
+      },
+      actions: {
+        save: "Save",
+        saving: "Saving...",
+        changePassword: "Change password",
+        changing: "Saving...",
+        requestEmailChange: "Send verification link",
+        removeAvatar: "Remove avatar",
+        removing: "Removing...",
+      },
+      email: {
+        title: "Change email",
+        newEmail: "New email",
+        description: "We will send a verification link to your new email address.",
+        success: "Verification link sent to the new email.",
         errors: {
-          loadProfile: "Failed to load profile",
-          updateProfile: "Failed to update profile",
-          uploadAvatar: "Failed to upload avatar",
-          removeAvatar: "Failed to remove avatar",
-          changePassword: "Failed to change password",
-          required: "All fields are required",
-          mismatch: "Passwords do not match",
+          invalid: "Please enter a valid email.",
+          sameAsCurrent: "New email must be different from current email.",
+          failed: "Failed to request email change.",
         },
-      }
-    )
+      },
+      alerts: { errorTitle: "Error", successTitle: "Success" },
+      messages: { profileUpdated: "Profile updated", avatarUpdated: "Avatar updated", passwordUpdated: "Password updated" },
+      errors: {
+        loadProfile: "Failed to load profile",
+        updateProfile: "Failed to update profile",
+        uploadAvatar: "Failed to upload avatar",
+        removeAvatar: "Failed to remove avatar",
+        changePassword: "Failed to change password",
+        required: "All fields are required",
+        mismatch: "Passwords do not match",
+      },
+    }
+    const p = translations?.profile
+    if (!p) return fallback
+    return {
+      ...fallback,
+      ...p,
+      tabs: { ...fallback.tabs, ...p.tabs },
+      fields: { ...fallback.fields, ...p.fields },
+      actions: { ...fallback.actions, ...p.actions },
+      email: p.email ? { ...fallback.email, ...p.email, errors: { ...fallback.email.errors, ...p.email?.errors } } : fallback.email,
+      alerts: { ...fallback.alerts, ...p.alerts },
+      messages: { ...fallback.messages, ...p.messages },
+      errors: { ...fallback.errors, ...p.errors },
+    }
   }, [translations])
 
   const requestEmailChange = async () => {
@@ -854,7 +864,7 @@ export default function AdminProfilePageClient() {
 
   return (
     <div className="flex h-screen w-full overflow-hidden">
-      <SidebarProvider>
+      <SidebarProvider resizable>
         <AppSidebar />
         <SidebarInset className="flex flex-col flex-1 overflow-hidden">
           <AdminHeader title={tProfile.title} />
@@ -879,14 +889,14 @@ export default function AdminProfilePageClient() {
                 ) : null}
 
                 <Tabs defaultValue="personal" className="space-y-4">
-                  <TabsList className="bg-primary-foreground">
-                    <TabsTrigger className="data-[state=active]:bg-primary-foreground" value="personal">
+                  <TabsList className="inline-flex h-10 rounded-lg bg-muted p-1 text-muted-foreground">
+                    <TabsTrigger value="personal">
                       {tProfile.tabs.personal}
                     </TabsTrigger>
-                    <TabsTrigger className="data-[state=active]:bg-primary-foreground" value="security">
+                    <TabsTrigger value="security">
                       {tProfile.tabs.security}
                     </TabsTrigger>
-                    <TabsTrigger className="data-[state=active]:bg-primary-foreground" value="activity">
+                    <TabsTrigger value="activity">
                       {(tProfile.tabs as any).activity || "Activity"}
                     </TabsTrigger>
                   </TabsList>
@@ -1134,7 +1144,7 @@ export default function AdminProfilePageClient() {
                       </CardHeader>
                       <CardContent>
                         <Tabs defaultValue="active" className="w-full">
-                          <TabsList className="bg-primary-foreground">
+                          <TabsList className="inline-flex h-10 rounded-lg bg-muted p-1 text-muted-foreground">
                             <TabsTrigger value="active">
                               {(translations?.profile?.activity?.sessions?.activeTab as string) || "Active"}
                             </TabsTrigger>

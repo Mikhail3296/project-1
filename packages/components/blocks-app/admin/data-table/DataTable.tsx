@@ -309,14 +309,13 @@ export function DataTable() {
   }, [state.collection])
 
   const collectionLabel = React.useMemo(() => {
-    // First try to get title from collection config
-    if (collectionConfig && (collectionConfig as any).__title) {
-      return (collectionConfig as any).__title
-    }
-    // Then try translations
+    const collections = (translations as any)?.dataTable?.collections
+    if (collections?.[state.collection]) return collections[state.collection]
     const entityOptions = (translations as any)?.taxonomy?.entityOptions || {}
     const key = collectionToEntityKey(state.collection)
-    return entityOptions[key] || state.collection
+    if (entityOptions[key]) return entityOptions[key]
+    if (collectionConfig && (collectionConfig as any).__title) return (collectionConfig as any).__title
+    return state.collection
   }, [state.collection, translations, collectionToEntityKey, collectionConfig])
 
 

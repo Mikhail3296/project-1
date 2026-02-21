@@ -93,7 +93,7 @@ export function DataTableImportDialog({
         </ResponsiveDialogHeader>
         <div className="flex-1 overflow-auto min-h-0 px-6 py-4 space-y-4">
           <div className="space-y-2">
-            <Label>{t.fileFormat}</Label>
+            <Label className="text-start">{t.fileFormat}</Label>
             <Select
               value={importFormat}
               onValueChange={(value) => {
@@ -119,7 +119,7 @@ export function DataTableImportDialog({
           </div>
           {(importFormat === "csv" || importFormat === "json" || importFormat === "sql") && (
             <div className="space-y-2">
-              <Label>{t.importMode}</Label>
+              <Label className="text-start">{t.importMode}</Label>
               <div className="flex gap-2">
                 <Button
                   type="button"
@@ -144,7 +144,7 @@ export function DataTableImportDialog({
           )}
           {importMode === "file" ? (
             <div className="space-y-2">
-              <Label>{t.file}</Label>
+              <Label className="text-start">{t.file}</Label>
               <Input
                 type="file"
                 accept={
@@ -169,7 +169,7 @@ export function DataTableImportDialog({
             </div>
           ) : (
             <div className="space-y-2">
-              <Label>{t.pasteData}</Label>
+              <Label className="text-start">{t.pasteData}</Label>
               <Textarea
                 value={importText}
                 onChange={(e) => setImportText(e.target.value)}

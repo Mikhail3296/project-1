@@ -19,7 +19,7 @@ export default function RoleSchemaPageClient() {
 
   return (
     <div className="flex h-screen w-full overflow-hidden">
-      <SidebarProvider>
+      <SidebarProvider resizable>
         <AppSidebar />
         <SidebarInset className="flex flex-col flex-1 overflow-hidden">
           <AdminHeader title={t?.title || "Manage Role Schema"} />

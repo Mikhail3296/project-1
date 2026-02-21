@@ -244,6 +244,49 @@
     }
   },
   "dataTable": {
+    "collections": {
+      "texts": "Тексты",
+      "taxonomy": "Таксономия",
+      "products": "Мои игры",
+      "goals": "Кампании",
+      "deals": "Заказы",
+      "deals_products": "Заказы продуктов",
+      "base_moves": "Машины",
+      "contractors": "Контрагенты",
+      "roles": "Роли",
+      "users": "Пользователи",
+      "media": "Медиа",
+      "relations": "Связи",
+      "locations": "Местоположения",
+      "humans": "Физлица",
+      "employees": "Сотрудники",
+      "user_roles": "Роли пользователей"
+    },
+    "noFields": "Нет полей",
+    "selectAll": "Выбрать все",
+    "selectRow": "Выбрать строку",
+    "fields": {
+      "users": {
+        "human_aid": "Человек",
+        "email": "Email",
+        "password_hash": "Пароль",
+        "is_active": "Активен",
+        "last_login_at": "Последний вход",
+        "email_verified_at": "Email подтверждён",
+        "reset_password_token": "Токен сброса пароля",
+        "reset_password_expiration": "Срок действия токена",
+        "login_attempts": "Попытки входа",
+        "lock_until": "Заблокирован до",
+        "created_at": "Создан",
+        "updated_at": "Обновлён"
+      }
+    },
+    "roles": {
+      "selected": "Выбрано: {n}",
+      "selectRoles": "Выберите роли...",
+      "searchRoles": "Поиск ролей...",
+      "noRolesFound": "Роли не найдены"
+    },
     "toggleSidebar": "Переключить боковую панель",
     "adminPanel": "Панель администратора",
     "search": "Поиск...",
@@ -273,7 +316,12 @@
       "create": "Создать",
       "save": "Сохранить",
       "clear": "Очистить",
-      "passwordsDoNotMatch": "Пароли не совпадают"
+      "passwordsDoNotMatch": "Пароли не совпадают",
+      "passwordLeaveEmpty": "оставьте пустым, чтобы сохранить текущий",
+      "uploadSuccess": "Файл загружен. Нажмите «Создать».",
+      "uploadImage": "Выбрать файл",
+      "uploading": "Загрузка...",
+      "removeOption": "Удалить {label}"
     },
     "actions": {
       "view": "Просмотр",
@@ -409,7 +457,8 @@
         "id": "ID",
         "uuid": "UUID",
         "raid": "RAID",
-        "title": "Название",
+        "title": "Роль",
+        "plural": "Роли",
         "name": "Имя",
         "description": "Описание",
         "is_system": "Системная роль",
@@ -452,6 +501,7 @@
         "title": "Название",
         "type": "Тип",
         "status_name": "Статус",
+        "is_public": "Публичный",
         "content": "Контент",
         "data_in.images": "Изображения",
         "data_in.seo_title": "SEO заголовок",

@@ -101,7 +101,7 @@ export function RelationSelect({
             
             // Extract locale-specific value
             if (titleValue && typeof titleValue === 'object') {
-              label = titleValue[locale] || titleValue.en || titleValue.ru || titleValue.rs || "-"
+              label = titleValue[locale] || titleValue.en || titleValue.ru || titleValue.rs || titleValue.ar || "-"
             } else {
               label = String(titleValue || "-")
             }
@@ -116,7 +116,7 @@ export function RelationSelect({
               }
             }
             if (typeof titleValue === 'object' && titleValue !== null) {
-              label = titleValue[locale] || titleValue.en || titleValue.ru || titleValue.rs || String(titleValue) || "-"
+              label = titleValue[locale] || titleValue.en || titleValue.ru || titleValue.rs || titleValue.ar || String(titleValue) || "-"
             } else {
               label = String(titleValue || "-")
             }

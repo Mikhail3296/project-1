@@ -157,13 +157,13 @@ export function DateTimePicker({
         variant="outline"
         disabled={disabled}
         className={cn(
-          "w-full justify-start text-left font-normal",
+          "w-full justify-start text-start font-normal rtl:flex-row-reverse",
           !currentValue && "text-muted-foreground",
           className
         )}
       >
-        <Icon className="mr-2 size-4" />
-        <span className="flex-1 pr-6">{getDisplayValue()}</span>
+        <Icon className="me-2 size-4 shrink-0" />
+        <span className="flex-1 pe-6 text-start min-w-0">{getDisplayValue()}</span>
       </Button>
     )
   }
@@ -172,8 +172,8 @@ export function DateTimePicker({
   if (mode === "time") {
     return (
       <div className={cn("flex flex-col gap-2", className)}>
-        <div className="flex items-center gap-2">
-          <IconClock className="size-4 text-muted-foreground" />
+        <div className="flex items-center gap-2 rtl:flex-row-reverse">
+          <IconClock className="size-4 shrink-0 text-muted-foreground" />
           <Input
             type="time"
             value={timeInput}
@@ -247,8 +247,8 @@ export function DateTimePicker({
           {mode === "datetime" && (
             <div className="border-t p-3">
               <Label className="text-sm font-medium">Time</Label>
-              <div className="mt-2 flex items-center gap-2">
-                <IconClock className="size-4 text-muted-foreground" />
+              <div className="mt-2 flex items-center gap-2 rtl:flex-row-reverse">
+                <IconClock className="size-4 shrink-0 text-muted-foreground" />
                 <Input
                   type="time"
                   value={timeInput}

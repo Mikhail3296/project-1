@@ -1,13 +1,15 @@
 "use client"
 
+import * as React from "react"
 import { useState, useEffect } from "react"
-import { useRouter, useSearchParams } from "next/navigation"
+import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Loader2, Globe, Eye, EyeOff } from "lucide-react"
+import { Loader2, Eye, EyeOff } from "lucide-react"
+import { US, RU, SA } from "country-flag-icons/react/3x2"
 import { Logo } from "@/components/misc/logo/logo"
 import {
   DropdownMenu,
@@ -15,10 +17,16 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { DocumentDirection } from "@/packages/components/misc/document-direction"
 import { LANGUAGES, PROJECT_SETTINGS } from "@/settings"
 
+const FLAG_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  en: US,
+  ru: RU,
+  ar: SA,
+}
+
 export default function LoginPage() {
-  const router = useRouter()
   const searchParams = useSearchParams()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -337,12 +345,13 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <div className="absolute top-4 right-4">
+    <DocumentDirection locale={locale}>
+      <div className="flex min-h-screen items-center justify-center bg-background p-4" dir={locale === "ar" ? "rtl" : "ltr"}>
+        <div className="absolute top-4 end-4">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="icon">
-              <Globe className="h-4 w-4" />
+            <Button variant="ghost" size="sm" className="h-9 shrink-0 px-2 border-0 focus:ring-0 focus:outline-none">
+              {React.createElement(FLAG_MAP[locale] || US, { className: "w-4 h-3" })}
               <span className="sr-only">Change language</span>
             </Button>
           </DropdownMenuTrigger>
@@ -358,8 +367,8 @@ export default function LoginPage() {
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
-      </div>
-      <Card className="w-full max-w-md">
+        </div>
+        <Card className="w-full max-w-md">
         <CardHeader className="space-y-1">
           <div className="flex items-center justify-center mb-4">
             <Link href="/" className="cursor-pointer">
@@ -408,7 +417,7 @@ export default function LoginPage() {
                     aria-label={t.password}
                     title={t.password}
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute left-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted z-10"
+                    className="absolute start-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted z-10"
                     disabled={loading}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -423,7 +432,7 @@ export default function LoginPage() {
                     required
                     disabled={loading}
                     autoComplete="current-password"
-                    className="pl-10"
+                    className="ps-10"
                   />
                 </div>
               </div>
@@ -443,7 +452,7 @@ export default function LoginPage() {
             <div className="flex justify-between text-sm">
               <button
                 type="button"
-                className="text-primary hover:underline"
+                className="text-foreground hover:underline"
                 onClick={() => {
                   setForgotMode((v) => !v)
                   setError(null)
@@ -484,6 +493,7 @@ export default function LoginPage() {
         </CardContent>
       </Card>
     </div>
+    </DocumentDirection>
   )
 }
 

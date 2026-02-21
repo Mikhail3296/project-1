@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils"
 import { getDataInFieldLabel } from "./utils/dataInHelpers"
 import BaseCollection, { OLAPSettings } from "@/shared/collections/BaseCollection"
 import { LanguageCode } from "@/shared/services/i18n"
+import { RTL_LOCALES } from "@/settings"
 import { useOlapSettings } from "../../app-admin/AdminStateProvider"
 import { useRouter } from "next/navigation"
 
@@ -205,10 +206,10 @@ export function DataTableView({
 
                           return (
                             <div key={cell.id} className="flex items-center gap-2 text-sm">
-                              <div className="font-medium text-muted-foreground min-w-[120px] shrink-0 text-left">
+                              <div className="font-medium text-muted-foreground min-w-[120px] shrink-0 text-start">
                                 {fieldLabel}:
                               </div>
-                              <div className="flex-1 text-left">
+                              <div className="flex-1 text-start">
                                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
                               </div>
                             </div>
@@ -226,8 +227,8 @@ export function DataTableView({
             </div>
           ) : (
             // Table View
-            <div className="overflow-x-auto rounded-lg border bg-card">
-              <TableRoot>
+            <div className="overflow-x-auto rounded-lg border bg-card" dir={RTL_LOCALES.includes(locale) ? "rtl" : undefined}>
+              <TableRoot dir={RTL_LOCALES.includes(locale) ? "rtl" : undefined}>
                 <TableHeader className="bg-muted/50 sticky top-0 z-10">
                   {table.getHeaderGroups().map((headerGroup) => (
                     <TableRow key={headerGroup.id}>
@@ -238,11 +239,12 @@ export function DataTableView({
                           <TableHead
                             key={header.id}
                             colSpan={header.colSpan}
-                            className={header.column.id === "actions" ? "p-0 pr-0 lg:static sticky left-0 top-0 z-20 bg-muted/50" : header.column.id === "select" ? "p-0 pl-0" : ""}
+                            className={header.column.id === "actions" ? "p-0 pe-0 lg:static sticky start-0 top-0 z-20 bg-muted/50" : header.column.id === "select" ? "p-0 ps-0" : ""}
                             style={{
                               width: header.getSize(),
-                              position: header.column.id === "actions" ? "sticky" : "relative",
-                              left: header.column.id === "actions" ? 0 : undefined,
+                              position: (header.column.id === "actions" || header.column.id === "select") ? "sticky" : "relative",
+                              insetInlineStart: header.column.id === "select" ? 0 : undefined,
+                              insetInlineEnd: header.column.id === "actions" ? 0 : undefined,
                             }}
                           >
                             {header.isPlaceholder
@@ -255,7 +257,7 @@ export function DataTableView({
                               <div
                                 onMouseDown={header.getResizeHandler()}
                                 onTouchStart={header.getResizeHandler()}
-                                className={`absolute top-0 right-0 h-full w-1 cursor-col-resize select-none touch-none ${isResizing ? "bg-primary" : "bg-transparent hover:bg-primary/50"
+                                className={`absolute top-0 end-0 h-full w-1 cursor-col-resize select-none touch-none ${isResizing ? "bg-primary" : "bg-transparent hover:bg-primary/50"
                                   }`}
                                 style={{ userSelect: "none" }}
                               />
@@ -401,7 +403,7 @@ export function DataTableView({
                         key={`loading`}
                         className="cursor-pointer bg-card"
                       ><TableCell
-                        className={"p-0 pr-0 lg:static sticky left-0 z-10 bg-card h-full"}
+                        className={"p-0 pe-0 lg:static sticky start-0 z-10 bg-card h-full"}
                         colSpan={100}
                       >
                           <div className="flex items-center justify-center py-4">
@@ -452,11 +454,12 @@ return (
                                     }
                                   }}
 
-                                  className={cell.column.id === "actions" ? "p-0 pr-0 lg:static sticky left-0 z-10 bg-card h-full" : cell.column.id === "select" ? "p-0 pl-0" : ""}
+                                  className={cell.column.id === "actions" ? "p-0 ps-0 lg:static sticky end-0 z-10 bg-card h-full" : cell.column.id === "select" ? "p-0 pe-0 lg:static sticky start-0 z-10 bg-card h-full" : ""}
                                   style={{
                                     width: cell.column.getSize(),
-                                    position: cell.column.id === "actions" ? "sticky" : undefined,
-                                    left: cell.column.id === "actions" ? 0 : undefined,
+                                    position: (cell.column.id === "actions" || cell.column.id === "select") ? "sticky" : undefined,
+                                    insetInlineStart: cell.column.id === "select" ? 0 : undefined,
+                                    insetInlineEnd: cell.column.id === "actions" ? 0 : undefined,
                                   }}
                                 >
                                   {flexRender(cell.column.columnDef.cell, cell.getContext())}

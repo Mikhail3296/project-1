@@ -90,7 +90,7 @@ export function RelationMultiselect({
               }
               
               if (titleValue && typeof titleValue === 'object') {
-                label = titleValue[locale] || titleValue.en || titleValue.ru || titleValue.rs || "-"
+                label = titleValue[locale] || titleValue.en || titleValue.ru || titleValue.rs || titleValue.ar || "-"
               } else {
                 label = String(titleValue || "-")
               }

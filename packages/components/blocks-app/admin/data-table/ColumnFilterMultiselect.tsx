@@ -64,7 +64,7 @@ export function ColumnFilterMultiselect({
             {opt.label}
             <button
               type="button"
-              aria-label={`Remove ${opt.label}`}
+              aria-label={(t?.form?.removeOption ?? "Remove {label}").replace("{label}", opt.label)}
               className="rounded-full hover:bg-muted-foreground/20 p-0.5"
               onClick={(e) => handleRemove(e, opt.value)}
             >

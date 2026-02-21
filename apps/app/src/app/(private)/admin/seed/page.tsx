@@ -192,7 +192,7 @@ export default function SeedPage() {
 
   return (
     <div className="flex h-screen w-full overflow-hidden">
-      <SidebarProvider>
+      <SidebarProvider resizable>
         <AppSidebar />
         <SidebarInset className="flex flex-col flex-1 overflow-hidden">
           <header className="flex h-16 shrink-0 items-center gap-2 border-b bg-background px-4">

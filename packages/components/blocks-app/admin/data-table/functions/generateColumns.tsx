@@ -56,6 +56,7 @@ import { Input } from "@/packages/components/ui/input"
 import { Textarea } from "@/packages/components/ui/textarea"
 import { copyToClipboard } from "./copyToClipboard"
 import { formatDateTimeForLocale } from "./formatDateTimeForLocale"
+import { RTL_LOCALES } from "@/settings"
 import Link from "next/link"
 
 // Dynamic column generator
@@ -90,7 +91,7 @@ export function generateColumns(
               (table.getIsSomePageRowsSelected() && "indeterminate")
             }
             onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-            aria-label="Select all"
+            aria-label={translations?.selectAll ?? "Select all"}
           />
         </div>
       ),
@@ -99,7 +100,7 @@ export function generateColumns(
           <Checkbox
             checked={row.getIsSelected()}
             onCheckedChange={(value) => row.toggleSelected(!!value)}
-            aria-label="Select row"
+            aria-label={translations?.selectRow ?? "Select row"}
           />
         </div>
       ),
@@ -225,7 +226,7 @@ export function generateColumns(
 
         // Get alignment for this column
         const alignment = columnAlignment?.[col.name] || (col.name === 'is_system' || col.name === 'order' ? 'center' : 'left')
-        const alignmentClass = alignment === 'center' ? 'text-center' : alignment === 'right' ? 'text-right' : 'text-left'
+        const alignmentClass = alignment === 'center' ? 'text-center' : alignment === 'right' ? 'text-end' : 'text-start'
         const collectionField = (collectionConfig as unknown as Record<string, unknown>)[col.name]
         // Check if collectionField is an instance of BaseColumn before calling getOption
         if (collectionField && collectionField instanceof BaseColumn && collectionField.getOption('i18n')) {
@@ -860,7 +861,7 @@ export function generateColumns(
               // Get alignment for this data_in column
               const columnId = `data_in.${baseKey}`
               const alignment = columnAlignment?.[columnId] || 'left'
-              const alignmentClass = alignment === 'center' ? 'text-center' : alignment === 'right' ? 'text-right' : 'text-left'
+              const alignmentClass = alignment === 'center' ? 'text-center' : alignment === 'right' ? 'text-end' : 'text-start'
 
               // Edit mode: return editable input for data_in fields
               if (editMode && handleCellUpdate && fullSchema) {
@@ -972,7 +973,7 @@ export function generateColumns(
                 <span className="sr-only">Open menu</span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-36">
+            <DropdownMenuContent align="end" side={RTL_LOCALES.includes(locale) ? "left" : "right"} className="w-36">
               <DropdownMenuItem onClick={() => onEditRequest(row)}>{translations?.actions?.edit || "Edit"}</DropdownMenuItem>
               {collection === 'roles' && row.original.name !== 'Administrator' && (
                 <DropdownMenuItem asChild>

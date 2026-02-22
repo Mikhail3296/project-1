@@ -16,6 +16,9 @@ import {
   Settings2,
   SquareTerminal,
   Terminal,
+  LayoutDashboard,
+  GraduationCap,
+  FolderTree,
 } from "lucide-react"
 import { Logo } from "@/components/misc/logo/logo"
 import { PROJECT_SETTINGS, LANGUAGES, RTL_LOCALES } from "@/settings"
@@ -59,7 +62,8 @@ function toFirstLastName(fullName: string): string {
   return parts.slice(0, 2).join(" ")
 }
 
-const categoryIcon: Record<string, any> = {
+const categoryIcon: Record<string, React.ComponentType<{ className?: string }>> = {
+  Dashboard: LayoutDashboard,
   Contacts: Contact,
   Sales: TrendingUp,
   Marketing: Megaphone,
@@ -67,10 +71,13 @@ const categoryIcon: Record<string, any> = {
   Logistics: Truck,
   Staff: UsersRound,
   Finance: Landmark,
+  Education: GraduationCap,
   Content: FolderArchive,
   Chats: MessageSquareMore,
+  Specific: FolderTree,
   Admin: SlidersHorizontal,
   Logs: ShieldCheck,
+  System: Settings2,
 }
 
 // Global refs to preserve state across component remounts
@@ -257,18 +264,22 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
 
   // Create stable translation functions that don't change reference
   // Include locale in dependencies to ensure translations update when locale changes
+  const SIDEBAR_HIDDEN_COLLECTIONS = ['asset_variants', 'text_variants', 'product_variants', 'echelon_employees', 'messages', 'permissions']
+
   const t = React.useMemo(() => {
     if (!translations) {
       return {
         platform: "Platform",
         category: (category: string) => category,
         collection: (collection: string) => collection,
+        collectionTitle: (collection: string) => collection,
       }
     }
     const categories = translations?.sidebar?.categories || {}
     const entityOptions = translations?.taxonomy?.entityOptions || {}
+    const displayNames = translations?.sidebar?.collectionDisplayNames || {}
     const platform = translations?.sidebar?.platform || "Platform"
-    
+
     return {
       platform,
       category: (category: string): string => {
@@ -278,8 +289,14 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
         const entityKey = collectionToEntityKey(collection)
         return entityOptions[entityKey as keyof typeof entityOptions] || collection
       },
+      collectionTitle: (collection: string): string => {
+        const displayName = displayNames[collection as keyof typeof displayNames]
+        if (displayName) return displayName
+        const entityKey = collectionToEntityKey(collection)
+        return entityOptions[entityKey as keyof typeof entityOptions] || collection
+      },
     }
-  }, [locale, translations?.sidebar?.platform, translations?.sidebar?.categories, translations?.taxonomy?.entityOptions])
+  }, [locale, translations?.sidebar?.platform, translations?.sidebar?.categories, translations?.sidebar?.collectionDisplayNames, translations?.taxonomy?.entityOptions])
   const handleLocaleChange = React.useCallback((newLocale: LanguageCode) => {
     // Validate that the locale is in supported languages
     if (!supportedLanguageCodes.includes(newLocale)) {
@@ -391,13 +408,15 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
     }
   }, [])
 
+  const basePath = pathname?.startsWith('/e') ? '/e' : '/admin'
+
   // Memoize items structure separately from active state to prevent full re-renders
   const itemsStructure = React.useMemo(() => {
     return groups.map((group) => ({
       category: group.category,
-      collections: group.collections, // Show all collections
+      collections: group.collections.filter((c) => !SIDEBAR_HIDDEN_COLLECTIONS.includes(c)),
       icon: categoryIcon[group.category] || SquareTerminal,
-    })).filter((group) => group.collections.length > 0) // Remove groups with no collections
+    })).filter((group) => group.collections.length > 0)
   }, [groups])
 
   // Use global refs to preserve state across component remounts
@@ -424,27 +443,42 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
     localeRefForItems.current !== locale || // Rebuild when locale changes
     tRef.current !== t // Rebuild when translation functions change
   
+  const buildDashboardItem = () => {
+    const dashboardScreenTitle = translations?.sidebar?.menuItems?.DashboardScreen ?? "Dashboard"
+    const myTasksTitle = translations?.sidebar?.menuItems?.MyTasks ?? "My Tasks"
+    return {
+      title: t.category("Dashboard"),
+      url: "#",
+      icon: categoryIcon.Dashboard || SquareTerminal,
+      category: "Dashboard",
+      collections: [] as string[],
+      items: [
+        { title: dashboardScreenTitle, url: "/admin/dashboard" },
+        { title: myTasksTitle, url: `${basePath}?c=goals&p=1` },
+      ],
+    }
+  }
+
   if (needsRebuild && itemsStructure.length > 0 && translations) {
     localeRefForItems.current = locale // Update locale ref
     tRef.current = t // Update translation functions ref
-    itemsRef.current = itemsStructure.map((group) => ({
+    const apiItems = itemsStructure.map((group) => ({
       title: t.category(group.category),
       url: "#",
       icon: group.icon,
       category: group.category,
       collections: group.collections,
-      // Remove isActive - will be determined by URL in NavMainItem
       items: group.collections.map((name) => {
         const params = new URLSearchParams()
         params.set("c", name)
         params.set("p", "1")
-        const basePath = pathname?.startsWith('/e') ? '/e' : '/admin'
         return {
-          title: t.collection(name),
+          title: t.collectionTitle(name),
           url: `${basePath}?${params.toString()}`,
         }
       }),
     }))
+    itemsRef.current = [buildDashboardItem(), ...apiItems]
     currentCollectionRef.current = currentCollection
   }
   
@@ -467,24 +501,23 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
       localeRefForItems.current = locale
       tRef.current = t
       itemsStructureRef.current = itemsStructure
-      itemsRef.current = itemsStructure.map((group) => ({
+      const apiItems = itemsStructure.map((group) => ({
         title: t.category(group.category),
         url: "#",
         icon: group.icon,
         category: group.category,
         collections: group.collections,
-        // Remove isActive - will be determined by URL in NavMainItem
         items: group.collections.map((name) => {
           const params = new URLSearchParams()
           params.set("c", name)
           params.set("p", "1")
-          const basePath = pathname?.startsWith('/e') ? '/e' : '/admin'
           return {
-            title: t.collection(name),
+            title: t.collectionTitle(name),
             url: `${basePath}?${params.toString()}`,
           }
         }),
       }))
+      itemsRef.current = [buildDashboardItem(), ...apiItems]
       currentCollectionRef.current = currentCollection
       
       // Persist structure to sessionStorage for dev mode hot-reloads
@@ -516,7 +549,7 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
     if (itemsRef.current.length > 0) {
       setItemsState(itemsRef.current)
     }
-  }, [locale, translations?.sidebar?.platform, translations?.sidebar?.categories, translations?.taxonomy?.entityOptions])
+  }, [locale, translations?.sidebar?.platform, translations?.sidebar?.categories, translations?.sidebar?.collectionDisplayNames, translations?.sidebar?.menuItems, translations?.taxonomy?.entityOptions])
   
   // Always return same reference - mutations happen in-place
   let items = itemsState.length > 0 ? itemsState : itemsRef.current
@@ -527,53 +560,33 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
   // Get user roles from useMe hook
   const { user: meUser } = useMe()
   
-  // Add System section with SQL Editor for super admins
+  // Add SQL Editor, Seed into System section for super admins (Settings already in collection)
   const isSuperAdmin = meUser?.roles?.some((r) => r.name === 'Administrator') || false
   const finalItems = React.useMemo(() => {
     if (!isSuperAdmin) return items
-    
-    // Check if System section already exists
-    const hasSystemSection = items.some((item: any) => item.category === 'System')
-    if (hasSystemSection) return items
-    
+
     const sqlEditorTitle = translations?.sidebar?.menuItems?.SqlEditor || 'SQL Editor'
     const seedTitle = translations?.sidebar?.menuItems?.Seed || 'Seed'
-    const settingsTitle = translations?.sidebar?.menuItems?.Settings || 'Settings'
 
-    // Add System section at the end
-    return [
-      ...items,
-      {
-        title: translations?.sidebar?.categories?.System || 'Система',
-        url: '#',
-        icon: Settings2,
-        category: 'System',
-        collections: [],
-        items: [
-          {
-            title: sqlEditorTitle,
-            url: '/admin/sql-editor',
-          },
-          {
-            title: seedTitle,
-            url: '/admin/seed',
-          },
-          {
-            title: settingsTitle,
-            url: '/admin/settings',
-          },
-        ],
-      },
+    const systemMenuItems = [
+      { title: sqlEditorTitle, url: '/admin/sql-editor' },
+      { title: seedTitle, url: '/admin/seed' },
     ]
+
+    return items.map((item: any) => {
+      if (item.category !== 'System') return item
+      return {
+        ...item,
+        items: [...(item.items || []), ...systemMenuItems],
+      }
+    })
   }, [
     items,
     isSuperAdmin,
-    translations?.sidebar?.categories?.System,
     translations?.sidebar?.menuItems?.SqlEditor,
     translations?.sidebar?.menuItems?.Seed,
-    translations?.sidebar?.menuItems?.Settings,
   ])
-  
+
   items = finalItems
   
   // Load roles from Roles collection

@@ -81,10 +81,18 @@ const nextConfig = {
       ROOT_NODE_MODULES,
       ...(config.resolve.modules || []),
     ]
+    // Resolve @/components/* to packages/components/* (all UI from packages)
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@/components': path.join(ROOT_DIR, 'packages/components'),
+    }
     return config
   },
   turbopack: {
     root: useAppNodeModulesFirst ? APP_DIR : ROOT_DIR,
+    resolveAlias: {
+      '@/components': path.join(ROOT_DIR, 'packages/components'),
+    },
   },
 
 }

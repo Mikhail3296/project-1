@@ -17,6 +17,7 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table"
+import qs from "qs"
 import {
   Tabs,
   TabsContent,
@@ -25,6 +26,7 @@ import { useAdminState } from "../../app-admin/AdminStateProvider"
 import { useDeviceType } from "@/hooks/use-device-type"
 import type {
   DataInEntry,
+  SelectOption,
 } from "./types"
 import { generateColumns } from "./functions/generateColumns"
 import { defaultT } from "./default-t"
@@ -535,6 +537,8 @@ export function DataTable() {
     state.collection,
     columnSizesKey
   )
+  const [batchUpdating, setBatchUpdating] = React.useState(false)
+  const [batchRelationOptions, setBatchRelationOptions] = React.useState<Record<string, SelectOption[]>>({})
   const { columnAlignment, setColumnAlignment } = useDataTableColumnAlignment(state.collection)
 
   const { columnOrder, setColumnOrder } = useDataTableColumnOrder(state.collection)
@@ -570,6 +574,11 @@ export function DataTable() {
   // Editing state (editMode, editedCells, rowSelection)
   const { editMode, setEditMode, editedCells, setEditedCells, rowSelection, setRowSelection, hasUnsavedChanges } =
     useDataTableEditingState(state.collection)
+  const editedCellsRef = React.useRef(editedCells)
+  editedCellsRef.current = editedCells
+  const getEditedCellValue = React.useCallback((rowIdStr: string, fieldName: string) => {
+    return editedCellsRef.current.get(rowIdStr)?.[fieldName]
+  }, [])
   const {
     cardViewModeMobile,
     setCardViewModeMobile,
@@ -845,7 +854,7 @@ export function DataTable() {
             editMode,
             handleCellUpdateForColumns,
             schema,
-            undefined,
+            getEditedCellValue,
             segmentStatuses
           )
         : [],
@@ -864,6 +873,7 @@ export function DataTable() {
       columnSizing,
       editMode,
       handleCellUpdateForColumns,
+      getEditedCellValue,
       segmentStatuses,
     ]
   )
@@ -1038,6 +1048,195 @@ export function DataTable() {
     getFacetedUniqueValues: getFacetedUniqueValues(),
   })
 
+  const getBatchFieldOptions = React.useCallback((fieldName: string): SelectOption[] => {
+    const field = schema.find((f) => f.name === fieldName)
+    if (!field) return []
+
+    if (field.fieldType === "select" && field.selectOptions) {
+      return field.selectOptions.map((opt) => ({ value: String(opt.value), label: opt.label }))
+    }
+    if (field.fieldType === "enum" && field.enum) {
+      return field.enum.values.map((value, idx) => ({
+        value: String(value),
+        label: field.enum?.labels[idx] || String(value),
+      }))
+    }
+    if (field.relation && relationData[fieldName]) {
+      return Object.entries(relationData[fieldName]).map(([value, label]) => ({
+        value: String(value),
+        label: String(label),
+      }))
+    }
+
+    const uniqueValues = Array.from(
+      new Set(
+        data
+          .map((row) => row?.[fieldName])
+          .filter((value) => value !== null && value !== undefined && value !== "")
+          .map((value) => String(value))
+      )
+    )
+    return uniqueValues.map((value) => ({ value, label: value }))
+  }, [schema, data, relationData])
+
+  const batchStatusFieldName = React.useMemo(() => {
+    if (schema.some((f) => f.name === "status_name")) return "status_name"
+    if (schema.some((f) => f.name === "status")) return "status"
+    return undefined
+  }, [schema])
+
+  const batchTypeFieldName = React.useMemo(() => {
+    if (schema.some((f) => f.name === "type")) return "type"
+    return undefined
+  }, [schema])
+
+  const batchStatusOptions = React.useMemo(() => {
+    if (!batchStatusFieldName) return []
+    return getBatchFieldOptions(batchStatusFieldName)
+  }, [batchStatusFieldName, getBatchFieldOptions])
+
+  const batchTypeOptions = React.useMemo(() => {
+    if (!batchTypeFieldName) return []
+    return getBatchFieldOptions(batchTypeFieldName)
+  }, [batchTypeFieldName, getBatchFieldOptions])
+
+  React.useEffect(() => {
+    let isActive = true
+
+    const loadRelationOptions = async () => {
+      const targetFields = [batchStatusFieldName, batchTypeFieldName].filter(Boolean) as string[]
+      if (targetFields.length === 0) {
+        if (isActive) setBatchRelationOptions({})
+        return
+      }
+
+      const nextOptions: Record<string, SelectOption[]> = {}
+
+      for (const fieldName of targetFields) {
+        const field = schema.find((f) => f.name === fieldName)
+        if (!field?.relation) continue
+
+        try {
+          const relationFilters = Array.isArray(field.relation.filters) ? field.relation.filters : []
+          const queryParams = qs.stringify({
+            c: field.relation.collection,
+            p: 1,
+            ps: 1000,
+            ...(relationFilters.length > 0 && { filters: relationFilters }),
+          })
+
+          const res = await fetch(`/api/admin/state?${queryParams}`, {
+            credentials: "include",
+          })
+          if (!res.ok) continue
+
+          const relJson = await res.json() as { data?: CollectionData[] }
+          const list = (relJson.data || []).map((item) => {
+            const value = item[field.relation!.valueField]
+            let label: string
+
+            if (field.relation!.collection === "taxonomy" && field.relation!.labelField === "title") {
+              let titleValue: any = item[field.relation!.labelField]
+              if (typeof titleValue === "string") {
+                try {
+                  titleValue = JSON.parse(titleValue)
+                } catch {
+                  // keep original string
+                }
+              }
+              if (titleValue && typeof titleValue === "object") {
+                label = titleValue[locale] || titleValue.en || titleValue.ru || titleValue.rs || titleValue.ar || "-"
+              } else {
+                label = String(titleValue || "-")
+              }
+            } else {
+              label = field.relation!.labelFields
+                ? field.relation!.labelFields.map((lf) => item[lf]).filter(Boolean).join(" ")
+                : String(item[field.relation!.labelField] || "-")
+            }
+
+            return { value: String(value), label }
+          })
+
+          nextOptions[fieldName] = list
+        } catch (e) {
+          console.error(`[DataTable] Failed to load batch options for ${fieldName}:`, e)
+        }
+      }
+
+      if (isActive) {
+        setBatchRelationOptions(nextOptions)
+      }
+    }
+
+    void loadRelationOptions()
+
+    return () => {
+      isActive = false
+    }
+  }, [batchStatusFieldName, batchTypeFieldName, schema, locale, state.collection])
+
+  const effectiveBatchStatusOptions = React.useMemo(() => {
+    if (!batchStatusFieldName) return []
+    return batchRelationOptions[batchStatusFieldName]?.length
+      ? batchRelationOptions[batchStatusFieldName]
+      : batchStatusOptions
+  }, [batchStatusFieldName, batchRelationOptions, batchStatusOptions])
+
+  const effectiveBatchTypeOptions = React.useMemo(() => {
+    if (!batchTypeFieldName) return []
+    return batchRelationOptions[batchTypeFieldName]?.length
+      ? batchRelationOptions[batchTypeFieldName]
+      : batchTypeOptions
+  }, [batchTypeFieldName, batchRelationOptions, batchTypeOptions])
+
+  const getBatchFieldLabel = React.useCallback((fieldName?: string): string => {
+    if (!fieldName) return ""
+    const translated = (translations as any)?.dataTable?.fields?.[state.collection]?.[fieldName]
+    if (translated) return String(translated)
+    const fromSchema = schema.find((f) => f.name === fieldName)?.title
+    if (fromSchema) return String(fromSchema)
+    return fieldName
+  }, [translations, state.collection, schema])
+
+  const batchStatusLabel = React.useMemo(() => getBatchFieldLabel(batchStatusFieldName), [getBatchFieldLabel, batchStatusFieldName])
+  const batchTypeLabel = React.useMemo(() => getBatchFieldLabel(batchTypeFieldName), [getBatchFieldLabel, batchTypeFieldName])
+
+  const handleBatchUpdateSelected = React.useCallback(
+    async (changes: Record<string, any>) => {
+      if (!changes || Object.keys(changes).length === 0) return
+
+      const selectedRows = table.getFilteredSelectedRowModel().rows
+      if (selectedRows.length === 0) return
+
+      setBatchUpdating(true)
+      try {
+        await Promise.all(
+          selectedRows.map(async (row) => {
+            const rowId = row.original[primaryKey]
+            const res = await fetch(`/api/admin/${encodeURIComponent(state.collection)}/${encodeURIComponent(String(rowId))}`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              body: JSON.stringify(changes),
+            })
+            if (!res.ok) {
+              const json = await res.json() as { error?: string }
+              throw new Error(json.error || `Update failed for row ${rowId}: ${res.status}`)
+            }
+          })
+        )
+        setRowSelection({})
+        await fetchData()
+      } catch (e) {
+        setError((e as Error).message)
+      } finally {
+        setBatchUpdating(false)
+      }
+    },
+    [table, primaryKey, state.collection, fetchData, setError, setRowSelection]
+  )
+
   // Update editing callbacks with table reference (for navigation)
   const editingCallbacksWithTable = useDataTableEditingCallbacks({
     schema,
@@ -1184,6 +1383,14 @@ export function DataTable() {
           cardsPerRow,
           setCardsPerRow,
         }}
+        batchStatusOptions={effectiveBatchStatusOptions}
+        batchTypeOptions={effectiveBatchTypeOptions}
+        onBatchUpdateSelected={handleBatchUpdateSelected}
+        batchUpdating={batchUpdating}
+        batchStatusFieldName={batchStatusFieldName}
+        batchTypeFieldName={batchTypeFieldName}
+        batchStatusLabel={batchStatusLabel}
+        batchTypeLabel={batchTypeLabel}
         onCreateOpen={() => setCreateOpen(true)}
       />
       <TabsContent

@@ -86,7 +86,7 @@ export function useDataTableFetchCallbacks({
 
         if (!res.ok) {
           const errorText = await res.text()
-          console.error("[DataTable] Fetch error details:", {
+          console.warn("[DataTable] Fetch warning details:", {
             status: res.status,
             statusText: res.statusText,
             url: res.url,
@@ -368,7 +368,7 @@ export function useDataTableFetchCallbacks({
         if ((e as any)?.name !== "AbortError") {
           const errorMessage = e instanceof Error ? e.message : String(e)
           setError(errorMessage)
-          console.error("[DataTable] Fetch error:", errorMessage, e)
+          console.warn("[DataTable] Fetch warning:", errorMessage, e)
           // Reset lastFetchParamsRef on error to allow retry
           const hasSearchOperators = searchConditionsRef.current.some((c) => c.operator)
           const currentFetchKey = `${collection}-${page}-${hasSearchOperators ? "10000" : pageSize}-${search}-${filtersString}`

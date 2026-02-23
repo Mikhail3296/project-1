@@ -134,7 +134,7 @@ export function DataTableView({
                       {/* Header with checkbox, title and actions */}
                       <div className="flex items-center justify-between pb-2 border-b gap-2">
                         {selectCell && (
-                          <div className="flex items-center">
+                          <div className="-ml-2 flex items-center">
                             {flexRender(selectCell.column.columnDef.cell, selectCell.getContext())}
                           </div>
                         )}
@@ -205,11 +205,11 @@ export function DataTableView({
                           }
 
                           return (
-                            <div key={cell.id} className="flex items-center gap-2 text-sm">
+                            <div key={cell.id} className="flex items-center gap-2 text-sm min-w-0">
                               <div className="font-medium text-muted-foreground min-w-[120px] shrink-0 text-start">
                                 {fieldLabel}:
                               </div>
-                              <div className="flex-1 text-start">
+                              <div className="min-w-0 flex-1 truncate text-start">
                                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
                               </div>
                             </div>
@@ -228,7 +228,11 @@ export function DataTableView({
           ) : (
             // Table View
             <div className="overflow-x-auto rounded-lg border bg-card" dir={RTL_LOCALES.includes(locale) ? "rtl" : undefined}>
-              <TableRoot dir={RTL_LOCALES.includes(locale) ? "rtl" : undefined}>
+              <TableRoot
+                dir={RTL_LOCALES.includes(locale) ? "rtl" : undefined}
+                className="table-fixed min-w-full"
+                style={{ width: `${table.getTotalSize()}px` }}
+              >
                 <TableHeader className="bg-muted/50 sticky top-0 z-10">
                   {table.getHeaderGroups().map((headerGroup) => (
                     <TableRow key={headerGroup.id}>

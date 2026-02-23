@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useParams } from "next/navigation"
 import { i18n, type LanguageCode } from "@/lib/i18n"
 import { PROJECT_SETTINGS, SUPPORTED_LANGUAGES } from "@/settings"
+import { persistLocaleForAuthenticatedUser, syncLocaleStorage } from "@/lib/getInitialLocale"
 
 /** Used for initial state only: never reads localStorage so SSR and first client render match (avoids hydration mismatch). */
 function getInitialLocaleFromParams(params: ReturnType<typeof useParams>, propLocale?: LanguageCode): LanguageCode {
@@ -72,9 +73,8 @@ export function useTranslations(locale?: LanguageCode) {
     locale: currentLocale,
     setLocale: (newLocale: LanguageCode) => {
       setCurrentLocale(newLocale)
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('static-locale', newLocale)
-      }
+      syncLocaleStorage(newLocale)
+      void persistLocaleForAuthenticatedUser(newLocale)
     },
     isLoading,
     translations,

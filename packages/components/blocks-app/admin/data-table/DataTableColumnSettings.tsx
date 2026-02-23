@@ -94,6 +94,77 @@ export type DataTableColumnSettingsProps = {
   setCardsPerRow: React.Dispatch<React.SetStateAction<number>>
 }
 
+type ColumnWidthInputProps = {
+  columnId: string
+  currentSize?: number
+  columnSizing: Record<string, number>
+  setColumnSizing: React.Dispatch<React.SetStateAction<Record<string, number>>>
+  placeholder: string
+}
+
+function ColumnWidthInput({
+  columnId,
+  currentSize,
+  columnSizing,
+  setColumnSizing,
+  placeholder,
+}: ColumnWidthInputProps) {
+  const [isEditing, setIsEditing] = React.useState(false)
+  const [draftValue, setDraftValue] = React.useState<string>(
+    currentSize ? String(Math.round(currentSize)) : (columnSizing?.[columnId] ? String(columnSizing[columnId]) : "")
+  )
+
+  React.useEffect(() => {
+    if (isEditing) return
+    if (currentSize && Number.isFinite(currentSize)) {
+      setDraftValue(String(Math.round(currentSize)))
+      return
+    }
+    setDraftValue(columnSizing?.[columnId] ? String(columnSizing[columnId]) : "")
+  }, [columnId, currentSize, columnSizing, isEditing])
+
+  const commit = React.useCallback((rawValue: string) => {
+    const parsedValue = rawValue.trim() === "" ? undefined : parseInt(rawValue, 10)
+    if (parsedValue && parsedValue > 0) {
+      setColumnSizing((prev) => ({ ...prev, [columnId]: parsedValue }))
+      return
+    }
+    setColumnSizing((prev) => {
+      const next = { ...prev }
+      delete next[columnId]
+      return next
+    })
+  }, [columnId, setColumnSizing])
+
+  return (
+    <Input
+      type="number"
+      min="20"
+      max="1000"
+      value={draftValue}
+      onChange={(e) => {
+        setDraftValue(e.target.value)
+      }}
+      onFocus={() => setIsEditing(true)}
+      onBlur={(e) => {
+        setIsEditing(false)
+        commit(e.currentTarget.value)
+      }}
+      onKeyDown={(e) => {
+        e.stopPropagation()
+        if (e.key === "Enter") {
+          e.preventDefault()
+          setIsEditing(false)
+          commit(e.currentTarget.value)
+          ;(e.currentTarget as HTMLInputElement).blur()
+        }
+      }}
+      placeholder={placeholder}
+      className="h-8 text-xs"
+    />
+  )
+}
+
 export function DataTableColumnSettings({
   table,
   data,
@@ -128,6 +199,11 @@ export function DataTableColumnSettings({
   cardsPerRow,
   setCardsPerRow,
 }: DataTableColumnSettingsProps) {
+  const getSafeColumnSize = React.useCallback((columnId: string): number | undefined => {
+    const column = table.getAllColumns().find((col) => col.id === columnId)
+    return column?.getSize()
+  }, [table])
+
   const sensors = useSensors(
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, {
@@ -374,7 +450,9 @@ export function DataTableColumnSettings({
                         }
                       }
                     }
-                    const fieldTranslation = (translations as any)?.dataTable?.fields?.[collection]?.[baseKey]
+                    const fieldTranslation =
+                      (translations as any)?.dataTable?.fields?.[collection]?.[`data_in.${baseKey}`] ||
+                      (translations as any)?.dataTable?.fields?.[collection]?.[baseKey]
                     const columnTitle = fieldTitle || fieldTranslation || baseKey
                     const isVisible = columnVisibility[columnId] !== false
                     const dataInColumn = table.getAllColumns().find((col) => col.id === columnId)
@@ -455,25 +533,12 @@ export function DataTableColumnSettings({
                             <DropdownMenuLabel>{t.width || "Width"}</DropdownMenuLabel>
                             <div className="px-2 py-1.5">
                               <div className="flex items-center gap-2">
-                                <Input
-                                  type="number"
-                                  min="50"
-                                  max="1000"
-                                  value={columnSizing?.[columnId] || ""}
-                                  onChange={(e) => {
-                                    const value = e.target.value ? parseInt(e.target.value, 10) : undefined
-                                    if (value && value >= 50) {
-                                      setColumnSizing((prev) => ({ ...prev, [columnId]: value }))
-                                    } else if (!value) {
-                                      setColumnSizing((prev) => {
-                                        const next = { ...prev }
-                                        delete next[columnId]
-                                        return next
-                                      })
-                                    }
-                                  }}
+                                <ColumnWidthInput
+                                  columnId={columnId}
+                                  currentSize={getSafeColumnSize(columnId)}
+                                  columnSizing={columnSizing}
+                                  setColumnSizing={setColumnSizing}
                                   placeholder={t.widthAuto || "Auto"}
-                                  className="h-8 text-xs"
                                 />
                                 {columnSizing?.[columnId] && (
                                   <Button
@@ -607,25 +672,12 @@ export function DataTableColumnSettings({
                           <DropdownMenuLabel>{t.width || "Width"}</DropdownMenuLabel>
                           <div className="px-2 py-1.5">
                             <div className="flex items-center gap-2">
-                              <Input
-                                type="number"
-                                min="50"
-                                max="1000"
-                                value={columnSizing?.[columnId] || ""}
-                                onChange={(e) => {
-                                  const value = e.target.value ? parseInt(e.target.value, 10) : undefined
-                                  if (value && value >= 50) {
-                                    setColumnSizing((prev) => ({ ...prev, [columnId]: value }))
-                                  } else if (!value) {
-                                    setColumnSizing((prev) => {
-                                      const next = { ...prev }
-                                      delete next[columnId]
-                                      return next
-                                    })
-                                  }
-                                }}
+                              <ColumnWidthInput
+                                columnId={columnId}
+                                currentSize={getSafeColumnSize(columnId)}
+                                columnSizing={columnSizing}
+                                setColumnSizing={setColumnSizing}
                                 placeholder={t.widthAuto || "Auto"}
-                                className="h-8 text-xs"
                               />
                               {columnSizing?.[columnId] && (
                                 <Button

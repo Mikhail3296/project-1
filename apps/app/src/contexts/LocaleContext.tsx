@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useMemo } from 'react'
 import { PROJECT_SETTINGS, LANGUAGES } from '@/settings'
 import type { LanguageCode } from '@/lib/i18n'
+import { persistLocaleForAuthenticatedUser, syncLocaleStorage } from '@/lib/getInitialLocale'
 
 type LocaleContextType = {
   locale: LanguageCode | ''
@@ -40,7 +41,8 @@ export function SiteLocaleProvider({ children, locale: localeProp }: LocaleProvi
 
   const setLocale = (newLocale: LanguageCode) => {
     if (typeof window !== 'undefined') {
-      localStorage.setItem('static-locale', newLocale)
+      syncLocaleStorage(newLocale)
+      void persistLocaleForAuthenticatedUser(newLocale)
       window.location.reload()
     }
   }

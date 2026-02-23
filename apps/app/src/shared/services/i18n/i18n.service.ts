@@ -1,4 +1,5 @@
 import { LANGUAGES, PROJECT_SETTINGS } from "@/settings"
+import { getStoredLocale } from "@/lib/getInitialLocale"
 
 type Translations = Record<string, any>
 type LanguageCode = (typeof LANGUAGES)[number]["code"]
@@ -14,14 +15,11 @@ class I18nService {
     if (typeof window === 'undefined') {
       return PROJECT_SETTINGS.defaultLanguage as LanguageCode
     }
-
-    const saved = localStorage.getItem('sidebar-locale')
+    const locale = getStoredLocale()
     const supportedCodes = LANGUAGES.map(l => l.code)
-    
-    if (saved && supportedCodes.includes(saved as LanguageCode)) {
-      return saved as LanguageCode
+    if (supportedCodes.includes(locale as LanguageCode)) {
+      return locale
     }
-
     return PROJECT_SETTINGS.defaultLanguage as LanguageCode
   }
 

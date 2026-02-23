@@ -153,7 +153,10 @@ async function handleGet(context: AuthenticatedRequestContext): Promise<Response
           try {
             const value = processed[col.column_name]
             if (typeof value === 'string') {
-              processed[col.column_name] = JSON.parse(value)
+              const trimmed = value.trim()
+              if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+                processed[col.column_name] = JSON.parse(value)
+              }
             }
           } catch {
             // Not valid JSON, keep as is

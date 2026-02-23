@@ -75,7 +75,33 @@ export function generateColumns(
   editMode: boolean = false,
   handleCellUpdate?: (rowId: string | number, fieldName: string, value: any) => void,
   fullSchema?: ColumnSchemaExtended[],
-  editedCells?: Map<string, Record<string, any>>, segmentStatuses?: SelectOption[]): ColumnDef<CollectionData>[] {
+  getEditedCellValue?: (rowIdStr: string, fieldName: string) => any,
+  segmentStatuses?: SelectOption[]): ColumnDef<CollectionData>[] {
+  const isImagesColumnVisible =
+    columnVisibility?.["data_in.images"] !== false &&
+    columnVisibility?.["images"] !== false
+
+  const getFirstTextImageUrl = (row: CollectionData): string | null => {
+    if (collection !== 'texts') return null
+    const dataInRaw = row?.data_in
+    if (!dataInRaw) return null
+
+    try {
+      const dataIn = typeof dataInRaw === 'string' ? JSON.parse(dataInRaw) : dataInRaw
+      const images = dataIn?.images
+      if (Array.isArray(images) && images.length > 0 && typeof images[0] === 'string') {
+        return images[0]
+      }
+      if (typeof images === 'string' && images) {
+        return images
+      }
+    } catch {
+      // Ignore invalid JSON in data_in
+    }
+
+    return null
+  }
+
   return [
     {
       id: "select",
@@ -84,7 +110,7 @@ export function generateColumns(
       minSize: 40,
       maxSize: 40,
       header: ({ table }) => (
-        <div className="flex items-center justify-center p-0">
+        <div className="flex items-center justify-center pl-2 pr-1 py-0">
           <Checkbox
             checked={
               table.getIsAllPageRowsSelected() ||
@@ -96,7 +122,7 @@ export function generateColumns(
         </div>
       ),
       cell: ({ row }) => (
-        <div className="flex items-center justify-center p-0">
+        <div className="flex items-center justify-center pl-2 pr-1 py-0">
           <Checkbox
             checked={row.getIsSelected()}
             onCheckedChange={(value) => row.toggleSelected(!!value)}
@@ -112,9 +138,10 @@ export function generateColumns(
       // Set smaller default size for ID and media_id columns in contractors collection
       const isContractorsId = collection === 'contractors' && col.name === 'id'
       const isContractorsLogo = collection === 'contractors' && col.name === 'media_id'
+      const isAidColumn = col.name.toLowerCase().endsWith('aid')
       // For ID, allow smaller sizes (user can set 50px)
-      const defaultSize = isContractorsId ? 80 : (isContractorsLogo ? 80 : undefined)
-      const defaultMinSize = isContractorsId ? 50 : (isContractorsLogo ? 80 : 100)
+      const defaultSize = isContractorsId ? 80 : (isContractorsLogo ? 80 : (isAidColumn ? 72 : undefined))
+      const defaultMinSize = isContractorsId ? 50 : (isContractorsLogo ? 80 : (isAidColumn ? 48 : 100))
       const defaultMaxSize = isContractorsId ? undefined : (isContractorsLogo ? 120 : undefined)
       
       // Check if this column has a relation (for multiselect filtering)
@@ -218,10 +245,11 @@ export function generateColumns(
         const primaryKey = (fullSchema || schema).find((f: ColumnSchemaExtended) => f.primary)?.name || 'id'
         const rowId = row.original[primaryKey]
         const rowIdStr = String(rowId)
+        const isAidField = col.name.toLowerCase().endsWith('aid')
         const collectionConfig = getCollection(collection as string)
 
         // Get value - check editedCells first, then original value
-        const editedValue = editedCells?.get(rowIdStr)?.[col.name]
+        const editedValue = getEditedCellValue?.(rowIdStr, col.name)
         let value: any = editedValue !== undefined ? editedValue : row.original[col.name]
 
         // Get alignment for this column
@@ -244,6 +272,7 @@ export function generateColumns(
               <div className="flex items-center justify-center">
                 <Checkbox
                   checked={boolValue}
+                  disabled={isAidField}
                   onCheckedChange={(checked) => {
                     void handleCellUpdate(rowId, col.name, checked)
                   }}
@@ -257,6 +286,7 @@ export function generateColumns(
             return (
               <Select
                 value={value ? String(value) : ""}
+                disabled={isAidField}
                 onValueChange={(val) => {
                   void handleCellUpdate(rowId, col.name, val)
                 }}
@@ -280,6 +310,7 @@ export function generateColumns(
             return (
               <Select
                 value={value ? String(value) : ""}
+                disabled={isAidField}
                 onValueChange={(val) => {
                   void handleCellUpdate(rowId, col.name, val)
                 }}
@@ -304,6 +335,7 @@ export function generateColumns(
               <RelationSelect
                 relation={col.relation}
                 value={value}
+                disabled={isAidField}
                 onChange={(val) => {
                   void handleCellUpdate(rowId, col.name, val)
                 }}
@@ -322,6 +354,7 @@ export function generateColumns(
                 type="number"
                 step="0.01"
                 value={amount}
+                disabled={isAidField}
                 onChange={(e) => {
                   const numValue = parseFloat(e.target.value)
                   if (!isNaN(numValue)) {
@@ -339,6 +372,7 @@ export function generateColumns(
               <Input
                 type="number"
                 value={value ?? ''}
+                disabled={isAidField}
                 onChange={(e) => {
                   const numValue = parseFloat(e.target.value)
                   if (!isNaN(numValue)) {
@@ -357,6 +391,7 @@ export function generateColumns(
             return (
               <Textarea
                 value={value ?? ''}
+                disabled={isAidField}
                 onChange={(e) => {
                   void handleCellUpdate(rowId, col.name, e.target.value)
                 }}
@@ -371,6 +406,7 @@ export function generateColumns(
             <Input
               type="text"
               value={value ?? ''}
+              disabled={isAidField}
               onChange={(e) => {
                 void handleCellUpdate(rowId, col.name, e.target.value)
               }}
@@ -567,6 +603,27 @@ export function generateColumns(
           )
         }
 
+        if (collection === 'texts' && col.name === 'title' && isImagesColumnVisible) {
+          const imageUrl = getFirstTextImageUrl(row.original)
+          const titleText = typeof displayValue === 'string' ? displayValue : String(displayValue || "-")
+          return (
+            <div className="flex items-center gap-2 min-w-0">
+              {imageUrl ? (
+                <img
+                  src={imageUrl}
+                  alt="Article image"
+                  className="h-8 w-8 rounded object-cover shrink-0"
+                />
+              ) : (
+                <div className="h-8 w-8 rounded bg-muted flex items-center justify-center shrink-0">
+                  <ImageIcon className="h-4 w-4 text-muted-foreground" />
+                </div>
+              )}
+              <span className="truncate min-w-0">{titleText}</span>
+            </div>
+          )
+        }
+
         return (
           <div className={`${col.primary ? "font-mono font-medium" : ""}`}>
             {displayValue}
@@ -670,7 +727,9 @@ export function generateColumns(
           // Fallback to translation or baseKey
           // Use correct path to translations: translations.dataTable.fields
           // translations parameter is already the dataTable object, so use translations.fields directly
-          const fieldTranslation = (translations as any)?.fields?.[collection || '']?.[baseKey]
+          const fieldTranslation =
+            (translations as any)?.fields?.[collection || '']?.[`data_in.${baseKey}`] ||
+            (translations as any)?.fields?.[collection || '']?.[baseKey]
           const columnTitle = fieldTitle || fieldTranslation || baseKey
 
           return {
@@ -779,7 +838,7 @@ export function generateColumns(
               const rowIdStr = String(rowId)
 
               // Check editedCells first for data_in
-              const editedDataIn = editedCells?.get(rowIdStr)?.['data_in']
+              const editedDataIn = getEditedCellValue?.(rowIdStr, 'data_in')
               let value = getValue()
 
               // If data_in was edited, extract value from edited data_in
@@ -870,7 +929,7 @@ export function generateColumns(
                 const rowIdStr = String(rowId)
 
                 // Get current data_in from editedCells or original
-                const editedDataIn = editedCells?.get(rowIdStr)?.['data_in']
+                const editedDataIn = getEditedCellValue?.(rowIdStr, 'data_in')
                 const currentDataIn = editedDataIn !== undefined ? editedDataIn : row.original.data_in
                 return (
                   <Input

@@ -55,6 +55,7 @@ export interface MeUser {
     uuid: string
     email: string
     name: string
+    language?: string
     phone?: string
     humanAid?: string | null
     roles: Array<{

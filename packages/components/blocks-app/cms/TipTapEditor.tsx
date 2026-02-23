@@ -18,8 +18,15 @@ import {
   Undo,
   Redo,
   Image as ImageIcon,
+  MoreHorizontal,
 } from "lucide-react";
 import { MediaSelectorPopover } from "./MediaSelectorPopover";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface TipTapEditorProps {
   content?: string;
@@ -239,9 +246,9 @@ export function TipTapEditor({
   }
 
   return (
-    <div className="border rounded-md">
+    <div className="h-full min-h-0 rounded-md border border-border bg-background flex flex-col">
       {/* Toolbar */}
-      <div className="border-b p-2 flex flex-wrap gap-1">
+      <div className="border-b border-border p-2 flex items-center gap-1 overflow-x-auto whitespace-nowrap">
         <Button
           type="button"
           variant="ghost"
@@ -291,23 +298,6 @@ export function TipTapEditor({
           title="Strikethrough"
         >
           <Strikethrough className="w-4 h-4" />
-        </Button>
-
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={(e) =>
-            handleToolbarClick(e, () =>
-              editor.chain().focus().toggleCode().run(),
-            )
-          }
-          className={
-            editor.isActive("code") ? "bg-accent text-accent-foreground" : ""
-          }
-          title="Code"
-        >
-          <Code className="w-4 h-4" />
         </Button>
 
         <div className="w-px h-6 bg-border mx-1" />
@@ -390,25 +380,6 @@ export function TipTapEditor({
           <ListOrdered className="w-4 h-4" />
         </Button>
 
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={(e) =>
-            handleToolbarClick(e, () =>
-              editor.chain().focus().toggleBlockquote().run(),
-            )
-          }
-          className={
-            editor.isActive("blockquote")
-              ? "bg-accent text-accent-foreground"
-              : ""
-          }
-          title="Quote"
-        >
-          <Quote className="w-4 h-4" />
-        </Button>
-
         <div className="w-px h-6 bg-border mx-1" />
 
         <MediaSelectorPopover
@@ -424,35 +395,61 @@ export function TipTapEditor({
 
         <div className="w-px h-6 bg-border mx-1" />
 
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={(e) =>
-            handleToolbarClick(e, () => editor.chain().focus().undo().run())
-          }
-          disabled={!editor.can().undo()}
-          title="Undo"
-        >
-          <Undo className="w-4 h-4" />
-        </Button>
-
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={(e) =>
-            handleToolbarClick(e, () => editor.chain().focus().redo().run())
-          }
-          disabled={!editor.can().redo()}
-          title="Redo"
-        >
-          <Redo className="w-4 h-4" />
-        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button type="button" variant="ghost" size="sm" title="More">
+              <MoreHorizontal className="w-4 h-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="z-10003 w-44">
+            <DropdownMenuItem
+              onClick={() => {
+                editor.chain().focus().toggleCode().run()
+              }}
+            >
+              <span className="w-4 h-4 shrink-0 inline-flex items-center justify-center">
+                <Code className="w-4 h-4" />
+              </span>
+              <span>Code</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => {
+                editor.chain().focus().toggleBlockquote().run()
+              }}
+            >
+              <span className="w-4 h-4 shrink-0 inline-flex items-center justify-center">
+                <Quote className="w-4 h-4" />
+              </span>
+              <span>Quote</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              disabled={!editor.can().undo()}
+              onClick={() => {
+                editor.chain().focus().undo().run()
+              }}
+            >
+              <span className="w-4 h-4 shrink-0 inline-flex items-center justify-center">
+                <Undo className="w-4 h-4" />
+              </span>
+              <span>Undo</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              disabled={!editor.can().redo()}
+              onClick={() => {
+                editor.chain().focus().redo().run()
+              }}
+            >
+              <span className="w-4 h-4 shrink-0 inline-flex items-center justify-center">
+                <Redo className="w-4 h-4" />
+              </span>
+              <span>Redo</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       {/* Editor Content */}
-      <div className="p-4">
+      <div className="flex-1 min-h-0 overflow-y-auto p-4">
         <EditorContent editor={editor} />
       </div>
     </div>

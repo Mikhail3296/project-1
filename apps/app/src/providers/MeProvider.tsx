@@ -4,6 +4,7 @@ import * as React from 'react'
 import { createContext, useContext, useEffect, useMemo, useRef, useState, ReactNode } from 'react'
 import { MeUser } from '@/shared/types/shared'
 import { usePathname, useSearchParams } from 'next/navigation'
+import { getInitialLocale, isSupportedLocale, syncLocaleStorage } from '@/lib/getInitialLocale'
 
 
 interface MeContextValue {
@@ -118,6 +119,9 @@ export function MeProvider({
       }
 
       if (data.user) {
+        const localeFromUser = data.user.language
+        const effectiveLocale = isSupportedLocale(localeFromUser) ? localeFromUser : getInitialLocale()
+        syncLocaleStorage(effectiveLocale)
         setUser(data.user)
       } else {
         setUser(null)

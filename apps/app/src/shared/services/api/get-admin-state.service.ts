@@ -333,6 +333,9 @@ const onRequestGet = async (context: AuthenticatedRequestContext) => {
       if (sorting && sorting.length > 0) {
         // Get real column names (exclude virtual fields)
         const realColumnNames = new Set(columns.map((c: { name: string }) => c.name))
+        const realColumnDbTypes = new Map(
+          schemaResult.map((col: ColumnInfo) => [col.column_name, String(col.data_type || "").toLowerCase()])
+        )
         
         for (const sortItem of sorting) {
           // Only allow sorting by real database columns
@@ -345,7 +348,9 @@ const onRequestGet = async (context: AuthenticatedRequestContext) => {
             
             // For i18n fields, extract value from JSON by locale
             // PostgreSQL JSON operator: column->>'locale' extracts text value
-            if (isI18nField) {
+            const dbType = realColumnDbTypes.get(sortItem.id)
+            const isJsonDbType = dbType === 'json' || dbType === 'jsonb'
+            if (isI18nField && isJsonDbType) {
               orderByParts.push(`${q(sortItem.id)}->>'${locale}' ${direction}`)
             } else {
               orderByParts.push(`${q(sortItem.id)} ${direction}`)
@@ -387,7 +392,10 @@ const onRequestGet = async (context: AuthenticatedRequestContext) => {
               try {
                 const value = processed[col.name]
                 if (typeof value === 'string') {
-                  processed[col.name] = JSON.parse(value)
+                  const trimmed = value.trim()
+                  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+                    processed[col.name] = JSON.parse(value)
+                  }
                 }
               } catch {
                 // Not valid JSON, keep as is

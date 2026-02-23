@@ -110,6 +110,7 @@ export const defaultT = {
   tabs: {
     main: "Main",
     info: "Info",
+    content: "Content",
     details: "Details",
     seo: "SEO"
   },

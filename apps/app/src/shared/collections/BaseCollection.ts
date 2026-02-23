@@ -23,7 +23,7 @@ export default class BaseCollection {
      * Applied when no sorting is saved in localStorage.
      * Format: [{ id: 'columnName', desc: false }] for ASC, or [{ id: 'columnName', desc: true }] for DESC
      */
-    __defaultSort: SortingState = [{ id: 'id', desc: true }];
+    __defaultSort: SortingState = [{ id: 'title', desc: false }];
     
     constructor(public name: string = 'base') {}
 

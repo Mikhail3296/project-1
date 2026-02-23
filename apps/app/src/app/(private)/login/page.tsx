@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { DocumentDirection } from "@/packages/components/misc/document-direction"
 import { LANGUAGES, PROJECT_SETTINGS } from "@/settings"
+import { getStoredLocale, syncLocaleStorage } from "@/lib/getInitialLocale"
 
 const FLAG_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   en: US,
@@ -39,10 +40,10 @@ export default function LoginPage() {
   type LanguageCode = (typeof LANGUAGES)[number]["code"]
 
   const [locale, setLocale] = useState<LanguageCode>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sidebar-locale')
-      if (saved && supportedLanguageCodes.includes(saved as LanguageCode)) {
-        return saved as LanguageCode
+    if (typeof window !== "undefined") {
+      const storedLocale = getStoredLocale()
+      if (supportedLanguageCodes.includes(storedLocale as LanguageCode)) {
+        return storedLocale
       }
     }
     return (PROJECT_SETTINGS.defaultLanguage || 'en') as LanguageCode
@@ -110,11 +111,7 @@ export default function LoginPage() {
 
   const handleLocaleChange = (newLocale: LanguageCode) => {
     setLocale(newLocale)
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('sidebar-locale', newLocale)
-      // Dispatch event for sidebar to sync
-      window.dispatchEvent(new CustomEvent('sidebar-locale-changed', { detail: newLocale }))
-    }
+    syncLocaleStorage(newLocale)
   }
 
   const t = translations?.login || {
@@ -275,6 +272,19 @@ export default function LoginPage() {
       } else if (!hasAdministratorRole) {
         // No roles or first role has no redirect and user is not Administrator.
         redirectUrl = '/'
+      }
+
+      try {
+        const meResponse = await fetch('/api/auth/me', { credentials: 'include' })
+        if (meResponse.ok) {
+          const meData = await meResponse.json() as { user?: { language?: string } }
+          const userLanguage = meData.user?.language
+          if (userLanguage && supportedLanguageCodes.includes(userLanguage as LanguageCode)) {
+            syncLocaleStorage(userLanguage as LanguageCode)
+          }
+        }
+      } catch {
+        // Ignore locale sync errors, redirect should not be blocked.
       }
 
       // Redirect to determined URL

@@ -42,7 +42,13 @@ import {
 import { useResizableSidebar } from "@/packages/hooks/use-resizable-sidebar"
 import { useAdminState, useAdminCollection } from "../app-admin/AdminStateProvider"
 import { useMe } from "@/providers/MeProvider"
-import { getInitialLocale, LanguageCode } from "@/lib/getInitialLocale"
+import {
+  getStoredLocale,
+  isSupportedLocale,
+  LanguageCode,
+  persistLocaleForAuthenticatedUser,
+  syncLocaleStorage,
+} from "@/lib/getInitialLocale"
 import { collectionToEntityKey } from "@/shared/utils/collection-display"
 
 type CollectionsResponse = {
@@ -141,29 +147,28 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
   
   // Use useState instead of useLocalStorage to avoid SSR issues and JSON parsing errors
   const [locale, setLocaleState] = React.useState<LanguageCode>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sidebar-locale')
-      const codes = LANGUAGES.map(lang => lang.code)
-      if (saved && codes.includes(saved as LanguageCode)) {
-        return saved as LanguageCode
-      }
-    }
-    return getInitialLocale()
+    return getStoredLocale()
   })
 
-  // Sync with localStorage on client
+  // Sync with external locale updates (e.g. from MeProvider)
   React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('sidebar-locale', locale)
+    if (typeof window === "undefined") return
+    const handler = (event: Event) => {
+      const nextLocale = (event as CustomEvent<LanguageCode>).detail
+      if (!isSupportedLocale(nextLocale)) return
+      setLocaleState((prev) => (prev === nextLocale ? prev : nextLocale))
     }
-  }, [locale])
+    window.addEventListener("sidebar-locale-changed", handler as EventListener)
+    return () => window.removeEventListener("sidebar-locale-changed", handler as EventListener)
+  }, [])
 
   const setLocale = React.useCallback((newLocale: LanguageCode | ((prev: LanguageCode) => LanguageCode)) => {
     const actualLocale = typeof newLocale === 'function' ? newLocale(locale) : newLocale
-    setLocaleState(actualLocale)
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('sidebar-locale-changed', { detail: actualLocale }))
+    if (!supportedLanguageCodes.includes(actualLocale)) {
+      return
     }
+    setLocaleState(actualLocale)
+    syncLocaleStorage(actualLocale)
   }, [locale, supportedLanguageCodes])
 
   const isRtl = RTL_LOCALES.includes(locale)
@@ -304,6 +309,7 @@ const AppSidebarComponent = function AppSidebar({ ...props }: React.ComponentPro
       return
     }
     setLocale(newLocale)
+    void persistLocaleForAuthenticatedUser(newLocale)
   }, [supportedLanguageCodes, setLocale])
 
   React.useEffect(() => {

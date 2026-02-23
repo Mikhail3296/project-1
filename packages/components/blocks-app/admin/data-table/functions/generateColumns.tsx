@@ -217,22 +217,22 @@ export function generateColumns(
                 </Badge>
               )}
               {column.getCanSort() && (
-                <span className="ml-1 flex items-center gap-0.5">
+                <span className="ml-1 inline-flex items-center gap-0.5 align-middle leading-none">
                   {isSorted ? (
                     <>
                       {isSorted === "asc" ? (
-                        <IconArrowUp className="h-3 w-3" />
+                        <IconArrowUp className="h-3 w-3 shrink-0" />
                       ) : (
-                        <IconArrowDown className="h-3 w-3" />
+                        <IconArrowDown className="h-3 w-3 shrink-0" />
                       )}
                       {sortedIndex >= 0 && hasMultipleSorts && (
-                        <Badge variant="secondary" className="text-[9px] px-0 py-0 h-4 min-w-4 flex items-center justify-center font-semibold">
+                        <Badge variant="secondary" className="h-4 min-w-4 shrink-0 items-center justify-center px-0 py-0 text-[9px] font-semibold leading-none align-middle">
                           {sortedIndex + 1}
                         </Badge>
                       )}
                     </>
                   ) : (
-                    <IconArrowsSort className="h-3 w-3 opacity-30" />
+                    <IconArrowsSort className="h-3 w-3 shrink-0 opacity-30" />
                   )}
                 </span>
               )}
@@ -809,22 +809,22 @@ export function generateColumns(
                 >
                   <div className={`flex items-center gap-1 ${headerAlignClass}`}>
                     <span>{columnTitle}</span>
-                    <span className="ml-1 flex items-center gap-0.5">
+                    <span className="ml-1 inline-flex items-center gap-0.5 align-middle leading-none">
                       {isSorted ? (
                         <>
                           {isSorted === "asc" ? (
-                            <IconArrowUp className="h-3 w-3" />
+                            <IconArrowUp className="h-3 w-3 shrink-0" />
                           ) : (
-                            <IconArrowDown className="h-3 w-3" />
+                            <IconArrowDown className="h-3 w-3 shrink-0" />
                           )}
                           {sortedIndex >= 0 && hasMultipleSorts && (
-                            <Badge variant="secondary" className="text-[9px] px-0 py-0 h-4 min-w-4 flex items-center justify-center font-semibold">
+                            <Badge variant="secondary" className="h-4 min-w-4 shrink-0 items-center justify-center px-0 py-0 text-[9px] font-semibold leading-none align-middle">
                               {sortedIndex + 1}
                             </Badge>
                           )}
                         </>
                       ) : (
-                        <IconArrowsSort className="h-3 w-3 opacity-30" />
+                        <IconArrowsSort className="h-3 w-3 shrink-0 opacity-30" />
                       )}
                     </span>
                   </div>

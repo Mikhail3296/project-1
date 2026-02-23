@@ -407,8 +407,8 @@ export function DataTableView({
                         key={`loading`}
                         className="cursor-pointer bg-card"
                       ><TableCell
-                        className={"p-0 pe-0 lg:static sticky start-0 z-10 bg-card h-full"}
-                        colSpan={100}
+                        className="bg-card py-4 text-center"
+                        colSpan={Math.max(1, table.getVisibleLeafColumns().length)}
                       >
                           <div className="flex items-center justify-center py-4">
                             <IconLoader className="size-6 animate-spin text-muted-foreground" />

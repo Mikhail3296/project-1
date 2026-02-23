@@ -4,7 +4,6 @@ import * as React from "react"
 import { getCollection } from "@/shared/collections/getCollection"
 import {  matchesSearchQuery } from "@/shared/utils/search-parser"
 import { ru, enUS, sr } from "date-fns/locale"
-import "react-day-picker/dist/style.css"
 import { LANGUAGES, } from "@/settings"
 import { useMe } from "@/providers/MeProvider"
 

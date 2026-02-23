@@ -10,7 +10,7 @@ import {
   IconX,
 } from "@tabler/icons-react"
 import { Calendar } from "@/components/ui/calendar"
-import { DateRange } from "react-day-picker"
+import { DateRange, type Locale as DayPickerLocale } from "react-day-picker"
 import { format } from "date-fns"
 import type { Locale } from "date-fns"
 import { Button } from "@/components/ui/button"
@@ -26,8 +26,16 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
+import { PROJECT_SETTINGS } from "@/settings"
 import { SmartSearch } from "./SmartSearch"
 import { DataTableColumnSettings, type DataTableColumnSettingsProps } from "./DataTableColumnSettings"
 import type { ExportFormat } from "@/shared/utils/table-export"
@@ -111,6 +119,25 @@ function DateFilterPopover({
   applyDateFilter,
   clearDateFilter,
 }: DateFilterPopoverProps) {
+  const dateRangeDisplayFormat =
+    (PROJECT_SETTINGS as unknown as { dateRangeDisplayFormat?: string }).dateRangeDisplayFormat ||
+    "dd.MM.yy"
+  type PresetRange = Exclude<DateFilterState["range"], null | "custom" | "single">
+
+  const presetRanges: Array<{ value: PresetRange; label: string }> = [
+    { value: "today", label: t.dateFilter?.today || "Today" },
+    { value: "yesterday", label: t.dateFilter?.yesterday || "Yesterday" },
+    { value: "last7days", label: t.dateFilter?.last7days || "Last 7 days" },
+    { value: "last30days", label: t.dateFilter?.last30days || "Last 30 days" },
+    { value: "last90days", label: t.dateFilter?.last90days || "Last 90 days" },
+    { value: "thisMonth", label: t.dateFilter?.thisMonth || "This month" },
+    { value: "lastMonth", label: t.dateFilter?.lastMonth || "Last month" },
+    { value: "thisYear", label: t.dateFilter?.thisYear || "This year" },
+    { value: "lastYear", label: t.dateFilter?.lastYear || "Last year" },
+  ]
+
+  const quickRanges: PresetRange[] = ["today", "yesterday", "last7days", "last30days", "thisMonth"]
+
   const [activeType, setActiveType] = React.useState<"created_at" | "updated_at">(
     (dateFilter.type ?? "created_at") as "created_at" | "updated_at"
   )
@@ -123,31 +150,109 @@ function DateFilterPopover({
     dateFilter.customStart && dateFilter.customEnd && dateFilter.type === activeType
       ? { from: dateFilter.customStart, to: dateFilter.customEnd }
       : null
+  const presetAppliedRange = React.useMemo(() => {
+    if (dateFilter.type !== activeType) return null
+    if (!dateFilter.range || dateFilter.range === "custom" || dateFilter.range === "single") return null
+
+    const now = new Date()
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+    const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999)
+
+    switch (dateFilter.range) {
+      case "today":
+        return { from: todayStart, to: todayEnd }
+      case "yesterday": {
+        const from = new Date(todayStart)
+        from.setDate(from.getDate() - 1)
+        const to = new Date(todayEnd)
+        to.setDate(to.getDate() - 1)
+        return { from, to }
+      }
+      case "last7days": {
+        const from = new Date(todayStart)
+        from.setDate(from.getDate() - 6)
+        return { from, to: todayEnd }
+      }
+      case "last30days": {
+        const from = new Date(todayStart)
+        from.setDate(from.getDate() - 29)
+        return { from, to: todayEnd }
+      }
+      case "last90days": {
+        const from = new Date(todayStart)
+        from.setDate(from.getDate() - 89)
+        return { from, to: todayEnd }
+      }
+      case "thisMonth":
+        return {
+          from: new Date(now.getFullYear(), now.getMonth(), 1),
+          to: new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999),
+        }
+      case "lastMonth":
+        return {
+          from: new Date(now.getFullYear(), now.getMonth() - 1, 1),
+          to: new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59, 999),
+        }
+      case "thisYear":
+        return {
+          from: new Date(now.getFullYear(), 0, 1),
+          to: new Date(now.getFullYear(), 11, 31, 23, 59, 59, 999),
+        }
+      case "lastYear":
+        return {
+          from: new Date(now.getFullYear() - 1, 0, 1),
+          to: new Date(now.getFullYear() - 1, 11, 31, 23, 59, 59, 999),
+        }
+      default:
+        return null
+    }
+  }, [dateFilter.type, dateFilter.range, activeType])
   const rangeForDisplay =
     currentRange?.from && currentRange?.to
       ? { from: currentRange.from, to: currentRange.to }
-      : appliedRange
+      : (appliedRange ?? presetAppliedRange)
   const displayRange = rangeForDisplay
-    ? `${format(rangeForDisplay.from, "MMM d, yyyy", { locale: dateFnsLocale })} - ${format(rangeForDisplay.to, "MMM d, yyyy", { locale: dateFnsLocale })}`
+    ? `${format(rangeForDisplay.from, dateRangeDisplayFormat, { locale: dateFnsLocale })} - ${format(rangeForDisplay.to, dateRangeDisplayFormat, { locale: dateFnsLocale })}`
     : null
+  const activePresetValue =
+    dateFilter.type === activeType &&
+    dateFilter.range &&
+    dateFilter.range !== "custom" &&
+    dateFilter.range !== "single"
+      ? dateFilter.range
+      : "custom"
+
+  const applyPresetRange = (range: PresetRange) => {
+    setTempDateRange((prev) => ({
+      ...prev,
+      [activeType === "created_at" ? "created" : "updated"]: undefined,
+    }))
+    applyDateFilter(activeType, range)
+  }
 
   return (
     <Popover>
       <PopoverTrigger asChild>
         <Button
           variant="outline"
-          className="justify-start text-left font-normal w-[200px] sm:w-[240px] h-8 text-sm bg-background border-input"
+          className="justify-start text-left font-normal w-[200px] sm:w-[220px] h-8 text-sm bg-background border-input gap-1.5"
         >
-          <IconCalendar className="mr-2 h-3.5 w-3.5 shrink-0" />
-          {displayRange ?? (t.dateFilter?.filter || "Select date range")}
+          <IconCalendar className="mr-1.5 h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">
+            {displayRange ?? (t.dateFilter?.filter || "Select date range")}
+          </span>
           {dateFilter.type && dateFilter.range && (
-            <IconX
-              className="ml-auto h-3.5 w-3.5 shrink-0 opacity-50 hover:opacity-100"
+            <span
+              role="button"
+              aria-label={t.dateFilter?.clear || "Clear filter"}
+              className="ml-auto inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-sm opacity-60 transition-opacity hover:opacity-100 pointer-events-auto"
               onClick={(e) => {
                 e.stopPropagation()
                 clearDateFilter()
               }}
-            />
+            >
+              <IconX className="h-3.5 w-3.5" />
+            </span>
           )}
         </Button>
       </PopoverTrigger>
@@ -158,10 +263,10 @@ function DateFilterPopover({
               type="button"
               onClick={() => setActiveType("created_at")}
               className={cn(
-                "px-2 py-1 text-xs font-medium rounded-t -mb-px border-b-2 transition-colors",
+                "px-2 py-1 text-xs font-medium transition-colors",
                 activeType === "created_at"
-                  ? "border-primary text-foreground"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               {t.dateFilter?.created || "Created"}
@@ -170,19 +275,38 @@ function DateFilterPopover({
               type="button"
               onClick={() => setActiveType("updated_at")}
               className={cn(
-                "px-2 py-1 text-xs font-medium rounded-t -mb-px border-b-2 transition-colors",
+                "px-2 py-1 text-xs font-medium transition-colors",
                 activeType === "updated_at"
-                  ? "border-primary text-foreground"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               {t.dateFilter?.updated || "Updated"}
             </button>
           </div>
-          <div className="p-2">
+          <div className="p-1.5">
+            <Select
+              value={activePresetValue}
+              onValueChange={(value) => {
+                if (value === "custom") return
+                applyPresetRange(value as PresetRange)
+              }}
+            >
+              <SelectTrigger size="sm" className="mb-2 h-8 w-full text-xs">
+                <SelectValue placeholder={t.dateFilter?.quickRanges || "Quick ranges"} />
+              </SelectTrigger>
+              <SelectContent>
+                {presetRanges.map((range) => (
+                  <SelectItem key={range.value} value={range.value}>
+                    {range.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <Calendar
               mode="range"
-              selected={currentRange ?? appliedRange ?? undefined}
+              defaultMonth={(currentRange ?? appliedRange ?? presetAppliedRange)?.from}
+              selected={currentRange ?? appliedRange ?? presetAppliedRange ?? undefined}
               onSelect={(range) => {
                 setTempDateRange((prev) => ({
                   ...prev,
@@ -192,22 +316,28 @@ function DateFilterPopover({
                   applyDateFilter(activeType, "custom", range.from, range.to)
                 }
               }}
-              locale={dateFnsLocale}
+              locale={dateFnsLocale as unknown as DayPickerLocale}
               numberOfMonths={2}
-              className="p-0 [--cell-size:1.25rem]"
-              classNames={{
-                months: "!flex !flex-col gap-4",
-                month: "gap-1",
-                table: "w-full border-collapse mt-2",
-                week: "mt-0.5",
-                month_caption:
-                  "flex items-center justify-center w-full bg-gray-50 dark:bg-gray-900/50",
-                caption_label: "text-xs font-semibold text-center leading-none",
-                weekday:
-                  "w-[var(--cell-size)] min-w-[var(--cell-size)] text-center text-[0.65rem] text-muted-foreground",
-                day: "text-[0.7rem]",
-              }}
+              className="bg-transparent"
             />
+            <div className="mt-2 flex flex-wrap gap-1">
+              {quickRanges.map((range) => {
+                const isActive = activePresetValue === range
+                const label = presetRanges.find((item) => item.value === range)?.label ?? range
+                return (
+                  <Button
+                    key={range}
+                    type="button"
+                    variant={isActive ? "default" : "outline"}
+                    size="sm"
+                    className="h-6 px-2 text-[10px]"
+                    onClick={() => applyPresetRange(range)}
+                  >
+                    {label}
+                  </Button>
+                )
+              })}
+            </div>
           </div>
           {dateFilter.type && dateFilter.range && (
             <div className="border-t px-2 py-1.5">

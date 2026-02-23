@@ -251,36 +251,29 @@ export default function LoginPage() {
         (role) => role.name === 'Administrator'
       )
 
-      // Check if user has any role with auth_redirect_url
+      // Redirect is determined only by the first assigned role.
       let redirectUrl = '/admin' // Default for admin
-      
-      if (data.user?.roles) {
-        let foundRedirect = false
-        
-        for (const role of data.user.roles) {
-          if (role.dataIn) {
-            try {
-              const dataIn = typeof role.dataIn === 'string' 
-                ? JSON.parse(role.dataIn) 
-                : role.dataIn
-              
-              if (dataIn?.auth_redirect_url && typeof dataIn.auth_redirect_url === 'string') {
-                redirectUrl = dataIn.auth_redirect_url
-                foundRedirect = true
-                break // Use first match
-              }
-            } catch (e) {
-              // Ignore JSON parse errors
-            }
+      const firstRole = data.user?.roles?.[0]
+
+      if (firstRole?.dataIn) {
+        try {
+          const dataIn = typeof firstRole.dataIn === 'string'
+            ? JSON.parse(firstRole.dataIn)
+            : firstRole.dataIn
+
+          if (dataIn?.auth_redirect_url && typeof dataIn.auth_redirect_url === 'string') {
+            redirectUrl = dataIn.auth_redirect_url
+          } else if (!hasAdministratorRole) {
+            redirectUrl = '/'
+          }
+        } catch (e) {
+          // Ignore JSON parse errors and use fallbacks.
+          if (!hasAdministratorRole) {
+            redirectUrl = '/'
           }
         }
-
-        // If no custom redirect and user doesn't have Administrator role, redirect to home
-        if (!foundRedirect && !hasAdministratorRole) {
-          redirectUrl = '/'
-        }
       } else if (!hasAdministratorRole) {
-        // No roles and no Administrator, redirect to home
+        // No roles or first role has no redirect and user is not Administrator.
         redirectUrl = '/'
       }
 

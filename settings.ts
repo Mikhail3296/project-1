@@ -5,6 +5,7 @@ export const PROJECT_SETTINGS = {
   defaultTheme: 'light' as 'light' | 'dark',
   supportedThemes: ['light', 'dark',],
   logoVersion: 1,
+  dateRangeDisplayFormat: 'dd.MM.yy',
 } as const;
 
 export const LAYOUT_CONFIG = {
